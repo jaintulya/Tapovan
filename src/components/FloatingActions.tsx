@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { Phone, ArrowUp, MessageCircle, X, GraduationCap } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 
@@ -10,7 +8,6 @@ export default function FloatingActions() {
   const [isOpen, setIsOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,7 +17,7 @@ export default function FloatingActions() {
         document.documentElement.scrollTop ||
         document.body.scrollTop ||
         0;
-      setShowBackToTop(scrollPos > 150);
+      setShowBackToTop(scrollPos > 80);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
@@ -67,17 +64,6 @@ export default function FloatingActions() {
     }
   };
 
-  const handleEnquiryClick = (e: React.MouseEvent) => {
-    setIsOpen(false);
-    if (pathname === '/') {
-      const el = document.getElementById('admission-form');
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  };
-
   const whatsappMessage = encodeURIComponent(
     'Hello Tapovan Vatsalyadham School, I would like to enquire about Admissions for Academic Session 2027-28.'
   );
@@ -95,7 +81,7 @@ export default function FloatingActions() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to Top"
-        className={`w-10 h-10 rounded-full bg-white text-[#1b3832] border border-[#dcd7cb] shadow-lg flex items-center justify-center hover:bg-[#1b3832] hover:text-[#dfc488] hover:border-[#1b3832] transition-all duration-300 active:scale-90 cursor-pointer mr-1.5 ${
+        className={`w-10 h-10 rounded-full bg-white text-[#2d524f] border border-[#dcd7cb] shadow-lg flex items-center justify-center hover:bg-[#2d524f] hover:text-[#dfc488] hover:border-[#2d524f] transition-all duration-300 active:scale-90 cursor-pointer mr-1.5 ${
           showBackToTop
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto mb-2.5'
             : 'opacity-0 scale-75 translate-y-2 pointer-events-none h-0 w-0 p-0 m-0 border-0 overflow-hidden'
@@ -114,41 +100,43 @@ export default function FloatingActions() {
         }`}
       >
         {/* Admission Enquiry Button */}
-        <Link
-          href="/#admission-form"
-          onClick={handleEnquiryClick}
-          className="group flex items-center gap-2.5 bg-white border border-[#dfc488] text-[#1b3832] hover:bg-[#1b3832] hover:text-white px-3.5 py-2 rounded-full shadow-lg transition-all duration-150 active:scale-95 cursor-pointer"
+        <a
+          href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setIsOpen(false)}
+          className="group flex items-center gap-2.5 bg-white border border-[#dfc488] text-black hover:bg-[#2d524f] hover:text-white px-4 py-2.5 rounded-full shadow-lg transition-all duration-150 active:scale-95 cursor-pointer"
           aria-label="Admission Enquiry"
         >
-          <span className="text-xs font-semibold whitespace-nowrap">Admission Enquiry</span>
-          <span className="w-8 h-8 rounded-full bg-[#dfc488] text-[#1b3832] flex items-center justify-center shrink-0 shadow-xs">
+          <span className="text-sm font-bold whitespace-nowrap">Enquire Now</span>
+          <span className="w-8 h-8 rounded-full bg-[#dfc488] text-[#1e3835] flex items-center justify-center shrink-0 shadow-xs">
             <GraduationCap className="w-4 h-4" />
           </span>
-        </Link>
+        </a>
 
         {/* Call Helpline Button (Mobile ONLY) */}
         <a
-          href="tel:+919737691800"
+          href="tel:+919104399672"
           onClick={() => setIsOpen(false)}
-          className="md:hidden group flex items-center gap-2.5 bg-white border border-[#1b3832]/20 text-[#1b3832] hover:bg-[#1b3832] hover:text-white px-3.5 py-2 rounded-full shadow-lg transition-all duration-150 active:scale-95"
+          className="md:hidden group flex items-center gap-2.5 bg-white border border-[#2d524f]/20 text-black hover:bg-[#2d524f] hover:text-white px-4 py-2.5 rounded-full shadow-lg transition-all duration-150 active:scale-95"
           aria-label="Call School Helpline"
         >
-          <span className="text-xs font-semibold whitespace-nowrap">Call Helpline</span>
-          <span className="w-8 h-8 rounded-full bg-[#1b3832] text-[#dfc488] flex items-center justify-center shrink-0 shadow-xs">
+          <span className="text-sm font-bold whitespace-nowrap">Call Helpline</span>
+          <span className="w-8 h-8 rounded-full bg-[#2d524f] text-[#dfc488] flex items-center justify-center shrink-0 shadow-xs">
             <Phone className="w-4 h-4" />
           </span>
         </a>
 
         {/* WhatsApp Button */}
         <a
-          href={`https://wa.me/919737691800?text=${whatsappMessage}`}
+          href={`https://wa.me/919104399672?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setIsOpen(false)}
-          className="group flex items-center gap-2.5 bg-white border border-[#25D366]/40 text-[#1b3832] hover:bg-[#25D366] hover:text-white px-3.5 py-2 rounded-full shadow-lg transition-all duration-150 active:scale-95"
+          className="group flex items-center gap-2.5 bg-white border border-[#25D366]/40 text-black hover:bg-[#25D366] hover:text-white px-4 py-2.5 rounded-full shadow-lg transition-all duration-150 active:scale-95"
           aria-label="Chat on WhatsApp"
         >
-          <span className="text-xs font-semibold whitespace-nowrap">WhatsApp</span>
+          <span className="text-sm font-bold whitespace-nowrap">WhatsApp</span>
           <span className="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-xs">
             <WhatsAppIcon className="w-4 h-4 fill-current" />
           </span>
@@ -163,8 +151,8 @@ export default function FloatingActions() {
         aria-label={isOpen ? 'Close Contact Menu' : 'Open Contact Options'}
         className={`rounded-full flex items-center justify-center shadow-xl transition-all duration-300 active:scale-95 border-2 border-white cursor-pointer ${
           isOpen
-            ? 'bg-[#1b3832] text-[#dfc488] shadow-2xl'
-            : 'bg-[#1b3832] text-white hover:bg-[#244c44] hover:shadow-2xl'
+            ? 'bg-[#2d524f] text-[#dfc488] shadow-2xl'
+            : 'bg-[#2d524f] text-white hover:bg-[#244c44] hover:shadow-2xl'
         }`}
         style={{ width: '52px', height: '52px' }}
         title="Contact & Admissions"

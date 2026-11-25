@@ -9,20 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Crest-Sampled Deep Forest Green (Primary Brand)
+        // Crest-Sampled Heritage / Sage Green (Primary Brand from Logo #5B7674)
         forest: {
           50: '#f2f6f5',
           100: '#e1edea',
-          200: '#c4dbd5',
-          300: '#9bc0b7',
-          400: '#6f9f95',
-          500: '#4e8277',
-          600: '#3c675f',
-          700: '#2f514b',
-          800: '#233d38',
-          900: '#1b3832', // Primary deep green from crest
-          950: '#0e1f1c',
-          DEFAULT: '#1b3832',
+          200: '#c2dcd6',
+          300: '#9ac4bc',
+          400: '#75aba1',
+          500: '#5b7674', // Exact Logo Green from Crest
+          600: '#466764',
+          700: '#355653',
+          800: '#284643',
+          900: '#1e3835', // Deep brand green
+          950: '#142725',
+          DEFAULT: '#2d524f',
         },
         // Crest-Sampled Restrained Purple / Plum (Heritage Accent)
         plum: {
@@ -76,12 +76,12 @@ const config: Config = {
           400: '#ddd4c0',
           DEFAULT: '#faf9f5',
         },
-        // Backwards compatibility mappings
+        // Brand mappings (Logo-aligned green)
         navy: {
-          DEFAULT: '#1b3832', // Aliased to Forest Green
-          dark: '#132824',
-          light: '#2a524a',
-          subtle: '#f0f5f3',
+          DEFAULT: '#2d524f', // Brand Green matching logo
+          dark: '#1e3835',
+          light: '#3d6763',
+          subtle: '#eff6f4',
         },
         saffron: {
           DEFAULT: '#c29b38',
@@ -92,7 +92,7 @@ const config: Config = {
         cream: '#faf9f5',
       },
       fontFamily: {
-        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
     },

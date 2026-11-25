@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  /* Crest-Sampled Palette */
-  --primary-forest: #1b3832;
-  --primary-forest-dark: #132824;
-  --primary-forest-light: #285149;
+  /* Crest-Sampled Palette (Aligned with Logo Green #5B7674) */
+  --primary-forest: #2d524f;
+  --primary-forest-dark: #1e3835;
+  --primary-forest-light: #3d6763;
+  --primary-logo-green: #5b7674;
   --accent-purple: #5f4c5f;
   --accent-purple-soft: #f6f2f6;
   --accent-gold: #c29b38;
@@ -15,8 +16,8 @@
   --bg-ivory: #faf9f5;
   --bg-warm-stone: #f4f1ea;
   --border-subtle: #e5e1d8;
-  --text-main: #1e2528;
-  --text-muted: #586563;
+  --text-main: #000000;
+  --text-muted: #111827;
 
   /* Aliases for compatibility */
   --primary-navy: var(--primary-forest);
@@ -27,15 +28,19 @@
 html {
   scroll-behavior: smooth;
   max-width: 100%;
+  font-size: 16px;
 }
 
 body {
-  color: var(--text-main);
+  color: #000000;
   background-color: var(--bg-ivory);
+  font-family: var(--font-jakarta), 'Segoe UI', Roboto, Arial, sans-serif;
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
   position: relative;
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -52,14 +57,14 @@ body {
 .btn-primary {
   background-color: var(--primary-forest);
   color: #ffffff !important;
-  font-weight: 600;
-  border-radius: 6px;
+  font-weight: 700;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.025em;
+  padding: 0.75rem 1.6rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -75,14 +80,14 @@ body {
 .btn-accent {
   background-color: var(--accent-gold);
   color: #ffffff !important;
-  font-weight: 600;
-  border-radius: 6px;
+  font-weight: 700;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.025em;
+  padding: 0.75rem 1.6rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   box-shadow: 0 1px 3px rgba(194, 155, 56, 0.28);
@@ -95,16 +100,16 @@ body {
 }
 
 .btn-outline {
-  border: 1px solid var(--primary-forest);
+  border: 1.5px solid var(--primary-forest);
   color: var(--primary-forest) !important;
   background-color: transparent;
-  font-weight: 600;
-  border-radius: 6px;
+  font-weight: 700;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.8125rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
   transition: all 0.2s ease;
   text-decoration: none;
 }
@@ -116,16 +121,16 @@ body {
 }
 
 .btn-outline-white {
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.06);
-  font-weight: 600;
-  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.8125rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
   transition: all 0.2s ease;
   text-decoration: none;
 }
@@ -138,42 +143,42 @@ body {
 
 /* Institutional Badges */
 .badge-editorial {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   background-color: var(--accent-gold-soft);
-  color: var(--accent-gold-dark);
+  color: #6d4f23;
   border: 1px solid #ebdbb4;
 }
 
 .badge-forest {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   background-color: #eef4f2;
-  color: var(--primary-forest);
+  color: var(--primary-forest-dark);
   border: 1px solid #c8ded9;
 }
 
 .badge-plum {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -183,18 +188,17 @@ body {
 }
 
 .badge-navy {
-  /* Backwards compatibility */
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   background-color: #eef4f2;
-  color: var(--primary-forest);
+  color: var(--primary-forest-dark);
   border: 1px solid #c8ded9;
 }
 

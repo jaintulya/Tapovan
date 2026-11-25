@@ -15,40 +15,44 @@ export default function Ticker() {
           <div className={`ticker-track ${isPaused ? 'paused' : ''}`}>
             {/* Instance 1 */}
             <div className="flex items-center gap-10 shrink-0 pr-10">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 whitespace-nowrap">
-                <Sparkles className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                <strong className="text-[#1b3832] font-bold">Admissions 2027–28 Open:</strong>
+              <span className="inline-flex items-center gap-2 text-sm font-normal text-black whitespace-nowrap">
+                <Sparkles className="w-4 h-4 text-[#c29b38] shrink-0" />
+                <strong className="text-[#1e3835] font-bold">Admissions 2027–28 Open:</strong>
                 <span>Applications invited for Std 1 to 12 (Commerce Stream) — CBSE Boys Day School.</span>
-                <Link
-                  href="/admissions#form-section"
-                  className="font-bold text-[#856124] hover:text-[#1b3832] underline underline-offset-2 ml-1 inline-flex items-center gap-0.5"
+                <a
+                  href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#6d4f23] hover:text-[#1e3835] underline underline-offset-2 ml-1 inline-flex items-center gap-0.5"
                 >
-                  Enquire Online <ArrowRight className="w-3 h-3" />
-                </Link>
+                  Enquire Now <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </span>
-              <span className="text-slate-400">•</span>
-              <span className="text-xs text-slate-700 whitespace-nowrap">
-                Campus Visits: Monday to Saturday, 9:00 AM – 4:00 PM
+              <span className="text-black">•</span>
+              <span className="text-sm text-black font-normal whitespace-nowrap">
+                Campus Visits: Monday to Saturday, 9:00 AM – 2:00 PM
               </span>
             </div>
 
             {/* Instance 2 (Duplicate for Seamless Loop) */}
             <div className="flex items-center gap-10 shrink-0 pr-10" aria-hidden="true">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 whitespace-nowrap">
-                <Sparkles className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                <strong className="text-[#1b3832] font-bold">Admissions 2027–28 Open:</strong>
+              <span className="inline-flex items-center gap-2 text-sm font-normal text-black whitespace-nowrap">
+                <Sparkles className="w-4 h-4 text-[#c29b38] shrink-0" />
+                <strong className="text-[#1e3835] font-bold">Admissions 2027–28 Open:</strong>
                 <span>Applications invited for Std 1 to 12 (Commerce Stream) — CBSE Boys Day School.</span>
-                <Link
-                  href="/admissions#form-section"
+                <a
+                  href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   tabIndex={-1}
-                  className="font-bold text-[#856124] hover:text-[#1b3832] underline underline-offset-2 ml-1 inline-flex items-center gap-0.5"
+                  className="font-bold text-[#6d4f23] hover:text-[#1e3835] underline underline-offset-2 ml-1 inline-flex items-center gap-0.5"
                 >
-                  Enquire Online <ArrowRight className="w-3 h-3" />
-                </Link>
+                  Enquire Now <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </span>
-              <span className="text-slate-400">•</span>
-              <span className="text-xs text-slate-700 whitespace-nowrap">
-                Campus Visits: Monday to Saturday, 9:00 AM – 4:00 PM
+              <span className="text-black">•</span>
+              <span className="text-sm text-black font-normal whitespace-nowrap">
+                Campus Visits: Monday to Saturday, 9:00 AM – 2:00 PM
               </span>
             </div>
           </div>
@@ -59,7 +63,7 @@ export default function Ticker() {
           type="button"
           onClick={() => setIsPaused(!isPaused)}
           aria-label={isPaused ? 'Resume ticker animation' : 'Pause ticker animation'}
-          className="shrink-0 p-1 rounded hover:bg-[#ede6d4] text-slate-600 transition-colors"
+          className="shrink-0 p-1 rounded hover:bg-[#ede6d4] text-black transition-colors"
           title={isPaused ? 'Resume' : 'Pause'}
         >
           {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}

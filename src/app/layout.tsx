@@ -22,10 +22,32 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: 'Tapovan Vatsalyadham School (English Medium) | Premier CBSE Boys Day School, Gandhinagar',
-  description: 'Tapovan Vatsalyadham School (English Medium) - Premier CBSE affiliated English medium Boys Day School (Affiliation #430592 • School Code: 11722) in Amiyapur, Gandhinagar, Gujarat. Fostering Bhakti, Maitri, Shuddhi & Shaurya. Managed by Jivan Jagruti Trust.',
-  icons: {
-    icon: '/assets/images/logo.png',
+  metadataBase: new URL('https://tapovanvatsalyadham.com'),
+  title: 'Tapovan Vatsalyadham School (English Medium) | Premier CBSE Boys Day School, Ahmedabad',
+  description:
+    'Tapovan Vatsalyadham School (English Medium) — Premier CBSE affiliated English medium Boys Day School (Affiliation #430592 • School Code: 11722) near Tapovan Circle, Ahmedabad, Gujarat. Fostering Bhakti, Maitri, Shuddhi & Shaurya. Managed by Jivan Jagruti Trust.',
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: 'Tapovan Vatsalyadham School (English Medium)',
+    title: 'Tapovan Vatsalyadham School | CBSE Boys Day School, Ahmedabad',
+    description:
+      'Admissions Open (Session 2027–28) for Std 1 to 12 (Commerce Stream). Recognized CBSE Boys Day School near Tapovan Circle, Ahmedabad.',
+    images: [
+      {
+        url: '/assets/images/campus_aerial.jpg',
+        width: 1600,
+        height: 900,
+        alt: 'Tapovan Vatsalyadham School Campus Aerial View, Ahmedabad',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tapovan Vatsalyadham School | CBSE Boys Day School, Ahmedabad',
+    description:
+      'Recognized CBSE English Medium Boys Day School near Tapovan Circle, Ahmedabad. Classes 1 to 12 (Commerce Stream).',
+    images: ['/assets/images/campus_aerial.jpg'],
   },
 };
 
@@ -36,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${lora.variable} scroll-smooth`}>
-      <body className="font-sans antialiased bg-[#fbfbf9] text-slate-800 w-full max-w-full overflow-x-hidden relative">
+      <body className={`${plusJakartaSans.className} font-sans antialiased bg-[#fbfbf9] text-black w-full max-w-full overflow-x-hidden relative`}>
         <ScrollProgress />
         <TopBar />
         <Navbar />

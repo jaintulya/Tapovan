@@ -41,7 +41,7 @@ export default function ScrollProgress() {
   return (
     <div
       ref={barRef}
-      className="fixed top-0 left-0 right-0 z-[200] h-[3px] bg-gradient-to-r from-[#b8860b] via-[#d4af37] to-[#ffd700] origin-left pointer-events-none will-change-transform"
+      className="fixed top-0 left-0 right-0 z-[200] h-[3px] bg-gradient-to-r from-[#2d524f] via-[#c29b38] to-[#dfc488] origin-left pointer-events-none will-change-transform"
       style={{ transform: 'scaleX(0)' }}
       role="progressbar"
       aria-label="Page scroll progress"
