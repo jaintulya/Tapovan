@@ -20,49 +20,49 @@ export default function SchoolLifePage() {
     {
       time: '07:30 AM',
       title: 'Campus Arrival & Student Reporting',
-      desc: 'Students report to campus with organized entry and faculty gate supervision.',
+      desc: 'Students arrive on campus under faculty supervision.',
       tag: 'Morning Reporting'
     },
     {
       time: '07:40 AM – 08:00 AM',
       title: 'Morning Assembly, Prayers & Value Reflections',
-      desc: 'Disciplined morning assembly starting promptly at 7:40 AM: prayer, shlokas, news briefing, thought of the day, and national anthem.',
+      desc: 'Prayers, shlokas, news briefing, thought of the day, and national anthem.',
       tag: 'Morning Assembly'
     },
     {
       time: '08:00 AM – 08:20 AM',
       title: 'Period 1 (Opening Academic Session)',
-      desc: 'First core academic module in smart interactive classrooms while minds are fresh and alert.',
+      desc: 'First core academic period in smart interactive classrooms.',
       tag: 'Academic Block 1'
     },
     {
       time: '08:20 AM – 08:35 AM',
       title: 'Short Recess (Healthy Refreshment Break)',
-      desc: '15-minute healthy snack and water break to recharge boys for intensive study.',
+      desc: '15-minute snack and water break.',
       tag: 'Short Recess'
     },
     {
       time: '08:35 AM – 11:15 AM',
       title: 'Academic & Laboratory Blocks (Periods 2 to 5)',
-      desc: 'Continuous core subject learning across English, Mathematics, Sciences, Social Sciences, Hindi, and Commerce coursework.',
+      desc: 'Core lessons in English, Maths, Sciences, Social Sciences, Hindi, and Commerce.',
       tag: 'Core Academics'
     },
     {
       time: '11:15 AM – 11:45 AM',
       title: 'Lunch Break & Peer Fellowship',
-      desc: 'Wholesome 30-minute lunch break encouraging healthy dietary habits, table etiquette, and camaraderie.',
+      desc: '30-minute lunch break with peers.',
       tag: 'Lunch Break'
     },
     {
       time: '11:45 AM – 01:00 PM',
       title: 'Applied Practicals & Advanced Modules (Periods 6 & 7)',
-      desc: 'Commerce problem-solving, computer lab sessions, library reference study, and advanced academic coursework. Class 12 departs at 1:00 PM.',
+      desc: 'Commerce problem-solving, computer labs, and library study. Std 12 ends at 1:00 PM.',
       tag: 'Std 12 Dismissal 1:00 PM'
     },
     {
       time: '01:00 PM – 01:40 PM',
       title: 'Co-Curriculars, Sports Coaching & Dispersal',
-      desc: 'Period 8 dedicated to physical training, sports, clubs, and co-curricular activities. Classes 1 to 11 depart at 1:40 PM.',
+      desc: 'Physical training, sports coaching, and clubs. Std 1–11 end at 1:40 PM.',
       tag: 'Std 1–11 Dismissal 1:40 PM'
     },
   ];
@@ -79,7 +79,7 @@ export default function SchoolLifePage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Daily School Life at Tapovan"
-        description="A balanced daily timetable combining disciplined morning assembly, smart classroom instruction, practical labs, physical sports, and cultural enrichment."
+        description="Our Monday to Saturday schedule: assembly, smart classes, labs, and sports."
         image="/assets/images/campus_assembly.jpg"
         alt="Tapovan students during morning assembly"
         breadcrumbs={[{ label: 'School Life & Routine' }]}
@@ -97,7 +97,7 @@ export default function SchoolLifePage() {
                 A Productive, Well-Structured Day (Monday – Saturday)
               </h2>
               <p className="text-black text-base leading-relaxed">
-                Our school schedule is designed to maximize morning focus, balancing intensive academic blocks with refreshing physical training, mindful assembly, and healthy breaks.
+                Morning hours focus on core study, balanced with assembly, healthy breaks, and afternoon sports.
               </p>
 
               {/* Verified School Hours Summary Card */}
@@ -210,7 +210,7 @@ export default function SchoolLifePage() {
               Co-Curriculars, Houses &amp; Student Life
             </h2>
             <p className="text-black text-base">
-              Cultivating leadership, healthy competition, camaraderie, and team spirit through our four houses.
+              Building teamwork and healthy competition across our four houses.
             </p>
           </div>
 
@@ -238,7 +238,7 @@ export default function SchoolLifePage() {
               </div>
               <h3 className="text-lg font-bold text-[#1e3835] mb-2 font-serif">Sports &amp; Athletics</h3>
               <p className="text-base text-black leading-relaxed mb-4">
-                Structured physical training in Volleyball, Badminton, Table Tennis, running track, long jump, and athletic drills to foster stamina, agility, and sportsmanship.
+                Daily coaching in Volleyball, Badminton, Table Tennis, athletics, and long jump.
               </p>
               <div className="text-sm font-bold text-[#6d4f23] bg-[#fbf8f0] p-2.5 rounded border border-[#ebdbb4]">
                 Daily Guided Physical Education
@@ -251,7 +251,7 @@ export default function SchoolLifePage() {
               </div>
               <h3 className="text-lg font-bold text-[#1e3835] mb-2 font-serif">Robotics, Arts &amp; Music</h3>
               <p className="text-base text-black leading-relaxed mb-4">
-                Hands-on Robotics and AI workshops, creative Art &amp; Craft studio sessions, vocal music training, and public speaking assemblies hosted in the Ahinsa Pavilion (~250 seating).
+                Robotics and AI workshops, art studio, vocal music, and assemblies in the Ahinsa Pavilion.
               </p>
               <div className="text-sm font-bold text-[#1e3835] bg-[#f0f5f3] p-2.5 rounded border border-[#c4dbd5]">
                 Weekly Activity &amp; Club Periods
@@ -264,7 +264,7 @@ export default function SchoolLifePage() {
               </div>
               <h3 className="text-lg font-bold text-[#1e3835] mb-2 font-serif">Yoga &amp; Value-Based Living</h3>
               <p className="text-base text-black leading-relaxed mb-4">
-                Daily yogic asanas, pranayama, Surya Namaskar, and value reflections instilling honesty, respect for elders, discipline, and emotional balance.
+                Daily yoga, pranayama, Surya Namaskar, and moral value talks.
               </p>
               <div className="text-sm font-bold text-[#473648] bg-[#f8f6f8] p-2.5 rounded border border-[#e3dae4]">
                 Daily Morning Yogic Meditation
@@ -287,7 +287,7 @@ export default function SchoolLifePage() {
               <div className="p-4 bg-white border-t border-[#e5e1d8] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-serif font-bold text-base text-[#1e3835]">Disciplined March Past &amp; House Parade</h4>
-                  <p className="text-sm font-normal text-black">Cultivating synchrony, leadership, and athletic poise</p>
+                  <p className="text-sm font-normal text-black">Building teamwork, discipline, and poise.</p>
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6d4f23] bg-[#fbf8f0] px-2.5 py-1 rounded border border-[#ebdbb4]">
                   School Parade
@@ -308,7 +308,7 @@ export default function SchoolLifePage() {
               <div className="p-4 bg-white border-t border-[#e5e1d8] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-serif font-bold text-base text-[#1e3835]">Morning Prayer &amp; Assembly Gathering</h4>
-                  <p className="text-sm text-black">Daily prayer, shlokas, and mindful start to the academic day</p>
+                  <p className="text-sm text-black">Daily prayers and shlokas to begin the school day.</p>
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1e3835] bg-[#f0f5f3] px-2.5 py-1 rounded border border-[#c4dbd5]">
                   Morning Assembly

@@ -18,19 +18,19 @@ export default function AdmissionsPage() {
   const faqData = [
     {
       q: 'Which classes are accepting admissions for Session 2027-28?',
-      a: 'Admissions for Academic Session 2027-28 are open for Class 1 up to Class 12 (Commerce stream) for boys. Please note that the school begins at Class 1 (there are no pre-primary sections).',
+      a: 'Open for Class 1 to Class 12 (Commerce) for boys. Note: classes start from Class 1 (no pre-primary).',
     },
     {
       q: 'What is the minimum age requirement for Class 1 admission?',
-      a: 'As per CBSE and National Education Policy norms, the child must be 6+ years of age on or before 31st March of the admission year.',
+      a: '6+ years on or before 31st March of the admission year, per CBSE and NEP norms.',
     },
     {
       q: 'What are the daily school and office timings?',
-      a: 'Morning reporting is at 7:30 AM with assembly at 7:40 AM. Classes for Std 1 to 11 run from 7:40 AM to 1:40 PM (Std 12 to 1:00 PM). School administrative office and visiting hours are Monday to Saturday, 9:00 AM to 2:00 PM.',
+      a: 'Reporting: 7:30 AM. School: 7:40 AM – 1:40 PM (Std 12 till 1:00 PM). Office hours: Mon–Sat, 9:00 AM – 2:00 PM.',
     },
     {
       q: 'Is school bus transportation available?',
-      a: 'Yes, safe and comfortable school bus transportation is available covering major pick-up and drop-off areas across Ahmedabad and Gandhinagar.',
+      a: 'Yes, safe school buses cover major routes across Ahmedabad and Gandhinagar.',
     },
   ];
 
@@ -39,7 +39,7 @@ export default function AdmissionsPage() {
       {/* 1. Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Admissions Guidelines (Session 2027–28)"
-        description="Welcome to Tapovan Vatsalyadham School (English Medium). We are accepting applications for Class 1 up to Class 12 (Commerce Stream) — CBSE Boys Day School — for Academic Session 2027–28."
+        description="Applications open for Class 1 to Class 12 (Commerce Stream) — CBSE Boys Day School — for Session 2027–28."
         image="/assets/images/dsc00006_optimized.jpg"
         alt="Welcome to Tapovan Sanskarpith Campus and Admissions"
         breadcrumbs={[{ label: 'Admissions 2027–28' }]}
@@ -53,7 +53,7 @@ export default function AdmissionsPage() {
               <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Class 1 Age Eligibility</div>
               <div className="text-xl font-serif font-bold text-[#1e3835] mt-1.5">Minimum 6+ Years</div>
               <p className="text-base font-normal text-black mt-2 leading-relaxed">
-                Applicant boy must be 6 years or older on or before 31st March of the admission year. Pre-primary is not offered.
+                Boys must be 6+ years by 31st March of admission year (no pre-primary).
               </p>
             </div>
 
@@ -61,7 +61,7 @@ export default function AdmissionsPage() {
               <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Available Classes &amp; Stream</div>
               <div className="text-xl font-serif font-bold text-[#1e3835] mt-1.5">Classes 1 to 12 (Commerce)</div>
               <p className="text-base font-normal text-black mt-2 leading-relaxed">
-                Primary, Middle, Secondary, and Senior Secondary Commerce. Science and Arts streams are not offered.
+                Primary to Senior Secondary Commerce (Science and Arts not offered).
               </p>
             </div>
 
@@ -69,7 +69,7 @@ export default function AdmissionsPage() {
               <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">School Category</div>
               <div className="text-xl font-serif font-bold text-[#1e3835] mt-1.5">Boys Day School (English Medium)</div>
               <p className="text-base font-normal text-black mt-2 leading-relaxed">
-                CBSE Affiliation #430592 • School Code: 11722. Recognized day school with daily reporting at 7:30 AM.
+                CBSE #430592 • Code 11722 • Day school starting at 7:30 AM.
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function AdmissionsPage() {
               Simple 4-Step Enrollment Procedure
             </h2>
             <p className="text-black text-base font-normal mt-3 leading-relaxed">
-              Transparent, parent-friendly admission process designed for clarity and guidance.
+              Four simple steps from online enquiry to seat confirmation.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function AdmissionsPage() {
                 </div>
                 <h3 className="text-xl font-bold text-[#1e3835] mb-2 font-serif">Online Enquiry</h3>
                 <p className="text-base font-normal text-black leading-relaxed mb-4">
-                  Fill out the preliminary enquiry form online with student details and grade.
+                  Submit student details and grade online.
                 </p>
               </div>
               <a
@@ -118,7 +118,7 @@ export default function AdmissionsPage() {
                 </div>
                 <h3 className="text-xl font-bold text-[#1e3835] mb-2 font-serif">Campus Visit</h3>
                 <p className="text-base font-normal text-black leading-relaxed mb-4">
-                  Visit our Amiyapur campus (Mon–Sat, 9:00 AM – 2:00 PM) to inspect smart classrooms, labs, and grounds.
+                  Tour classrooms, labs, and grounds (Mon–Sat, 9:00 AM – 2:00 PM).
                 </p>
               </div>
               <Link href="/contact" className="text-base font-bold text-[#1e3835] hover:underline inline-flex items-center gap-1.5">
@@ -134,7 +134,7 @@ export default function AdmissionsPage() {
                 </div>
                 <h3 className="text-xl font-bold text-[#1e3835] mb-2 font-serif">Counsellor Interaction</h3>
                 <p className="text-base font-normal text-black leading-relaxed mb-4">
-                  One-on-one dialogue with the admission counsellor to discuss academic readiness and school values.
+                  Brief parent-counsellor meeting on student readiness.
                 </p>
               </div>
               <span className="text-sm sm:text-base text-black font-bold">Academic Guidance</span>
@@ -147,7 +147,7 @@ export default function AdmissionsPage() {
                 </div>
                 <h3 className="text-xl font-bold text-[#1e3835] mb-2 font-serif">Document Submission</h3>
                 <p className="text-base font-normal text-black leading-relaxed mb-4">
-                  Submit required verified documents at the administrative office to confirm provisional admission.
+                  Submit documents at the school office to confirm admission.
                 </p>
               </div>
               <span className="text-sm sm:text-base text-black font-bold">Office Verification</span>
@@ -167,7 +167,7 @@ export default function AdmissionsPage() {
               Required Documents for Admission
             </h2>
             <p className="text-black text-base font-normal mt-2 max-w-2xl leading-relaxed">
-              Please keep self-attested photocopies ready for submission during campus interaction:
+              Bring self-attested photocopies during your campus visit:
             </p>
           </div>
 
@@ -198,7 +198,7 @@ export default function AdmissionsPage() {
                   Current Fee Details
                 </h3>
                 <p className="text-base font-normal text-black leading-relaxed mt-2">
-                  Fee details for Academic Session 2027–28 are provided directly by contacting the school administrative office or during your campus visit.
+                  Fee details for 2027–28 are shared by the school office or during your visit.
                 </p>
               </div>
               <div className="pt-4 border-t border-[#ebdbb4]/70 space-y-2.5">
@@ -256,7 +256,7 @@ export default function AdmissionsPage() {
               Frequently Asked Questions
             </h2>
             <p className="text-base font-normal text-black leading-relaxed">
-              Clear answers regarding admissions, eligibility, bus transportation, and school timings.
+              Quick answers on admissions, eligibility, buses, and school timings.
             </p>
           </div>
 

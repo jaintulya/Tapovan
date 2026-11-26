@@ -40,7 +40,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-white text-base leading-relaxed max-w-sm">
-              Dedicated to academic excellence and ethical leadership under the philanthropic stewardship of <strong>Jivan Jagruti Trust</strong>. Fostering Bhakti, Maitri, Shuddhi, and Shaurya.
+              CBSE Boys Day School (English Medium) run by <strong>Jivan Jagruti Trust</strong> — Bhakti, Maitri, Shuddhi, and Shaurya.
             </p>
 
             {/* Social Media Links */}

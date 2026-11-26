@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Privacy Policy & Parent Data Protection"
-        description="Our institutional commitment to protecting student and parent information in accordance with educational records standards."
+        description="How Tapovan Vatsalyadham School collects and protects parent and student information."
         image="/assets/images/campus_walk.jpg"
         alt="Tapovan Vatsalyadham Campus Walkway"
         breadcrumbs={[{ label: 'Privacy Policy' }]}

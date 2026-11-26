@@ -10,7 +10,7 @@ export default function ContactPage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Contact Campus Office & Directions"
-        description="Reach out regarding admissions for Session 2027–28, curriculum details, or to schedule a campus visit with our admissions team at Amiyapur, near Tapovan Circle."
+        description="Contact our campus office near Tapovan Circle for admissions or visits."
         image="/assets/images/campus_courtyard.jpg"
         alt="Tapovan Vatsalyadham Campus Courtyard"
         breadcrumbs={[{ label: 'Contact Us' }]}
@@ -27,7 +27,7 @@ export default function ContactPage() {
               Tapovan Vatsalyadham School (English Medium)
             </h2>
             <p className="text-black text-base sm:text-[17px] leading-relaxed mt-3">
-              Located near Tapovan Circle, Ahmedabad. Easily accessible from across Ahmedabad (Chandkheda, Motera, Sabarmati, SG Highway) and Gandhinagar. Our administration office is open Monday through Saturday to welcome parents and prospective students.
+              Near Tapovan Circle, easily accessible from Ahmedabad and Gandhinagar. Open Monday to Saturday.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-[#1e3835] text-lg mb-1 font-serif">School Reception &amp; Admissions</h3>
-                  <p className="text-black text-sm sm:text-base mb-2">General inquiries, admission helpline &amp; campus visits</p>
+                  <p className="text-black text-sm sm:text-base mb-2">Admission helpline &amp; campus visits</p>
                   <a href="tel:+919104399672" className="text-black font-bold hover:underline text-lg">
                     +91 9104399672
                   </a>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-black text-lg mb-1 font-serif">WhatsApp Helpdesk</h3>
-                  <p className="text-black text-sm sm:text-base mb-2">Instant answers regarding admission criteria &amp; school tour bookings</p>
+                  <p className="text-black text-sm sm:text-base mb-2">Quick answers on admissions and visits</p>
                   <a
                     href="https://wa.me/919104399672?text=Hello%20Tapovan%20Vatsalyadham%20School,%20I%20would%20like%20to%20enquire%20about%20Admissions%20for%20Session%202027-28."
                     target="_blank"
@@ -151,7 +151,7 @@ export default function ContactPage() {
                     Apply for Admission or Schedule a Visit
                   </h3>
                   <p className="text-black text-base leading-relaxed mt-3">
-                    Admissions are open for Class 1 up to Class 12 (Commerce Stream) for boys. Parents seeking admission can directly submit an online enquiry:
+                    Admissions open for Class 1 to Class 12 (Commerce) for boys. Submit your enquiry online:
                   </p>
                 </div>
 
@@ -238,7 +238,7 @@ export default function ContactPage() {
                   Campus Location &amp; Visiting Hours
                 </h3>
                 <p className="text-black text-base leading-relaxed mt-3">
-                  Located near Tapovan Circle, Amiyapur. Parents and guardians are welcome to visit for guided admissions walkthroughs.
+                  Near Tapovan Circle, Amiyapur. Visit us for a guided campus tour.
                 </p>
               </div>
 

@@ -66,7 +66,7 @@ export default function MandatoryDisclosurePage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="CBSE Mandatory Public Disclosure (Appendix IX)"
-        description="Statutory compliance as mandated by the Central Board of Secondary Education (CBSE), New Delhi. Affiliation No. 430592 • School Code: 11722."
+        description="CBSE statutory compliance records for Affiliation No. 430592 and School Code 11722."
         image="/assets/images/school_building.jpg"
         alt="Tapovan Vatsalyadham School Campus Building"
         breadcrumbs={[{ label: 'CBSE Mandatory Disclosure' }]}

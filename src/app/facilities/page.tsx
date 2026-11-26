@@ -17,7 +17,7 @@ export default function FacilitiesPage() {
       title: 'Composite, Computer & Mathematics Laboratories',
       category: 'Practical Learning',
       image: '/assets/images/science_lab_students_1.jpg',
-      desc: 'Dedicated practical learning laboratories including Composite Science Lab (Physics, Chemistry, Biology) and Mathematics Lab for hands-on conceptual experimentation under expert faculty supervision.',
+      desc: 'Hands-on Physics, Chemistry, Biology, and Mathematics labs supervised by faculty.',
       specs: ['Composite Science Lab', 'Computer Lab', 'Mathematics Lab'],
     },
     {
@@ -25,7 +25,7 @@ export default function FacilitiesPage() {
       title: 'Computer Laboratory (40+ Workstations)',
       category: 'Digital Literacy',
       image: '/assets/images/computer_lab_students_1.jpg',
-      desc: 'Modern computer laboratory featuring 40 plus individual student computer workstations, high-speed fiber internet, and supervised digital education covering foundational computing and digital literacy.',
+      desc: '40+ student workstations with fiber internet for supervised digital learning.',
       specs: ['40+ Computer Workstations', 'High-Speed Fiber Internet', 'Supervised Computing Curriculum'],
     },
     {
@@ -33,7 +33,7 @@ export default function FacilitiesPage() {
       title: 'School Library & Academic Reading Center',
       category: 'Books & Reference',
       image: '', // Left empty as requested
-      desc: 'Supervised reading and reference center housing more than 1,000 books, academic journals, NCERT reference collections, and educational periodicals, featuring a comfortable seating capacity of 50 students.',
+      desc: 'Quiet reading room with 1,000+ books, NCERT references, and seating for 50 students.',
       specs: ['More than 1,000+ Books & Journals', 'Seating Capacity: 50 Students', 'Designated Reading Periods'],
     },
     {
@@ -41,7 +41,7 @@ export default function FacilitiesPage() {
       title: 'Ahinsa Pavilion (Multipurpose Assembly Hall)',
       category: 'Events & Culture',
       image: '', // Left empty as requested
-      desc: 'The Ahinsa Pavilion is our official multipurpose assembly hall with an approximate seating capacity of 250 students. Designed for daily morning prayers, shloka recitations, inter-house debates, cultural programs, and school celebrations.',
+      desc: '250-seat hall for morning prayers, shloka recitals, debates, and school events.',
       specs: ['Name: Ahinsa Pavilion', 'Approx. Seating Capacity: 250', 'Stage & Acoustic PA System'],
     },
     {
@@ -49,7 +49,7 @@ export default function FacilitiesPage() {
       title: 'Sports Facilities & Athletics Ground',
       category: 'Athletics & Games',
       image: '/assets/images/sports_ground.jpg',
-      desc: 'Open grounds and courts dedicated to daily physical education, sports coaching, and inter-house competitions. Features facilities for Volleyball, Badminton, Table Tennis, running track, and long jump pit.',
+      desc: 'Grounds and courts for Volleyball, Badminton, Table Tennis, athletics, and long jump.',
       specs: ['Volleyball & Badminton Courts', 'Table Tennis Facilities', 'Athletics: Long Jump & Running'],
     },
     {
@@ -57,7 +57,7 @@ export default function FacilitiesPage() {
       title: 'Special Activities (Music, Art & Robotics/AI)',
       category: 'Creative & Tech Arts',
       image: '/assets/images/school_activity.jpg',
-      desc: 'Nurturing well-rounded student talent with structured training in vocal & instrumental Music, creative Art & Craft studio sessions, and foundational exposure to Robotics and Artificial Intelligence (AI).',
+      desc: 'Guided training in vocal & instrumental music, art studio, robotics, and AI.',
       specs: ['Vocal & Instrumental Music', 'Creative Art & Craft Studio', 'Robotics and AI Programs'],
     },
     {
@@ -65,7 +65,7 @@ export default function FacilitiesPage() {
       title: 'Transport Facilities (School Bus Fleet)',
       category: 'Safe Transportation',
       image: '/assets/images/tapovan_school_bus.jpg',
-      desc: 'School bus availability: YES. Safe, dedicated school bus transportation covering major pick-up and drop-off areas across Ahmedabad and Gandhinagar with trained drivers and attendants.',
+      desc: 'Safe school buses covering major routes across Ahmedabad and Gandhinagar.',
       specs: ['School Bus Availability: YES', 'Ahmedabad Coverage', 'Gandhinagar Coverage'],
     },
   ];
@@ -75,7 +75,7 @@ export default function FacilitiesPage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Campus Infrastructure & Facilities"
-        description="Comprehensive learning infrastructure on our campus near Tapovan Circle, Ahmedabad, designed for academic excellence, scientific practicals, physical health, and student safety."
+        description="Smart classrooms, science and computer labs, library, Ahinsa Pavilion, sports grounds, and school buses."
         image="/assets/images/school_building.jpg"
         alt="Tapovan Vatsalyadham Academic Campus Building"
         breadcrumbs={[{ label: 'Campus Facilities' }]}
@@ -91,7 +91,7 @@ export default function FacilitiesPage() {
               Campus Infrastructure &amp; Facilities
             </h2>
             <p className="text-black text-base leading-relaxed">
-              Seven purpose-built facilities maintained to support daily learning, physical vigor, and student safety without compromise.
+              Seven dedicated facilities built for daily learning, sports, and student safety.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export default function FacilitiesPage() {
               <span className="text-xs sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Guided Walkthrough</span>
               <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#1e3835]">Schedule a Campus Walkthrough</h3>
               <p className="text-base text-black leading-relaxed">
-                Parents are warmly invited to inspect our digital smart classrooms, composite labs, Ahinsa Pavilion, sports grounds, and school buses in person. Admissions desk is open Monday to Saturday, 9:00 AM – 2:00 PM.
+                Visit to see our smart classrooms, labs, Ahinsa Pavilion, grounds, and school buses (Mon–Sat, 9:00 AM – 2:00 PM).
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

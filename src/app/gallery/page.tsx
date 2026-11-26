@@ -30,7 +30,7 @@ export default function GalleryPage() {
       id: 'campus',
       badge: 'Campus & Architecture',
       title: 'School Campus & Infrastructure',
-      subtitle: 'Peaceful learning environment near Tapovan Circle, Ahmedabad with academic building, courtyards, and green grounds.',
+      subtitle: 'Academic building, courtyards, and open grounds near Tapovan Circle.',
       photos: [
         {
           id: 'c1',
@@ -80,7 +80,7 @@ export default function GalleryPage() {
       id: 'academics',
       badge: 'Academics & Labs',
       title: 'Classrooms & Practical Laboratories',
-      subtitle: 'Smart digital interactive classrooms, faculty guidance, composite science labs, and computer practicals.',
+      subtitle: 'Smart classrooms, science labs, and computer practicals.',
       photos: [
         {
           id: 'a1',
@@ -148,7 +148,7 @@ export default function GalleryPage() {
       id: 'sports',
       badge: 'Sports & Athletics',
       title: 'Sports Meets, Athletics & Morning Yoga',
-      subtitle: 'Annual sports day competitions, track sprints, baton relays, podium ceremonies, and morning yoga sessions.',
+      subtitle: 'Sports day races, podium wins, and morning yoga.',
       photos: [
         {
           id: 's1',
@@ -186,7 +186,7 @@ export default function GalleryPage() {
       id: 'events',
       badge: 'Events & Celebrations',
       title: 'Cultural Events, Assemblies & Annual Functions',
-      subtitle: 'Disciplined morning assembly prayers, annual day stage performances, theatrical skits, and traditional music.',
+      subtitle: 'Morning prayers, march past, annual day, and music.',
       photos: [
         {
           id: 'e1',
@@ -343,7 +343,7 @@ export default function GalleryPage() {
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Campus Photo & Video Gallery"
-        description="Authentic photo and video records of daily school life, smart classes, science practicals, athletic tournaments, and cultural celebrations."
+        description="Photos and videos of daily school life, smart classrooms, labs, sports, and celebrations."
         image="/assets/images/campus_aerial.jpg"
         alt="Tapovan Vatsalyadham Campus Aerial View"
         breadcrumbs={[{ label: 'Photo & Video Gallery' }]}
@@ -424,7 +424,7 @@ export default function GalleryPage() {
                       Campus Drone Video Tour &amp; Aerial Showcase
                     </h2>
                     <p className="text-white text-sm sm:text-base mt-1 max-w-2xl leading-relaxed">
-                      High-definition aerial drone footage showcasing our campus building, sports grounds, and peaceful surroundings near Tapovan Circle, Ahmedabad.
+                      Aerial drone tour of our campus building, sports grounds, and surroundings near Tapovan Circle.
                     </p>
                   </div>
                   <span className="self-start md:self-auto bg-white/15 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border border-white/25 whitespace-nowrap">

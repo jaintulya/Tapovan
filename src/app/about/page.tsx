@@ -14,61 +14,60 @@ export default function AboutPage() {
     {
       title: 'Bhakti (भक्ति)',
       subtitle: 'Devotion & Gratitude',
-      desc: 'Cultivating reverence for knowledge, respect for parents and teachers, and a humble sense of gratitude toward society and the nation.',
+      desc: 'Respect for knowledge, parents, teachers, and elders.',
       color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
     },
     {
       title: 'Maitri (मैत्री)',
-      subtitle: 'Brotherhood & Fellowship',
-      desc: 'Fostering deep camaraderie, empathy, and mutual support among boys, encouraging collaborative learning and lifelong friendships.',
+      subtitle: 'Brotherhood & Teamwork',
+      desc: 'Friendship, empathy, and mutual care among students.',
       color: 'bg-[#f0f5f3] border-[#c4dbd5] text-[#1e3835]',
     },
     {
       title: 'Shuddhi (शुद्धि)',
-      subtitle: 'Purity in Thought & Action',
-      desc: 'Instilling mental clarity, ethical discipline, and truthfulness in daily choices, personal habits, and academic honesty.',
+      subtitle: 'Purity in Thought',
+      desc: 'Honesty, clean daily habits, and moral discipline.',
       color: 'bg-[#f8f6f8] border-[#e3dae4] text-[#473648]',
     },
     {
       title: 'Shaurya (शौर्य)',
       subtitle: 'Courage & Resilience',
-      desc: 'Building inner fortitude, sportsmanship, and mental stamina to face challenges, accept failures gracefully, and lead with confidence.',
+      desc: 'Confidence, sportsmanship, and strength to face challenges.',
       color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
     },
   ];
 
   return (
     <>
-      {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="About Tapovan Vatsalyadham"
-        description="A recognized CBSE affiliated Boys Day School managed by Jivan Jagruti Trust, dedicated to intellectual clarity, ethical leadership, and academic excellence."
+        description="CBSE Boys Day School (English Medium) near Tapovan Circle, Ahmedabad, managed by Jivan Jagruti Trust."
         image="/assets/images/campus_aerial.jpg"
         alt="Tapovan Vatsalyadham Campus Aerial Overview"
         breadcrumbs={[{ label: 'About Us' }]}
       />
 
-      {/* Main Introduction & Institutional Heritage */}
-      <section className="py-20 bg-white">
+      {/* Introduction */}
+      <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-            <div className="lg:col-span-6 space-y-5">
-              <span className="badge-editorial">Institutional Heritage</span>
+            <div className="lg:col-span-6 space-y-4">
+              <span className="badge-editorial">About Our School</span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1e3835] font-serif leading-tight">
-                Education Grounded in Excellence &amp; Values
+                Quality Education Grounded in Values
               </h2>
               <div className="inline-block bg-[#fbf8f0] text-[#6d4f23] border border-[#ebdbb4] text-sm font-serif font-bold px-3.5 py-1.5 rounded">
                 Motto: धर्मो रक्षति रक्षितः
               </div>
-              <p className="text-black text-base sm:text-[17px] leading-relaxed">
-                <strong>Tapovan Vatsalyadham School (English Medium)</strong> is an English-medium CBSE affiliated Boys Day School (Affiliation No. <strong>430592</strong> • School Code: <strong>11722</strong>, Affiliated since 2025) located at Tapovan Sanskar Pith, near Tapovan Circle, Amiyapur, Ahmedabad.
+              <p className="text-black text-base sm:text-[17px] font-normal leading-relaxed">
+                <strong>Tapovan Vatsalyadham School (English Medium)</strong> is a CBSE Boys Day School (Affiliation #<strong>430592</strong> • Code: <strong>11722</strong>, est. 2025) near Tapovan Circle, Ahmedabad.
               </p>
-              <p className="text-black text-base sm:text-[17px] leading-relaxed">
-                Managed under the philanthropic stewardship of <strong>Jivan Jagruti Trust</strong>, our campus spans ~4.82 acres (19,525 sq. meters) of peaceful, distraction-free environment. Led by Principal <strong>Mrs. Rupa Chirag Shah (M.Sc., M.Ed.)</strong>, our school provides balanced schooling from Class 1 through Class 12 (offering the Commerce stream at the Senior Secondary level).
+              <p className="text-black text-base sm:text-[17px] font-normal leading-relaxed">
+                Managed by <strong>Jivan Jagruti Trust</strong> on a peaceful 4.82-acre campus (19,525 sq. m) and led by Principal <strong>Mrs. Rupa Chirag Shah (M.Sc., M.Ed.)</strong>, the school offers Classes 1 to 12 (Commerce Stream).
               </p>
-              <div className="p-5 bg-[#fbf8f0] rounded-xl border border-[#ebdbb4] text-base text-black font-serif italic leading-relaxed font-medium">
-                &quot;To shape academically accomplished young men who think with clarity, are future fluent, stand strong and resilient and lead beyond self — living Bhakti, Maitri, Shuddhi and Shaurya through their choices and actions.&quot;
+              <div className="p-5 bg-[#fbf8f0] rounded-xl border border-[#ebdbb4] text-base text-black font-serif italic leading-relaxed">
+                &quot;Shaping confident, capable young men who live Bhakti, Maitri, Shuddhi, and Shaurya every day.&quot;
               </div>
             </div>
 
@@ -85,7 +84,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-4 bg-[#faf9f5] border-t border-[#e5e1d8] text-sm text-black flex items-center justify-between">
                   <span className="font-bold text-[#1e3835]">Tapovan Campus, Ahmedabad</span>
-                  <span className="text-sm text-black font-medium">19,525 sq. m Campus Grounds</span>
+                  <span className="text-sm text-black font-normal">19,525 sq. m Campus</span>
                 </div>
               </div>
             </div>
@@ -95,16 +94,16 @@ export default function AboutPage() {
       </section>
 
       {/* The 4 Core Virtues */}
-      <section className="py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
+      <section className="py-16 sm:py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
-            <span className="badge-editorial">Foundational Values</span>
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+            <span className="badge-editorial">Core Values</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1e3835] font-serif">
-              The Four Virtues of Tapovan
+              Four Pillars of Student Life
             </h2>
-            <p className="text-black text-base">
-              Our code of student life that translates Indian heritage into practical leadership principles.
+            <p className="text-black text-base font-normal">
+              Four principles every Tapovan student practices daily.
             </p>
           </div>
 
@@ -116,11 +115,11 @@ export default function AboutPage() {
                     Virtue 0{i + 1}
                   </div>
                   <h3 className="text-xl font-bold font-serif mb-1">{v.title}</h3>
-                  <div className="text-sm font-bold mb-3">{v.subtitle}</div>
-                  <p className="text-base text-black leading-relaxed">{v.desc}</p>
+                  <div className="text-sm font-bold mb-2">{v.subtitle}</div>
+                  <p className="text-base font-normal text-black leading-relaxed">{v.desc}</p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-black/15 flex items-center gap-1.5 text-sm font-bold text-black">
-                  <CheckCircle className="w-4 h-4 shrink-0" /> Values in Daily Practice
+                  <CheckCircle className="w-4 h-4 shrink-0" /> Daily Practice
                 </div>
               </div>
             ))}
@@ -130,16 +129,16 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, Vision & Philosophy Cards */}
-      <section id="vision" className="py-20 bg-white border-t border-[#e5e1d8]">
+      <section id="vision" className="py-16 sm:py-20 bg-white border-t border-[#e5e1d8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
-            <span className="badge-editorial">Institutional Framework</span>
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+            <span className="badge-editorial">Direction</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1e3835] font-serif">
               Mission, Vision &amp; Philosophy
             </h2>
-            <p className="text-black text-base">
-              The pillars that guide our curriculum, daily interactions, and educational commitments.
+            <p className="text-black text-base font-normal">
+              What guides our teaching and campus culture.
             </p>
           </div>
 
@@ -149,8 +148,8 @@ export default function AboutPage() {
                 <Target className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-serif font-bold text-[#1e3835] mb-2">Our Mission</h3>
-              <p className="text-black text-base leading-relaxed">
-                To nurture sensitive, industrious, resilient, and morally grounded leaders who think critically, act ethically, and contribute constructively to the community and the nation.
+              <p className="text-black text-base font-normal leading-relaxed">
+                Raise hardworking, honest, and resilient young leaders who serve society well.
               </p>
             </div>
 
@@ -159,8 +158,8 @@ export default function AboutPage() {
                 <Eye className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-serif font-bold text-[#1e3835] mb-2">Our Vision</h3>
-              <p className="text-black text-base leading-relaxed">
-                To transform our institution into a vibrant center of holistic learning that unfolds the unique potential of each boy through academic rigor, sports, and value education.
+              <p className="text-black text-base font-normal leading-relaxed">
+                Bring out every boy&apos;s best through academics, sports, and values.
               </p>
             </div>
 
@@ -169,8 +168,8 @@ export default function AboutPage() {
                 <Lightbulb className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-serif font-bold text-[#1e3835] mb-2">Our Philosophy</h3>
-              <p className="text-black text-base leading-relaxed">
-                Every child is unique. We kindle intellectual curiosity and moral depth, steering away from robotic memorization toward deep conceptual clarity and lifelong integrity.
+              <p className="text-black text-base font-normal leading-relaxed">
+                Every child learns best through curiosity and clear concepts — never rote memorization.
               </p>
             </div>
           </div>
@@ -179,28 +178,28 @@ export default function AboutPage() {
       </section>
 
       {/* Sponsoring Trust Governance */}
-      <section id="governance" className="py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
+      <section id="governance" className="py-16 sm:py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#2d524f] text-white rounded-2xl border border-[#355653] p-8 sm:p-12 shadow-xl">
             <div className="max-w-3xl space-y-4">
               <span className="badge-editorial bg-[#fbf8f0] text-[#6d4f23] border-none">
-                Governance &amp; Stewardship
+                Management
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold font-serif">
                 Managed By Jivan Jagruti Trust
               </h2>
-              <p className="text-white text-base leading-relaxed">
-                The Jivan Jagruti Trust operates Tapovan Vatsalyadham School on non-profit, philanthropic principles. The managing committee ensures that modern school infrastructure, sports grounds, and qualified faculty serve the holistic growth of students without commercial distortion.
+              <p className="text-white text-base font-normal leading-relaxed">
+                Operated by Jivan Jagruti Trust as a non-profit institution focused on quality facilities, sports, and dedicated faculty.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <a href="/assets/docs/trust-certificate.pdf" target="_blank" className="btn-accent text-sm sm:text-base font-bold">
-                  <FileText className="w-4 h-4 mr-1" /> Trust Registration Certificate
+                  <FileText className="w-4 h-4 mr-1" /> Trust Certificate
                 </a>
                 <a href="/assets/docs/smc-committee.pdf" target="_blank" className="btn-outline-white text-sm sm:text-base font-bold">
-                  <Users className="w-4 h-4 mr-1" /> School Management Committee (SMC)
+                  <Users className="w-4 h-4 mr-1" /> Managing Committee (SMC)
                 </a>
                 <Link href="/mandatory-disclosure" className="btn-outline-white text-sm sm:text-base font-bold">
-                  <ShieldCheck className="w-4 h-4 mr-1" /> All CBSE Public Disclosures
+                  <ShieldCheck className="w-4 h-4 mr-1" /> CBSE Disclosures
                 </Link>
               </div>
             </div>
