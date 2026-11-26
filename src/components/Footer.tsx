@@ -15,7 +15,7 @@ import {
 export default function Footer() {
   return (
     <footer className="bg-[#1e3835] text-white text-sm border-t border-[#284643] select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-9 pb-8 sm:pb-5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-9 pb-20 sm:pb-5">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-6 pb-6 border-b border-[#284643]">
 
           {/* Column 1: School Identity & Location */}

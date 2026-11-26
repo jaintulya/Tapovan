@@ -44,16 +44,14 @@ export default function AdmissionsPage() {
       title: 'Counsellor Interaction',
       desc: 'Brief parent-counsellor meeting on student readiness.',
       badgeClass: 'bg-[#5f4c5f] text-white',
-      ctaType: 'note' as const,
-      note: 'Academic Guidance',
+      ctaType: 'none' as const,
     },
     {
       num: '04',
       title: 'Document Submission',
       desc: 'Submit documents at the school office to confirm admission.',
       badgeClass: 'bg-[#2d524f] text-white',
-      ctaType: 'note' as const,
-      note: 'Office Verification',
+      ctaType: 'none' as const,
     },
   ];
 
@@ -148,8 +146,8 @@ export default function AdmissionsPage() {
                 </div>
                 <h3 className="text-lg font-bold text-[#1e3835] font-serif leading-tight">{step.title}</h3>
                 <p className="text-sm font-normal text-black leading-snug mt-1">{step.desc}</p>
-                <div className="mt-1.5">
-                  {step.ctaType === 'enquiry' && (
+                {step.ctaType === 'enquiry' && (
+                  <div className="mt-1.5">
                     <a
                       href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
                       target="_blank"
@@ -158,16 +156,15 @@ export default function AdmissionsPage() {
                     >
                       <span>Enquire Now &rarr;</span>
                     </a>
-                  )}
-                  {step.ctaType === 'map' && (
+                  </div>
+                )}
+                {step.ctaType === 'map' && (
+                  <div className="mt-1.5">
                     <Link href="/contact" className="text-sm font-bold text-[#1e3835] hover:underline inline-flex items-center gap-1">
                       <span>View Campus Map &rarr;</span>
                     </Link>
-                  )}
-                  {step.ctaType === 'note' && (
-                    <span className="text-xs font-bold text-[#6d4f23] uppercase tracking-wider">{step.note}</span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -199,9 +196,6 @@ export default function AdmissionsPage() {
                     <span>View Campus Map</span>
                     <span>&rarr;</span>
                   </Link>
-                )}
-                {step.ctaType === 'note' && (
-                  <span className="text-sm sm:text-base text-black font-bold">{step.note}</span>
                 )}
               </div>
             ))}
@@ -379,19 +373,19 @@ export default function AdmissionsPage() {
               </div>
             </div>
 
-            {/* Quick Criteria Strip: 3-Col Compact Strip on Mobile too */}
-            <div className="mt-6 sm:mt-8 grid grid-cols-3 gap-2 sm:gap-3 text-left max-w-2xl mx-auto">
-              <div className="p-2.5 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
-                <span className="font-bold text-[#6d4f23] block text-[10px] sm:text-sm uppercase tracking-wider">Grades</span>
-                <span className="text-xs sm:text-base font-bold text-black mt-0.5 block leading-tight">Std 1–12 Comm.</span>
+            {/* Quick Criteria Strip: Un-abbreviated clean layout on mobile & desktop */}
+            <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 text-left max-w-2xl mx-auto">
+              <div className="col-span-2 sm:col-span-1 p-3 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
+                <span className="font-bold text-[#6d4f23] block text-xs sm:text-sm uppercase tracking-wider">Grades</span>
+                <span className="text-sm sm:text-base font-bold text-black mt-0.5 block leading-tight">Std 1 to 12 (Commerce)</span>
               </div>
-              <div className="p-2.5 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
-                <span className="font-bold text-[#6d4f23] block text-[10px] sm:text-sm uppercase tracking-wider">Class 1 Age</span>
-                <span className="text-xs sm:text-base font-bold text-black mt-0.5 block leading-tight">Min 6+ years</span>
+              <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
+                <span className="font-bold text-[#6d4f23] block text-xs sm:text-sm uppercase tracking-wider">Class 1 Age</span>
+                <span className="text-sm sm:text-base font-bold text-black mt-0.5 block leading-tight">Min 6+ years</span>
               </div>
-              <div className="p-2.5 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
-                <span className="font-bold text-[#6d4f23] block text-[10px] sm:text-sm uppercase tracking-wider">School Type</span>
-                <span className="text-xs sm:text-base font-bold text-black mt-0.5 block leading-tight">Boys Day CBSE</span>
+              <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#ebdcb8]">
+                <span className="font-bold text-[#6d4f23] block text-xs sm:text-sm uppercase tracking-wider">Category</span>
+                <span className="text-sm sm:text-base font-bold text-black mt-0.5 block leading-tight">Boys Day School</span>
               </div>
             </div>
 

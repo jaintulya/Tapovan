@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   GraduationCap,
   ChevronDown,
@@ -23,8 +23,37 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const pathname = usePathname();
+  const router = useRouter();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+
+  // Warm-prefetch all site routes on browser idle so dropdown & drawer clicks switch instantaneously
+  useEffect(() => {
+    const routesToWarm = [
+      '/',
+      '/about',
+      '/academics',
+      '/facilities',
+      '/school-life',
+      '/gallery',
+      '/mandatory-disclosure',
+      '/admissions',
+      '/contact',
+      '/privacy-policy',
+    ];
+    const warmAll = () => {
+      routesToWarm.forEach((route) => {
+        router.prefetch(route);
+      });
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(warmAll, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(warmAll, 250);
+    return () => clearTimeout(timer);
+  }, [router]);
 
   // Track scroll position for sticky border/shadow
   useEffect(() => {

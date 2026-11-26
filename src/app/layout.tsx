@@ -57,7 +57,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${lora.variable} scroll-smooth`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${lora.variable}`}>
+      <head>
+        <link rel="dns-prefetch" href="https://sclcampus.com" />
+        <link rel="preconnect" href="https://sclcampus.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://maps.google.com" />
+      </head>
       <body className={`${plusJakartaSans.className} font-sans antialiased bg-[#fbfbf9] text-black w-full max-w-full overflow-x-hidden relative`}>
         <ScrollProgress />
         <TopBar />

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { Sparkles, ArrowRight, Pause, Play } from 'lucide-react';
 
 export default function Ticker() {

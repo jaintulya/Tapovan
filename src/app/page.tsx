@@ -54,28 +54,28 @@ export default function HomePage() {
       tabLabel: 'Primary',
       range: 'Std 1–5',
       title: 'Primary Wing',
-      focus: 'Focus: Strong Foundations',
+      focus: 'Strong Foundations',
       desc: 'English, Math, EVS, languages, and computer basics.',
     },
     {
       tabLabel: 'Middle',
       range: 'Std 6–8',
       title: 'Middle Wing',
-      focus: 'Focus: Practical Inquiry',
+      focus: 'Practical Inquiry',
       desc: 'Science, Math, Social Science, Sanskrit, and IT.',
     },
     {
       tabLabel: 'Secondary',
       range: 'Std 9–10',
       title: 'Secondary Wing',
-      focus: 'Focus: Board Excellence',
+      focus: 'CBSE Board Excellence',
       desc: 'CBSE board exam prep, science labs, and mock tests.',
     },
     {
       tabLabel: 'Commerce',
       range: 'Std 11–12',
       title: 'Commerce Stream',
-      focus: 'Focus: Commerce & CA Prep',
+      focus: 'Commerce & Accountancy',
       desc: 'Accountancy, Business Studies, Economics & electives.',
       accentGold: true,
     },
@@ -391,15 +391,11 @@ export default function HomePage() {
                     <IconComp className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif font-bold text-base text-[#1e3835] truncate">
-                        {item.title}
-                      </h3>
-                      <span className="text-[11px] font-bold text-[#6d4f23] shrink-0">
-                        {item.spec.split('•')[0].trim()}
-                      </span>
-                    </div>
-                    <p className="text-xs text-black mt-0.5 line-clamp-1">{item.desc}</p>
+                    <h3 className="font-serif font-bold text-base text-[#1e3835] leading-snug">
+                      {item.title}
+                    </h3>
+                    <div className="text-xs font-bold text-[#6d4f23] mt-0.5">{item.spec}</div>
+                    <p className="text-xs text-black mt-0.5 leading-snug">{item.desc}</p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#6d4f23] shrink-0" />
                 </Link>
@@ -412,9 +408,10 @@ export default function HomePage() {
             {campusHighlights.map((item) => {
               const IconComp = item.icon;
               return (
-                <div
+                <Link
                   key={item.id}
-                  className="bg-white rounded-xl border border-[#e5e1d8] p-6 shadow-xs hover:border-[#c29b38] hover:shadow-sm transition-all flex flex-col justify-between"
+                  href="/facilities"
+                  className="bg-white rounded-xl border border-[#e5e1d8] p-6 shadow-xs hover:border-[#c29b38] hover:shadow-sm transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-[#2d524f]/10 text-[#1e3835] flex items-center justify-center mb-4">
@@ -423,23 +420,14 @@ export default function HomePage() {
                     <span className="inline-block text-sm font-bold text-[#6d4f23] uppercase tracking-wider mb-1.5">
                       {item.spec}
                     </span>
-                    <h3 className="font-serif font-bold text-xl text-[#1e3835] mb-2">
+                    <h3 className="font-serif font-bold text-xl text-[#1e3835] group-hover:text-[#6d4f23] transition-colors mb-2">
                       {item.title}
                     </h3>
                     <p className="text-black text-base font-normal leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
-                  <div className="pt-4 mt-4 border-t border-[#f0ece1]">
-                    <Link
-                      href="/facilities"
-                      className="text-sm sm:text-base font-bold text-[#1e3835] hover:text-[#6d4f23] inline-flex items-center gap-1.5 transition-colors"
-                    >
-                      <span>Details</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
+                </Link>
               );
             })}
           </div>

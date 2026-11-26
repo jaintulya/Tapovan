@@ -297,7 +297,7 @@ export default function ContactPage() {
 
                   <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-0.5 sm:space-y-1">
                     <div className="text-[11px] sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">School Bus</div>
-                    <div className="font-bold text-sm sm:text-base text-[#1e3835]">Ahmedabad &amp; G&apos;nagar</div>
+                    <div className="font-bold text-sm sm:text-base text-[#1e3835] leading-snug">Ahmedabad &amp; Gandhinagar</div>
                     <p className="text-xs sm:text-sm text-black leading-snug">Safe buses across key routes.</p>
                   </div>
                 </div>

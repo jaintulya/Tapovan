@@ -13,52 +13,52 @@ export default function AcademicsPage() {
   const stages = [
     {
       tabLabel: 'Primary',
-      stage: 'Stage 1',
+      stage: 'Std 1–5',
       range: 'Std 1–5',
       classes: 'Primary Wing (Std 1 to 5)',
-      age: 'Min. Age 6+ on 31st March',
+      age: 'Age 6+ on 31st March',
       focus: 'Literacy, Math & Core Basics',
-      desc: 'Builds strong reading, writing, math, EVS, Hindi, Gujarati, and basic computer skills.',
-      subjects: ['English & Reading', 'Mathematics', 'Environmental Studies', 'Hindi & Gujarati', 'Computer Basics', 'Values & PT'],
+      desc: 'Builds strong reading, writing, math, EVS, Hindi, Gujarati, and computer skills.',
+      subjects: ['English', 'Mathematics', 'Environmental Studies', 'Hindi & Gujarati', 'Computer Basics', 'Values & PT'],
       border: 'border-[#ebdbb4]',
       badge: 'bg-[#fbf8f0] text-[#6d4f23]',
       accentGold: false,
     },
     {
       tabLabel: 'Middle',
-      stage: 'Stage 2',
+      stage: 'Std 6–8',
       range: 'Std 6–8',
       classes: 'Middle Wing (Std 6 to 8)',
       age: 'Classes 6 to 8',
       focus: 'Science, Languages & IT',
-      desc: 'Introduces Physics, Chemistry, Biology, Social Science, Sanskrit, IT, and regular sports.',
-      subjects: ['English Grammar', 'Mathematics & Geometry', 'General Science', 'Social Sciences', 'Hindi, Gujarati & Sanskrit', 'Computer Science'],
+      desc: 'Covers Physics, Chemistry, Biology, Social Science, Sanskrit, IT, and sports.',
+      subjects: ['English', 'Mathematics', 'Science', 'Social Science', 'Hindi, Gujarati & Sanskrit', 'Computer Science'],
       border: 'border-[#c4dbd5]',
       badge: 'bg-[#f0f5f3] text-[#1e3835]',
       accentGold: false,
     },
     {
       tabLabel: 'Secondary',
-      stage: 'Stage 3',
+      stage: 'Std 9–10',
       range: 'Std 9–10',
       classes: 'Secondary Wing (Std 9 & 10)',
-      age: 'Classes 9 & 10',
+      age: 'CBSE Board',
       focus: 'CBSE Board Preparation',
-      desc: 'CBSE board coursework with science/math labs, 40+ PC lab, Robotics/AI, and mock tests.',
-      subjects: ['English Language & Lit.', 'Math (Standard / Basic)', 'Science (Phy, Chem, Bio)', 'Social Science', 'Hindi / Second Language', 'Information Technology'],
+      desc: 'CBSE board preparation with science/math labs, computer lab, Robotics/AI, and tests.',
+      subjects: ['English Literature', 'Mathematics', 'Physics, Chemistry & Bio', 'Social Science', 'Hindi', 'Information Technology'],
       border: 'border-[#e3dae4]',
       badge: 'bg-[#f8f6f8] text-[#473648]',
       accentGold: false,
     },
     {
       tabLabel: 'Commerce',
-      stage: 'Stage 4',
+      stage: 'Std 11–12',
       range: 'Std 11–12',
       classes: 'Senior Secondary (Std 11 & 12)',
-      age: 'Commerce Stream Only',
+      age: 'Commerce Stream',
       focus: 'Commerce & Business',
       desc: 'Focused CBSE Commerce stream (Science & Arts are not offered).',
-      subjects: ['English Core', 'Accountancy', 'Business Studies', 'Economics', 'Electives (School Norms)', 'Case Studies & Practicals'],
+      subjects: ['English Core', 'Accountancy', 'Business Studies', 'Economics', 'Applied Electives', 'Case Studies'],
       border: 'border-[#c29b38]',
       badge: 'bg-[#fbf8f0] text-[#6d4f23] font-bold',
       accentGold: true,
@@ -125,9 +125,8 @@ export default function AcademicsPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="p-3 sm:p-4 bg-[#faf9f5] border-t border-[#e5e1d8] text-xs sm:text-sm text-black flex items-center justify-between">
-                  <span className="font-bold text-[#1e3835]">Faculty Mentorship &amp; Projects</span>
-                  <span className="text-black font-normal">Ratio 1:25</span>
+                <div className="p-3 sm:p-4 bg-[#faf9f5] border-t border-[#e5e1d8] text-xs sm:text-sm text-black">
+                  <span className="font-bold text-[#1e3835]">Faculty Mentorship &amp; Science Projects</span>
                 </div>
               </div>
             </div>
@@ -157,11 +156,10 @@ export default function AcademicsPage() {
             {stages.map((stg, idx) => (
               <div key={idx} className={`bg-white rounded-xl border ${stg.border} p-6 sm:p-8 shadow-sm flex flex-col justify-between`}>
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded ${stg.badge}`}>
-                      {stg.stage} • {stg.age}
+                  <div className="mb-3">
+                    <span className={`text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded inline-block ${stg.badge}`}>
+                      {stg.stage} &bull; {stg.age}
                     </span>
-                    <span className="text-sm font-mono text-black font-bold">0{idx + 1}</span>
                   </div>
                   <h3 className="font-serif font-bold text-2xl text-[#1e3835] mb-1">{stg.classes}</h3>
                   <div className="text-base font-bold text-[#6d4f23] mb-2">{stg.focus}</div>
@@ -180,8 +178,7 @@ export default function AcademicsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#e5e1d8] flex items-center justify-between text-sm">
-                  <span className="text-black font-normal">Monday – Saturday</span>
+                <div className="mt-6 pt-4 border-t border-[#e5e1d8] flex items-center justify-end text-sm">
                   <a
                     href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
                     target="_blank"
@@ -226,14 +223,9 @@ export default function AcademicsPage() {
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="p-2.5 sm:p-4 bg-white border-t border-[#e5e1d8] flex flex-wrap items-center justify-between gap-1.5">
-                <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-base text-[#1e3835] leading-snug">Reading &amp; Focus</h4>
-                  <p className="hidden sm:block text-sm font-normal text-black">Guided reading for language &amp; focus</p>
-                </div>
-                <span className="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-[#6d4f23] bg-[#fbf8f0] px-2.5 py-1 rounded border border-[#ebdbb4]">
-                  Reading
-                </span>
+              <div className="p-2.5 sm:p-4 bg-white border-t border-[#e5e1d8]">
+                <h4 className="font-serif font-bold text-xs sm:text-base text-[#1e3835] leading-snug">Reading &amp; Focus</h4>
+                <p className="hidden sm:block text-sm font-normal text-black mt-0.5">Guided reading for language &amp; focus</p>
               </div>
             </div>
 
@@ -247,14 +239,9 @@ export default function AcademicsPage() {
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="p-2.5 sm:p-4 bg-white border-t border-[#e5e1d8] flex flex-wrap items-center justify-between gap-1.5">
-                <div>
-                  <h4 className="font-serif font-bold text-xs sm:text-base text-[#1e3835] leading-snug">Presentations</h4>
-                  <p className="hidden sm:block text-sm font-normal text-black">Building stage confidence and speaking skills</p>
-                </div>
-                <span className="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-[#1e3835] bg-[#f0f5f3] px-2.5 py-1 rounded border border-[#c4dbd5]">
-                  Speaking
-                </span>
+              <div className="p-2.5 sm:p-4 bg-white border-t border-[#e5e1d8]">
+                <h4 className="font-serif font-bold text-xs sm:text-base text-[#1e3835] leading-snug">Presentations</h4>
+                <p className="hidden sm:block text-sm font-normal text-black mt-0.5">Building stage confidence and speaking skills</p>
               </div>
             </div>
           </div>

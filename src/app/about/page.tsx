@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageBanner from '@/components/PageBanner';
-import { Target, Lightbulb, Eye, FileText, Users, ShieldCheck, CheckCircle } from 'lucide-react';
+import { Target, Lightbulb, Eye, FileText, Users, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
   title: 'About Us | Tapovan Vatsalyadham School (English Medium)',
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-3 sm:p-4 bg-[#faf9f5] border-t border-[#e5e1d8] text-xs sm:text-sm text-black flex items-center justify-between">
                   <span className="font-bold text-[#1e3835]">Tapovan Campus, Ahmedabad</span>
-                  <span className="text-black font-normal">19,525 sq. m Campus</span>
+                  <span className="text-black font-normal">4.82-Acre Campus</span>
                 </div>
               </div>
             </div>
@@ -133,18 +133,15 @@ export default function AboutPage() {
             {coreVirtues.map((v, i) => (
               <div
                 key={v.title}
-                className={`w-[74vw] max-w-[280px] shrink-0 snap-start p-5 rounded-xl border ${v.color} shadow-xs flex flex-col justify-between`}
+                className={`w-[74vw] max-w-[280px] shrink-0 snap-start p-4 rounded-xl border ${v.color} shadow-xs flex flex-col justify-between`}
               >
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider mb-1 font-serif">
                     Virtue 0{i + 1}
                   </div>
                   <h3 className="text-lg font-bold font-serif mb-0.5">{v.title}</h3>
-                  <div className="text-xs font-bold mb-2">{v.subtitle}</div>
+                  <div className="text-xs font-bold mb-1.5">{v.subtitle}</div>
                   <p className="text-sm font-normal text-black leading-relaxed">{v.desc}</p>
-                </div>
-                <div className="mt-3.5 pt-2.5 border-t border-black/15 flex items-center gap-1.5 text-xs font-bold text-black">
-                  <CheckCircle className="w-3.5 h-3.5 shrink-0" /> Daily Practice
                 </div>
               </div>
             ))}
@@ -161,9 +158,6 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold font-serif mb-1">{v.title}</h3>
                   <div className="text-sm font-bold mb-2">{v.subtitle}</div>
                   <p className="text-base font-normal text-black leading-relaxed">{v.desc}</p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-black/15 flex items-center gap-1.5 text-sm font-bold text-black">
-                  <CheckCircle className="w-4 h-4 shrink-0" /> Daily Practice
                 </div>
               </div>
             ))}
@@ -237,15 +231,15 @@ export default function AboutPage() {
               <p className="text-white text-sm sm:text-base font-normal leading-relaxed">
                 Operated by Jivan Jagruti Trust as a non-profit institution focused on quality facilities, sports, and dedicated faculty.
               </p>
-              <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-                <a href="/assets/docs/trust-certificate.pdf" target="_blank" className="btn-accent text-xs sm:text-base !py-2.5 !px-4 sm:!py-3 sm:!px-6 font-bold">
-                  <FileText className="w-4 h-4 mr-1" /> Trust Certificate
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+                <a href="/assets/docs/trust-certificate.pdf" target="_blank" className="btn-accent justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
+                  <FileText className="w-4 h-4 shrink-0" /> Trust Certificate
                 </a>
-                <a href="/assets/docs/smc-committee.pdf" target="_blank" className="btn-outline-white text-xs sm:text-base !py-2.5 !px-4 sm:!py-3 sm:!px-6 font-bold">
-                  <Users className="w-4 h-4 mr-1" /> SMC List
+                <a href="/assets/docs/smc-committee.pdf" target="_blank" className="btn-outline-white justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
+                  <Users className="w-4 h-4 shrink-0" /> SMC List
                 </a>
-                <Link href="/mandatory-disclosure" className="btn-outline-white text-xs sm:text-base !py-2.5 !px-4 sm:!py-3 sm:!px-6 font-bold">
-                  <ShieldCheck className="w-4 h-4 mr-1" /> Disclosures
+                <Link href="/mandatory-disclosure" className="col-span-2 sm:col-span-1 sm:w-auto btn-outline-white justify-center text-xs sm:text-base !py-2.5 !px-4 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
+                  <ShieldCheck className="w-4 h-4 shrink-0" /> CBSE Disclosures
                 </Link>
               </div>
             </div>

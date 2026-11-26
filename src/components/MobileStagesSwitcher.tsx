@@ -62,18 +62,13 @@ export default function MobileStagesSwitcher({
           current.accentGold ? 'border-[#c29b38] border-t-2' : 'border-[#e5e1d8]'
         }`}
       >
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <span className="text-xs font-bold text-[#6d4f23] uppercase tracking-wider">
-              {current.range}
-            </span>
-            <h3 className="font-serif font-bold text-xl text-[#1e3835] leading-snug">
-              {current.title}
-            </h3>
-          </div>
-          <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#fbf8f0] text-[#6d4f23] border border-[#ebdbb4] shrink-0">
-            0{selected + 1} / 0{stages.length}
+        <div>
+          <span className="text-xs font-bold text-[#6d4f23] uppercase tracking-wider">
+            {current.range}
           </span>
+          <h3 className="font-serif font-bold text-xl text-[#1e3835] leading-snug">
+            {current.title}
+          </h3>
         </div>
 
         <p className="text-sm font-normal text-black leading-relaxed">
