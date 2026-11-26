@@ -25,7 +25,7 @@ export default function PageBanner({
   objectPosition = 'center',
 }: PageBannerProps) {
   return (
-    <section className="relative bg-[#1e3835] text-white py-14 sm:py-20 overflow-hidden border-b border-[#284643]">
+    <section className="relative bg-[#1e3835] text-white py-8 sm:py-16 lg:py-20 overflow-hidden border-b border-[#284643]">
       {/* Authentic School Photo Background */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -45,7 +45,7 @@ export default function PageBanner({
       {/* Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Accessible Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="text-sm text-[#dfc488] font-bold mb-3 flex flex-wrap items-center gap-2">
+        <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-[#dfc488] font-bold mb-2 sm:mb-3 flex flex-wrap items-center gap-2">
           <Link href="/" className="hover:underline hover:text-white transition-colors">
             Home
           </Link>
@@ -64,13 +64,13 @@ export default function PageBanner({
         </nav>
 
         {/* Page H1 */}
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-serif tracking-tight text-white leading-tight max-w-4xl">
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-serif tracking-tight text-white leading-tight max-w-4xl">
           {title}
         </h1>
 
         {/* Page Description */}
         {description && (
-          <p className="text-white text-sm sm:text-base lg:text-lg mt-3 max-w-2xl leading-relaxed font-normal">
+          <p className="text-white text-sm sm:text-base lg:text-lg mt-2 sm:mt-3 max-w-2xl leading-relaxed font-normal">
             {description}
           </p>
         )}

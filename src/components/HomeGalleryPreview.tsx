@@ -33,35 +33,48 @@ export default function HomeGalleryPreview({ photos }: { photos: PreviewPhoto[] 
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {photos.map((photo, pIdx) => (
-          <button
-            key={pIdx}
-            type="button"
-            onClick={() => setLightboxImage(photo)}
-            aria-label={`View enlarged photo: ${photo.title}`}
-            className="editorial-card group cursor-pointer overflow-hidden flex flex-col justify-between text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c29b38]"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece8df]">
-              <Image
-                src={photo.src}
-                alt={photo.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <span className="absolute top-3 left-3 bg-[#1e3835]/95 text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-                {photo.cat}
-              </span>
-            </div>
-            <div className="p-4 flex items-center justify-between gap-2 w-full bg-white">
-              <h4 className="font-bold text-base text-black group-hover:text-[#1e3835] transition-colors line-clamp-2 leading-snug">
-                {photo.title}
-              </h4>
-              <Maximize2 className="w-4 h-4 text-black/55 group-hover:text-[#1e3835] shrink-0 transition-colors" aria-hidden="true" />
-            </div>
-          </button>
-        ))}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
+        {photos.map((photo, pIdx) => {
+          const isWideMobile = pIdx === 0 || pIdx === 3;
+          return (
+            <button
+              key={pIdx}
+              type="button"
+              onClick={() => setLightboxImage(photo)}
+              aria-label={`View enlarged photo: ${photo.title}`}
+              className={`${
+                isWideMobile ? 'col-span-2 sm:col-span-1' : 'col-span-1'
+              } editorial-card group cursor-pointer overflow-hidden flex flex-col justify-between text-left w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c29b38]`}
+            >
+              <div
+                className={`relative w-full overflow-hidden bg-[#ece8df] ${
+                  isWideMobile ? 'aspect-[16/9] sm:aspect-[4/3]' : 'aspect-[4/3]'
+                }`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  sizes={
+                    isWideMobile
+                      ? '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
+                      : '(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw'
+                  }
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#1e3835]/95 text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded">
+                  {photo.cat}
+                </span>
+              </div>
+              <div className="p-2.5 sm:p-4 flex items-center justify-between gap-2 w-full bg-white">
+                <h4 className="font-bold text-xs sm:text-base text-black group-hover:text-[#1e3835] transition-colors line-clamp-2 leading-snug">
+                  {photo.title}
+                </h4>
+                <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-black/55 group-hover:text-[#1e3835] shrink-0 transition-colors" aria-hidden="true" />
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Full Screen Lightbox */}

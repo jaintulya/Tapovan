@@ -408,8 +408,8 @@ export default function GalleryPage() {
       </section>
 
       {/* Main Content Area */}
-      <div className="bg-[#faf9f5] py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+      <div className="bg-[#faf9f5] py-6 sm:py-14">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8 sm:space-y-16">
 
           {/* Official Campus Drone Video Section - Only shown for 'all' and 'campus' tabs */}
           {(filter === 'all' || filter === 'campus') && (

@@ -17,24 +17,121 @@ export default function ContactPage() {
       />
 
       {/* Main Content: Institutional Contact & Admission Hub (No Form) */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-8 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
+          {/* Mobile 1-Tap Quick Actions Dock (Phone ONLY) */}
+          <div className="md:hidden grid grid-cols-3 gap-2 mb-6">
+            <a
+              href="tel:+919104399672"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#2d524f] text-white font-bold text-xs shadow-xs active:scale-95 transition-transform"
+            >
+              <Phone className="w-4 h-4 text-[#dfc488]" />
+              <span>Call Desk</span>
+            </a>
+            <a
+              href="https://wa.me/919104399672?text=Hello%20Tapovan%20Vatsalyadham%20School,%20I%20would%20like%20to%20enquire%20about%20Admissions%20for%20Session%202027-28."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#25D366] text-white font-bold text-xs shadow-xs active:scale-95 transition-transform"
+            >
+              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#fbf8f0] text-[#6d4f23] border border-[#ebdbb4] font-bold text-xs shadow-xs active:scale-95 transition-transform"
+            >
+              <MapPin className="w-4 h-4 text-[#c29b38]" />
+              <span>Get Direction</span>
+            </a>
+          </div>
+
           {/* Section Introduction */}
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <span className="badge-editorial mb-3">Institutional Helpdesk</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e3835] font-serif leading-tight mt-2">
+          <div className="max-w-3xl mb-6 sm:mb-14">
+            <span className="badge-editorial mb-2 sm:mb-3">Institutional Helpdesk</span>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e3835] font-serif leading-tight mt-1">
               Tapovan Vatsalyadham School (English Medium)
             </h2>
-            <p className="text-black text-base sm:text-[17px] leading-relaxed mt-3">
+            <p className="text-black text-sm sm:text-[17px] leading-relaxed mt-2 sm:mt-3">
               Near Tapovan Circle, easily accessible from Ahmedabad and Gandhinagar. Open Monday to Saturday.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
 
-            {/* Left: Direct Institutional Helpdesk Cards (5 Cols) */}
-            <div className="lg:col-span-5 space-y-4">
+            {/* Phone Unified Contact Directory Sheet (md:hidden - avoids 5 separate stacked cards) */}
+            <div className="md:hidden bg-[#faf9f5] rounded-xl border border-[#e5e1d8] divide-y divide-[#e5e1d8] overflow-hidden shadow-xs">
+              <div className="p-4 flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#c29b38] shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <div className="text-xs font-bold text-[#6d4f23] uppercase tracking-wider">Campus Address</div>
+                  <p className="text-sm text-black leading-snug mt-0.5">
+                    Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424
+                  </p>
+                  <a
+                    href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-[#6d4f23] inline-flex items-center gap-1 mt-1.5"
+                  >
+                    Get Direction <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-4 flex items-center justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <Phone className="w-5 h-5 text-[#1e3835] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Helpline &amp; Office</div>
+                    <a href="tel:+919104399672" className="text-base font-bold text-black block mt-0.5">
+                      +91 9104399672
+                    </a>
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-black bg-white px-2.5 py-1 rounded border border-[#e5e1d8] shrink-0">
+                  9 AM – 2 PM
+                </span>
+              </div>
+
+              <div className="p-4 flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#c29b38] shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Official Email</div>
+                  <a href="mailto:officetvds@tapovanvatsalyadham.com" className="text-sm font-bold text-black break-all block mt-0.5">
+                    officetvds@tapovanvatsalyadham.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="px-4 py-3 bg-white flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Social</span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="https://www.facebook.com/share/1GsNtBJVV6/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1 rounded-md bg-[#f0f4f8] text-[#1877F2] font-bold text-xs"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/tapovan_dayschool"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1 rounded-md bg-[#fdf2f8] text-[#E1306C] font-bold text-xs"
+                  >
+                    Instagram
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop/Tablet: Left Direct Institutional Helpdesk Cards (5 Cols, hidden on phone) */}
+            <div className="hidden md:block lg:col-span-5 space-y-4">
 
               {/* Campus Address Card */}
               <div className="p-5 sm:p-6 bg-[#faf9f5] rounded-xl border border-[#e5e1d8] flex items-start gap-4 shadow-xs">
@@ -140,30 +237,30 @@ export default function ContactPage() {
 
             </div>
 
-            {/* Right: Admission & Campus Visit Hub (7 Cols) - Clean, Direct, Action-Oriented */}
+            {/* Right: Admission & Campus Visit Hub (7 Cols) */}
             <div className="lg:col-span-7 space-y-6">
 
               {/* Primary Admission Card */}
-              <div className="bg-[#faf9f5] rounded-2xl border border-[#e5e1d8] p-7 sm:p-10 shadow-sm space-y-6">
+              <div className="bg-[#faf9f5] rounded-2xl border border-[#e5e1d8] p-5 sm:p-10 shadow-sm space-y-5 sm:space-y-6">
                 <div>
-                  <span className="badge-editorial mb-3">Admissions Open 2027–28</span>
-                  <h3 className="font-bold text-[#1e3835] text-2xl sm:text-3xl font-serif mt-1">
+                  <span className="badge-editorial mb-2 sm:mb-3">Admissions Open 2027–28</span>
+                  <h3 className="font-bold text-[#1e3835] text-xl sm:text-3xl font-serif mt-1">
                     Apply for Admission or Schedule a Visit
                   </h3>
-                  <p className="text-black text-base leading-relaxed mt-3">
+                  <p className="text-black text-sm sm:text-base leading-relaxed mt-2 sm:mt-3">
                     Admissions open for Class 1 to Class 12 (Commerce) for boys. Submit your enquiry online:
                   </p>
                 </div>
 
                 {/* Primary CTA Button */}
-                <div className="p-6 bg-white rounded-xl border border-[#e5e1d8] space-y-4">
+                <div className="p-4 sm:p-6 bg-white rounded-xl border border-[#e5e1d8] space-y-3 sm:space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-lg bg-[#dfc488]/30 text-[#6d4f23] flex items-center justify-center shrink-0">
-                      <GraduationCap className="w-6 h-6" />
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#dfc488]/30 text-[#6d4f23] flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <div className="font-bold text-[#1e3835] text-lg font-serif">Admission Enquiry</div>
-                      <div className="text-sm text-black font-medium">Session 2027–28 • Class 1 to 12 (Commerce)</div>
+                      <div className="font-bold text-[#1e3835] text-base sm:text-lg font-serif">Admission Enquiry</div>
+                      <div className="text-xs sm:text-sm text-black font-medium">Session 2027–28 • Class 1 to 12 (Commerce)</div>
                     </div>
                   </div>
 
@@ -171,42 +268,42 @@ export default function ContactPage() {
                     href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-accent w-full justify-center text-base py-4 px-6 font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-md hover:scale-[1.01] transition-transform"
+                    className="btn-accent w-full justify-center text-sm sm:text-base py-3.5 sm:py-4 px-6 font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-md hover:scale-[1.01] transition-transform"
                   >
                     <GraduationCap className="w-5 h-5 shrink-0" />
                     <span>Enquire Now &rarr;</span>
                   </a>
                 </div>
 
-                {/* Key Guidance Points */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-1">
-                    <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Class 1 Eligibility</div>
-                    <div className="font-bold text-base text-[#1e3835]">Minimum Age 6+ Years</div>
-                    <p className="text-sm text-black">On or before 31st March of admission year.</p>
+                {/* Key Guidance Points (2x2 compact grid on phone, 2-col on desktop) */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+                  <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-0.5 sm:space-y-1">
+                    <div className="text-[11px] sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Class 1 Age</div>
+                    <div className="font-bold text-sm sm:text-base text-[#1e3835]">Min 6+ Years</div>
+                    <p className="text-xs sm:text-sm text-black leading-snug">By 31st March of admission year.</p>
                   </div>
 
-                  <div className="p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-1">
-                    <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Available Classes</div>
-                    <div className="font-bold text-base text-[#1e3835]">Class 1 to 12 (Commerce)</div>
-                    <p className="text-sm text-black">English Medium CBSE Boys Day School.</p>
+                  <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-0.5 sm:space-y-1">
+                    <div className="text-[11px] sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Grades</div>
+                    <div className="font-bold text-sm sm:text-base text-[#1e3835]">Std 1 to 12 Commerce</div>
+                    <p className="text-xs sm:text-sm text-black leading-snug">English Medium Boys School.</p>
                   </div>
 
-                  <div className="p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-1">
-                    <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Daily Schedule</div>
-                    <div className="font-bold text-base text-[#1e3835]">7:30 AM – 2:00 PM</div>
-                    <p className="text-sm text-black">Morning prayers, academics, sports &amp; lunch.</p>
+                  <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-0.5 sm:space-y-1">
+                    <div className="text-[11px] sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Schedule</div>
+                    <div className="font-bold text-sm sm:text-base text-[#1e3835]">7:30 AM – 1:40 PM</div>
+                    <p className="text-xs sm:text-sm text-black leading-snug">Morning prayers, classes &amp; sports.</p>
                   </div>
 
-                  <div className="p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-1">
-                    <div className="text-sm font-bold text-[#6d4f23] uppercase tracking-wider">School Bus Service</div>
-                    <div className="font-bold text-base text-[#1e3835]">Ahmedabad &amp; Gandhinagar</div>
-                    <p className="text-sm text-black">Dedicated safe transport across key routes.</p>
+                  <div className="p-3 sm:p-4 bg-white rounded-xl border border-[#e5e1d8] space-y-0.5 sm:space-y-1">
+                    <div className="text-[11px] sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">School Bus</div>
+                    <div className="font-bold text-sm sm:text-base text-[#1e3835]">Ahmedabad &amp; G&apos;nagar</div>
+                    <p className="text-xs sm:text-sm text-black leading-snug">Safe buses across key routes.</p>
                   </div>
                 </div>
 
                 {/* Secondary Action: Admissions Page Link */}
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-base">
+                <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-sm sm:text-base">
                   <span className="text-black font-medium">Need full steps &amp; document checklist?</span>
                   <Link
                     href="/admissions"
@@ -225,29 +322,29 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Campus Location Map & Directions Section (Full Width, Perfectly Balanced) */}
-      <section className="py-16 sm:py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
+      {/* Campus Location Map & Directions Section */}
+      <section className="py-10 sm:py-20 bg-[#faf9f5] border-t border-[#e5e1d8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-2xl border border-[#e5e1d8] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
 
             {/* Map Info Box */}
-            <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-[#faf9f5] border-b lg:border-b-0 lg:border-r border-[#e5e1d8] space-y-6">
+            <div className="lg:col-span-5 p-5 sm:p-10 flex flex-col justify-between bg-[#faf9f5] border-b lg:border-b-0 lg:border-r border-[#e5e1d8] space-y-4 sm:space-y-6">
               <div>
                 <span className="badge-editorial">Campus Location</span>
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#1e3835] mt-2">
+                <h3 className="text-xl sm:text-3xl font-serif font-bold text-[#1e3835] mt-2">
                   Campus Location &amp; Visiting Hours
                 </h3>
-                <p className="text-black text-base leading-relaxed mt-3">
+                <p className="text-black text-sm sm:text-base leading-relaxed mt-2 sm:mt-3">
                   Near Tapovan Circle, Amiyapur. Visit us for a guided campus tour.
                 </p>
               </div>
 
-              <div className="space-y-3.5 text-base text-black">
-                <div className="p-4 bg-white rounded-lg border border-[#e5e1d8]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3.5 text-sm sm:text-base text-black">
+                <div className="p-3 sm:p-4 bg-white rounded-lg border border-[#e5e1d8]">
                   <strong className="block text-[#1e3835] mb-0.5">Visiting Hours:</strong>
                   <span>Monday to Saturday, 9:00 AM – 2:00 PM</span>
                 </div>
-                <div className="p-4 bg-white rounded-lg border border-[#e5e1d8]">
+                <div className="p-3 sm:p-4 bg-white rounded-lg border border-[#e5e1d8]">
                   <strong className="block text-[#1e3835] mb-0.5">Landmark:</strong>
                   <span>Near Tapovan Circle (Ahmedabad - Gandhinagar Highway)</span>
                 </div>
@@ -257,15 +354,15 @@ export default function ContactPage() {
                 href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary text-base py-3.5 justify-center inline-flex items-center gap-2"
+                className="btn-primary text-sm sm:text-base py-3 sm:py-3.5 justify-center inline-flex items-center gap-2"
               >
-                <span>Get Driving Directions</span>
+                <span>Get Direction</span>
                 <ArrowUpRight className="w-5 h-5" />
               </a>
             </div>
 
             {/* Google Map Embed */}
-            <div className="lg:col-span-7 h-80 sm:h-96 lg:h-auto min-h-[360px] bg-slate-200">
+            <div className="lg:col-span-7 h-64 sm:h-96 lg:h-auto min-h-[260px] sm:min-h-[360px] bg-slate-200">
               <iframe
                 title="Tapovan Vatsalyadham Campus Map"
                 src="https://maps.google.com/maps?q=Tapovan%20Sanskar%20Pith%20Amiyapur%20Gandhinagar&t=&z=14&ie=UTF8&iwloc=&output=embed"

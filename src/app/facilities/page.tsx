@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import PageBanner from '@/components/PageBanner';
+import MobileFacilitiesDeck, { FacilityItem } from '@/components/MobileFacilitiesDeck';
 import { CheckCircle, ArrowRight, BookOpen, Landmark } from 'lucide-react';
 
 export const metadata = {
@@ -11,9 +12,10 @@ export const metadata = {
 };
 
 export default function FacilitiesPage() {
-  const facilities = [
+  const facilities: FacilityItem[] = [
     {
       id: 'laboratories',
+      shortLabel: 'Sci Labs',
       title: 'Composite, Computer & Mathematics Laboratories',
       category: 'Practical Learning',
       image: '/assets/images/science_lab_students_1.jpg',
@@ -22,6 +24,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'computer-lab',
+      shortLabel: 'PC Lab',
       title: 'Computer Laboratory (40+ Workstations)',
       category: 'Digital Literacy',
       image: '/assets/images/computer_lab_students_1.jpg',
@@ -30,6 +33,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'library',
+      shortLabel: 'Library',
       title: 'School Library & Academic Reading Center',
       category: 'Books & Reference',
       image: '', // Left empty as requested
@@ -38,6 +42,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'ahinsa-pavilion',
+      shortLabel: 'Pavilion',
       title: 'Ahinsa Pavilion (Multipurpose Assembly Hall)',
       category: 'Events & Culture',
       image: '', // Left empty as requested
@@ -46,6 +51,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'sports-ground',
+      shortLabel: 'Sports',
       title: 'Sports Facilities & Athletics Ground',
       category: 'Athletics & Games',
       image: '/assets/images/sports_ground.jpg',
@@ -54,6 +60,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'special-activities',
+      shortLabel: 'Arts & AI',
       title: 'Special Activities (Music, Art & Robotics/AI)',
       category: 'Creative & Tech Arts',
       image: '/assets/images/school_activity.jpg',
@@ -62,6 +69,7 @@ export default function FacilitiesPage() {
     },
     {
       id: 'transport',
+      shortLabel: 'Buses',
       title: 'Transport Facilities (School Bus Fleet)',
       category: 'Safe Transportation',
       image: '/assets/images/tapovan_school_bus.jpg',
@@ -81,21 +89,25 @@ export default function FacilitiesPage() {
         breadcrumbs={[{ label: 'Campus Facilities' }]}
       />
 
-      {/* Facilities Grid (7 Verified Infrastructure Categories) */}
-      <section className="py-20 bg-[#faf9f5]">
+      {/* Facilities Section: Interactive Swipe Deck on Phone, 3-Column Grid on Laptop */}
+      <section className="py-10 sm:py-20 bg-[#faf9f5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-2.5">
+          <div className="md:text-center max-w-2xl mx-auto mb-6 sm:mb-14 space-y-1.5 sm:space-y-2.5">
             <span className="badge-editorial">Campus Spaces</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e3835] font-serif">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e3835] font-serif">
               Campus Infrastructure &amp; Facilities
             </h2>
-            <p className="text-black text-base leading-relaxed">
+            <p className="text-black text-sm sm:text-base leading-relaxed">
               Seven dedicated facilities built for daily learning, sports, and student safety.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Phone: Interactive Jump-Pill Horizontal Swipe Deck */}
+          <MobileFacilitiesDeck facilities={facilities} />
+
+          {/* Desktop: All 7 Facility Cards */}
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {facilities.map((fac, idx) => (
               <div
                 key={fac.id}
@@ -173,25 +185,26 @@ export default function FacilitiesPage() {
           </div>
 
           {/* Campus Visit Banner */}
-          <div className="mt-14 bg-[#fbf8f0] border border-[#ebdbb4] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
+          <div className="mt-8 sm:mt-14 bg-[#fbf8f0] border border-[#ebdbb4] rounded-2xl p-5 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
+            <div className="space-y-1.5 sm:space-y-2 max-w-2xl">
               <span className="text-xs sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Guided Walkthrough</span>
-              <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#1e3835]">Schedule a Campus Walkthrough</h3>
-              <p className="text-base text-black leading-relaxed">
+              <h3 className="font-serif font-bold text-xl sm:text-3xl text-[#1e3835]">Schedule a Campus Walkthrough</h3>
+              <p className="text-sm sm:text-base text-black leading-relaxed">
                 Visit to see our smart classrooms, labs, Ahinsa Pavilion, grounds, and school buses (Mon–Sat, 9:00 AM – 2:00 PM).
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
               <a
                 href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-accent text-sm sm:text-base font-bold py-3 px-6 whitespace-nowrap"
+                className="btn-accent justify-center text-xs sm:text-base font-bold !py-2.5 !px-3 sm:!py-3 sm:!px-6 whitespace-nowrap"
               >
                 Enquire Now &rarr;
               </a>
-              <a href="tel:+919104399672" className="btn-outline text-sm sm:text-base font-bold py-3 px-6 whitespace-nowrap">
-                Call +91 9104399672
+              <a href="tel:+919104399672" className="btn-outline justify-center text-xs sm:text-base font-bold !py-2.5 !px-3 sm:!py-3 sm:!px-6 whitespace-nowrap">
+                <span className="sm:hidden">Call Helpline</span>
+                <span className="hidden sm:inline">Call +91 9104399672</span>
               </a>
             </div>
           </div>

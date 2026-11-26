@@ -72,15 +72,58 @@ export default function MandatoryDisclosurePage() {
         breadcrumbs={[{ label: 'CBSE Mandatory Disclosure' }]}
       />
 
-      {/* Group A: General Institutional Information Table */}
-      <section className="py-16 bg-white border-b border-[#e5e1d8]">
+      {/* Group A: General Institutional Information */}
+      <section className="py-10 sm:py-16 bg-white border-b border-[#e5e1d8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-center gap-3">
+          <div className="mb-4 sm:mb-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <span className="badge-editorial">Group A</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1e3835] font-serif">General Institutional Information</h2>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[#e5e1d8] bg-white shadow-sm">
+          {/* Phone: Clean Key-Value Directory Sheet (No Horizontal Table Panning) */}
+          <div className="md:hidden bg-[#faf9f5] rounded-xl border border-[#e5e1d8] divide-y divide-[#e5e1d8] overflow-hidden text-sm">
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">1. School Name</div>
+              <div className="font-bold text-[#1e3835] mt-0.5">TAPOVAN VATSALYADHAM SCHOOL (ENGLISH MEDIUM)</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">2. CBSE Affiliation</div>
+              <div className="text-black mt-0.5">Affiliation No. <strong>430592</strong> • Code: <strong>11722</strong> (Est. 2025)</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">3. Category &amp; Grades</div>
+              <div className="font-bold text-[#1e3835] mt-0.5">Boys Day School • English Medium • Std 1 to 12 (Commerce)</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">4. Managing Trust</div>
+              <div className="font-bold text-[#1e3835] mt-0.5">JIVAN JAGRUTI TRUST</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">5. Campus Address</div>
+              <div className="text-black mt-0.5">Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">6. Principal</div>
+              <div className="text-black mt-0.5">Mrs. Rupa Chirag Shah (M.Sc., M.Ed.) • <a href="tel:+919574523601" className="font-bold">+91 9574523601</a></div>
+            </div>
+            <div className="p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-bold text-[#6d4f23] uppercase">7. Office Helpline</div>
+                <a href="tel:+919104399672" className="font-bold text-black mt-0.5 block">+91 9104399672</a>
+              </div>
+              <div className="text-right">
+                <div className="text-xs font-bold text-[#6d4f23] uppercase">9. Land Area</div>
+                <div className="font-bold text-[#1e3835] mt-0.5">~4.82 acres</div>
+              </div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-xs font-bold text-[#6d4f23] uppercase">8. Official Email</div>
+              <a href="mailto:officetvds@tapovanvatsalyadham.com" className="font-bold text-black break-all mt-0.5 block">officetvds@tapovanvatsalyadham.com</a>
+            </div>
+          </div>
+
+          {/* Desktop: Full Statutory Table */}
+          <div className="hidden md:block overflow-x-auto rounded-xl border border-[#e5e1d8] bg-white shadow-sm">
             <table className="w-full text-sm sm:text-base text-left border-collapse">
               <thead className="bg-[#faf9f5] text-black font-bold uppercase text-xs sm:text-sm border-b border-[#e5e1d8]">
                 <tr>
@@ -156,17 +199,17 @@ export default function MandatoryDisclosurePage() {
       </section>
 
       {/* Groups B, C, D, E: Statutory Documents Section */}
-      <section className="py-16 bg-[#faf9f5]">
+      <section className="py-10 sm:py-16 bg-[#faf9f5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-6 gap-3 sm:gap-4">
             <div>
               <span className="badge-editorial">Groups B, C, D &amp; E</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1e3835] font-serif mt-1">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1e3835] font-serif mt-1">
                 Statutory Compliance Documents &amp; Certificates
               </h2>
-              <p className="text-base text-black mt-1.5 font-medium">
-                Showing {filteredDocs.length} of {documents.length} official compliance documents and records.
+              <p className="text-sm sm:text-base text-black mt-1 font-medium">
+                Showing {filteredDocs.length} of {documents.length} official compliance records.
               </p>
             </div>
 
@@ -177,20 +220,20 @@ export default function MandatoryDisclosurePage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search documents (e.g. fire, fee)..."
-                className="w-full pl-10 pr-4 py-2.5 text-base text-black placeholder:text-black/60 rounded-lg border border-[#d6d0c4] bg-white focus:outline-none focus:ring-2 focus:ring-[#2d524f]/20 focus:border-[#2d524f] shadow-sm"
+                className="w-full pl-10 pr-4 py-2.5 text-sm sm:text-base text-black placeholder:text-black/60 rounded-lg border border-[#d6d0c4] bg-white focus:outline-none focus:ring-2 focus:ring-[#2d524f]/20 focus:border-[#2d524f] shadow-sm"
               />
               <Search className="w-4 h-4 text-black absolute left-3.5 top-3.5" />
             </div>
           </div>
 
-          {/* Group Filter Tabs */}
-          <div className="flex flex-wrap gap-2 mb-6">
+          {/* Group Filter Tabs: Horizontal Single-Row Scroll on Phone, Wrapped on Desktop */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:flex-wrap mb-5 sm:mb-6">
             {docGroups.map((g) => (
               <button
                 key={g.key}
                 type="button"
                 onClick={() => setSelectedGroup(g.key)}
-                className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedGroup === g.key
                     ? 'bg-[#2d524f] text-white shadow-sm'
                     : 'bg-white text-black border border-[#d6d0c4] hover:bg-slate-100'
