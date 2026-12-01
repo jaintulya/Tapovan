@@ -10,6 +10,7 @@ interface PhotoItem {
   title: string;
   category: 'campus' | 'academics' | 'sports' | 'events';
   src: string;
+  imageNote?: string;
 }
 
 interface CategoryGroup {
@@ -73,6 +74,7 @@ export default function GalleryPage() {
           title: 'Tapovan School Bus Fleet',
           category: 'campus',
           src: '/assets/images/tapovan_school_bus.jpg',
+          imageNote: 'AI-Generated Image',
         },
       ],
     },
@@ -496,9 +498,16 @@ export default function GalleryPage() {
                         </div>
 
                         <figcaption className="px-2.5 py-2 sm:px-3.5 sm:py-2.5 bg-white border-t border-[#e5e1d8] shrink-0 w-full flex items-center justify-between gap-2">
-                          <span className="block text-xs sm:text-sm font-bold text-black group-hover:text-[#1e3835] leading-snug line-clamp-2">
-                            {photo.title}
-                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-xs sm:text-sm font-bold text-black group-hover:text-[#1e3835] leading-snug line-clamp-2">
+                              {photo.title}
+                            </span>
+                            {photo.imageNote && (
+                              <span className="block text-[11px] font-medium text-[#6d4f23] italic mt-0.5">
+                                {photo.imageNote}
+                              </span>
+                            )}
+                          </div>
                           <Maximize2 className="w-3.5 h-3.5 text-black/55 group-hover:text-[#1e3835] shrink-0 transition-colors" aria-hidden="true" />
                         </figcaption>
                       </button>
@@ -575,6 +584,11 @@ export default function GalleryPage() {
               <p className="text-white text-base font-semibold font-serif">
                 {activePhoto.title}
               </p>
+              {activePhoto.imageNote && (
+                <p className="text-[#dfc488] text-xs italic mt-0.5">
+                  {activePhoto.imageNote}
+                </p>
+              )}
               <p className="text-white/90 text-sm mt-1">
                 Photo {(activePhotoIndex ?? 0) + 1} of {displayedPhotos.length}
               </p>

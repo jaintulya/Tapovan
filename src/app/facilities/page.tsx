@@ -14,6 +14,7 @@ interface FacilityItem {
   title: string;
   category: string;
   image: string;
+  imageNote?: string;
   desc: string;
   specs: string[];
 }
@@ -40,7 +41,8 @@ export default function FacilitiesPage() {
       id: 'library',
       title: 'School Library & Academic Reading Center',
       category: 'Books & Reference',
-      image: '', // Left empty as requested
+      image: '/assets/images/school_library_books.jpg',
+      imageNote: 'AI-Generated Image',
       desc: 'Quiet reading room with 1,000+ books, NCERT references, and seating for 50 students.',
       specs: ['1,000+ Books & Journals', '50-Seat Reading Room', 'NCERT References', 'Reading Periods'],
     },
@@ -48,7 +50,8 @@ export default function FacilitiesPage() {
       id: 'ahinsa-pavilion',
       title: 'Ahinsa Pavilion (Multipurpose Assembly Hall)',
       category: 'Events & Culture',
-      image: '', // Left empty as requested
+      image: '/assets/images/ahinsa_pavilion_hall.jpg',
+      imageNote: 'AI-Generated Image',
       desc: '250-seat hall for morning prayers, shloka recitals, debates, and school events.',
       specs: ['~250 Seating', 'Stage & Acoustic Audio', 'Morning Assemblies', 'Cultural Programs'],
     },
@@ -73,6 +76,7 @@ export default function FacilitiesPage() {
       title: 'Transport Facilities (School Bus Fleet)',
       category: 'Safe Transportation',
       image: '/assets/images/tapovan_school_bus.jpg',
+      imageNote: 'AI-Generated Image',
       desc: 'Safe school buses covering major routes across Ahmedabad and Gandhinagar.',
       specs: ['Daily Bus Fleet', 'Ahmedabad Routes', 'Gandhinagar Routes'],
     },
@@ -156,53 +160,56 @@ export default function FacilitiesPage() {
 
             {/* Library & Ahinsa Pavilion — Warm Accent Callouts */}
             <div className="space-y-3">
-              <article id={library.id} className="bg-[#fbf8f0] border-l-4 border-[#c29b38] rounded-r-2xl p-4 shadow-xs space-y-2.5">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#ebdbb4] flex items-center justify-center text-[#6d4f23] shrink-0">
-                    <BookOpen className="w-5 h-5" />
+              {[
+                {
+                  item: library,
+                  Icon: BookOpen,
+                  cardTheme: 'bg-[#fbf8f0] border-[#c29b38]',
+                  borderTone: 'border-[#ebdbb4]',
+                  textTone: 'text-[#6d4f23]',
+                },
+                {
+                  item: pavilion,
+                  Icon: Landmark,
+                  cardTheme: 'bg-[#f0f5f3] border-[#2d524f]',
+                  borderTone: 'border-[#c4dbd5]',
+                  textTone: 'text-[#1e3835]',
+                },
+              ].map(({ item, Icon, cardTheme, borderTone, textTone }) => (
+                <article key={item.id} id={item.id} className={`${cardTheme} border-l-4 rounded-r-2xl p-4 shadow-xs space-y-2.5`}>
+                  <div className="flex items-start gap-3">
+                    <div className={`w-10 h-10 rounded-xl bg-white border ${borderTone} flex items-center justify-center ${textTone} shrink-0`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className={`text-[11px] font-bold uppercase tracking-widest ${textTone}`}>
+                        {item.category}
+                      </span>
+                      <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23]">
-                      {library.category}
-                    </span>
-                    <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug">
-                      {library.title}
-                    </h3>
+                  <figure>
+                    <div className={`relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#ece8df] border ${borderTone}`}>
+                      <Image src={item.image} alt={item.title} fill sizes="100vw" className="object-cover" />
+                    </div>
+                    {item.imageNote && (
+                      <figcaption className={`mt-1.5 text-[11px] font-medium ${textTone} italic text-right`}>
+                        {item.imageNote}
+                      </figcaption>
+                    )}
+                  </figure>
+                  <p className="text-sm text-black leading-snug">{item.desc}</p>
+                  <div className="grid grid-cols-2 gap-1.5 pt-1">
+                    {item.specs.map((spec) => (
+                      <span key={spec} className={`text-xs font-bold ${textTone} bg-white border ${borderTone} px-2.5 py-1.5 rounded-md`}>
+                        {spec}
+                      </span>
+                    ))}
                   </div>
-                </div>
-                <p className="text-sm text-black leading-snug">{library.desc}</p>
-                <div className="grid grid-cols-2 gap-1.5 pt-1">
-                  {library.specs.map((spec) => (
-                    <span key={spec} className="text-xs font-bold text-[#6d4f23] bg-white border border-[#ebdbb4] px-2.5 py-1.5 rounded-md">
-                      {spec}
-                    </span>
-                  ))}
-                </div>
-              </article>
-
-              <article id={pavilion.id} className="bg-[#f0f5f3] border-l-4 border-[#2d524f] rounded-r-2xl p-4 shadow-xs space-y-2.5">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#c4dbd5] flex items-center justify-center text-[#1e3835] shrink-0">
-                    <Landmark className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#1e3835]">
-                      {pavilion.category}
-                    </span>
-                    <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug">
-                      {pavilion.title}
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-sm text-black leading-snug">{pavilion.desc}</p>
-                <div className="grid grid-cols-2 gap-1.5 pt-1">
-                  {pavilion.specs.map((spec) => (
-                    <span key={spec} className="text-xs font-bold text-[#1e3835] bg-white border border-[#c4dbd5] px-2.5 py-1.5 rounded-md">
-                      {spec}
-                    </span>
-                  ))}
-                </div>
-              </article>
+                </article>
+              ))}
             </div>
 
             {/* Sports Ground — Wide Editorial Feature */}
@@ -263,9 +270,16 @@ export default function FacilitiesPage() {
                   {transport.title}
                 </h3>
               </div>
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#284643]">
-                <Image src={transport.image} alt={transport.title} fill sizes="100vw" className="object-cover" />
-              </div>
+              <figure>
+                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#284643]">
+                  <Image src={transport.image} alt={transport.title} fill sizes="100vw" className="object-cover" />
+                </div>
+                {transport.imageNote && (
+                  <figcaption className="mt-1.5 text-[11px] font-medium text-[#dfc488] italic text-right">
+                    {transport.imageNote}
+                  </figcaption>
+                )}
+              </figure>
               <p className="text-sm text-white/95 leading-snug">{transport.desc}</p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {transport.specs.map((spec) => (
@@ -287,7 +301,7 @@ export default function FacilitiesPage() {
                 id={fac.id}
                 className="bg-white rounded-xl border border-[#e5e1d8] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group scroll-mt-24"
               >
-                {fac.image ? (
+                <figure>
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#ece8df]">
                     <Image
                       src={fac.image}
@@ -300,28 +314,12 @@ export default function FacilitiesPage() {
                       {fac.category}
                     </span>
                   </div>
-                ) : (
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#fbf9f4] border-b border-[#e5e1d8] flex flex-col items-center justify-center p-6 text-center select-none">
-                    <div className="w-12 h-12 rounded-full bg-[#ede7d8] border border-[#d8cfbc] flex items-center justify-center text-[#1e3835] mb-2 shadow-xs">
-                      {fac.id === 'library' ? (
-                        <BookOpen className="w-6 h-6 text-[#1e3835]" />
-                      ) : (
-                        <Landmark className="w-6 h-6 text-[#1e3835]" />
-                      )}
-                    </div>
-                    <span className="text-base font-serif font-bold text-[#1e3835]">
-                      {fac.title}
-                    </span>
-                    <span className="text-sm text-black mt-1 font-medium">
-                      {fac.id === 'library'
-                        ? '1,000+ Books & Journals • 50 Seating Capacity'
-                        : 'Ahinsa Pavilion • ~250 Seating Auditorium'}
-                    </span>
-                    <span className="absolute top-3 left-3 bg-[#1e3835]/95 text-white text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">
-                      {fac.category}
-                    </span>
-                  </div>
-                )}
+                  {fac.imageNote && (
+                    <figcaption className="px-6 py-1.5 bg-[#faf9f5] border-b border-[#e5e1d8] text-xs font-medium text-[#6d4f23] italic text-right">
+                      {fac.imageNote}
+                    </figcaption>
+                  )}
+                </figure>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>

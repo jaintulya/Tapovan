@@ -124,6 +124,28 @@ export default function Navbar() {
     return pathname.startsWith('/facilities') || pathname.startsWith('/school-life') || pathname.startsWith('/gallery');
   };
 
+  const renderMobileNavLink = (navItem: {
+    label: string;
+    href: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }) => {
+    const ItemIcon = navItem.icon;
+    const active = isActive(navItem.href);
+    return (
+      <Link
+        key={navItem.href}
+        href={navItem.href}
+        onClick={() => setMobileMenuOpen(false)}
+        className={`px-3.5 py-3 text-base font-bold rounded-lg flex items-center gap-3 transition-colors ${
+          active ? 'bg-[#2d524f] text-white' : 'text-black hover:bg-[#faf9f5]'
+        }`}
+      >
+        <ItemIcon className={`w-4 h-4 shrink-0 ${active ? 'text-[#dfc488]' : 'text-[#6d4f23]'}`} />
+        <span>{navItem.label}</span>
+      </Link>
+    );
+  };
+
   return (
     <>
       <header
@@ -394,23 +416,7 @@ export default function Navbar() {
                   { label: 'Home', href: '/', icon: Home },
                   { label: 'About Us', href: '/about', icon: School },
                   { label: 'Academics', href: '/academics', icon: BookOpen },
-                ].map((navItem) => {
-                  const ItemIcon = navItem.icon;
-                  const active = isActive(navItem.href);
-                  return (
-                    <Link
-                      key={navItem.href}
-                      href={navItem.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-3.5 py-3 text-base font-bold rounded-lg flex items-center justify-between transition-colors ${
-                        active ? 'bg-[#2d524f] text-white' : 'text-black hover:bg-[#faf9f5]'
-                      }`}
-                    >
-                      <span>{navItem.label}</span>
-                      <ItemIcon className={`w-4 h-4 shrink-0 ${active ? 'text-[#dfc488]' : 'text-[#6d4f23]'}`} />
-                    </Link>
-                  );
-                })}
+                ].map(renderMobileNavLink)}
 
                 {/* Campus Life Expandable Accordion */}
                 <div className="rounded-lg border border-[#e5e1d8] overflow-hidden">
@@ -420,15 +426,15 @@ export default function Navbar() {
                     aria-expanded={mobileDropdownOpen}
                     className="w-full px-3.5 py-3 text-base font-bold flex items-center justify-between text-black bg-[#faf9f5] hover:bg-[#f4f1ea] transition-colors"
                   >
-                    <span>Campus Life</span>
-                    <span className="inline-flex items-center gap-2 shrink-0">
-                      <Sparkles className={`w-4 h-4 ${isCampusLifeActive() || mobileDropdownOpen ? 'text-[#c29b38]' : 'text-[#6d4f23]'}`} />
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          mobileDropdownOpen ? 'rotate-180 text-[#6d4f23]' : 'text-black'
-                        }`}
-                      />
+                    <span className="inline-flex items-center gap-3">
+                      <Sparkles className={`w-4 h-4 shrink-0 ${isCampusLifeActive() || mobileDropdownOpen ? 'text-[#c29b38]' : 'text-[#6d4f23]'}`} />
+                      <span>Campus Life</span>
                     </span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        mobileDropdownOpen ? 'rotate-180 text-[#6d4f23]' : 'text-black'
+                      }`}
+                    />
                   </button>
 
                   {mobileDropdownOpen && (
@@ -441,12 +447,12 @@ export default function Navbar() {
                             key={subItem.label}
                             href={subItem.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded text-sm font-bold transition-colors ${
+                            className={`flex items-center gap-2.5 px-3 py-2.5 rounded text-sm font-bold transition-colors ${
                               active ? 'bg-[#2d524f] text-white' : 'text-black hover:bg-[#faf9f5]'
                             }`}
                           >
-                            <span>{subItem.label}</span>
                             <SubIcon className={`w-4 h-4 shrink-0 ${active ? 'text-[#dfc488]' : 'text-[#6d4f23]'}`} />
+                            <span>{subItem.label}</span>
                           </Link>
                         );
                       })}
@@ -458,23 +464,7 @@ export default function Navbar() {
                   { label: 'CBSE Corner', href: '/mandatory-disclosure', icon: ShieldCheck },
                   { label: 'Admissions', href: '/admissions', icon: GraduationCap },
                   { label: 'Contact', href: '/contact', icon: Phone },
-                ].map((navItem) => {
-                  const ItemIcon = navItem.icon;
-                  const active = isActive(navItem.href);
-                  return (
-                    <Link
-                      key={navItem.href}
-                      href={navItem.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-3.5 py-3 text-base font-bold rounded-lg flex items-center justify-between transition-colors ${
-                        active ? 'bg-[#2d524f] text-white' : 'text-black hover:bg-[#faf9f5]'
-                      }`}
-                    >
-                      <span>{navItem.label}</span>
-                      <ItemIcon className={`w-4 h-4 shrink-0 ${active ? 'text-[#dfc488]' : 'text-[#6d4f23]'}`} />
-                    </Link>
-                  );
-                })}
+                ].map(renderMobileNavLink)}
               </nav>
 
               {/* Admissions CTA in Drawer */}
