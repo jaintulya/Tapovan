@@ -3,67 +3,42 @@ import Image from 'next/image';
 import PageBanner from '@/components/PageBanner';
 import MobileStagesSwitcher, { StageItem } from '@/components/MobileStagesSwitcher';
 import { Calendar, BookMarked, Users, CheckCircle, ArrowRight } from 'lucide-react';
+import {
+  getAcademicStages,
+  getComplianceDocuments,
+  getDocumentHref,
+  getSiteSettings,
+} from '@/sanity/lib/data';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Academics & CBSE Curriculum | Tapovan Vatsalyadham School',
   description: 'Four-stage CBSE academic curriculum from Class 1 to Class 12 (Commerce Stream), Session 2026-27 calendars, and teaching approach.',
 };
 
-export default function AcademicsPage() {
-  const stages = [
-    {
-      tabLabel: 'Primary',
-      stage: 'Std 1–5',
-      range: 'Std 1–5',
-      classes: 'Primary Wing (Std 1 to 5)',
-      age: 'Age 6+ on 31st March',
-      focus: 'Literacy, Math & Core Basics',
-      desc: 'Builds strong reading, writing, math, EVS, Hindi, Gujarati, and computer skills.',
-      subjects: ['English', 'Mathematics', 'Environmental Studies', 'Hindi & Gujarati', 'Computer Basics', 'Values & PT'],
-      border: 'border-[#ebdbb4]',
-      badge: 'bg-[#fbf8f0] text-[#6d4f23]',
-      accentGold: false,
-    },
-    {
-      tabLabel: 'Middle',
-      stage: 'Std 6–8',
-      range: 'Std 6–8',
-      classes: 'Middle Wing (Std 6 to 8)',
-      age: 'Classes 6 to 8',
-      focus: 'Science, Languages & IT',
-      desc: 'Covers Physics, Chemistry, Biology, Social Science, Sanskrit, IT, and sports.',
-      subjects: ['English', 'Mathematics', 'Science', 'Social Science', 'Hindi, Gujarati & Sanskrit', 'Computer Science'],
-      border: 'border-[#c4dbd5]',
-      badge: 'bg-[#f0f5f3] text-[#1e3835]',
-      accentGold: false,
-    },
-    {
-      tabLabel: 'Secondary',
-      stage: 'Std 9–10',
-      range: 'Std 9–10',
-      classes: 'Secondary Wing (Std 9 & 10)',
-      age: 'CBSE Board',
-      focus: 'CBSE Board Preparation',
-      desc: 'CBSE board preparation with science/math labs, computer lab, Robotics/AI, and tests.',
-      subjects: ['English Literature', 'Mathematics', 'Physics, Chemistry & Bio', 'Social Science', 'Hindi', 'Information Technology'],
-      border: 'border-[#e3dae4]',
-      badge: 'bg-[#f8f6f8] text-[#473648]',
-      accentGold: false,
-    },
-    {
-      tabLabel: 'Commerce',
-      stage: 'Std 11–12',
-      range: 'Std 11–12',
-      classes: 'Senior Secondary (Std 11 & 12)',
-      age: 'Commerce Stream',
-      focus: 'Commerce & Business',
-      desc: 'Focused CBSE Commerce stream (Science & Arts are not offered).',
-      subjects: ['English Core', 'Accountancy', 'Business Studies', 'Economics', 'Applied Electives', 'Case Studies'],
-      border: 'border-[#c29b38]',
-      badge: 'bg-[#fbf8f0] text-[#6d4f23] font-bold',
-      accentGold: true,
-    },
-  ];
+const CARD_TONES = [
+  { border: 'border-[#ebdbb4]', badge: 'bg-[#fbf8f0] text-[#6d4f23]' },
+  { border: 'border-[#c4dbd5]', badge: 'bg-[#f0f5f3] text-[#1e3835]' },
+  { border: 'border-[#e3dae4]', badge: 'bg-[#f8f6f8] text-[#473648]' },
+];
+
+export default async function AcademicsPage() {
+  const [rawStages, docs, settings] = await Promise.all([
+    getAcademicStages(),
+    getComplianceDocuments(),
+    getSiteSettings(),
+  ]);
+
+  const stages = rawStages.map((s, idx) => {
+    const tone = s.accentGold
+      ? { border: 'border-[#c29b38]', badge: 'bg-[#fbf8f0] text-[#6d4f23] font-bold' }
+      : CARD_TONES[idx % CARD_TONES.length];
+    return {
+      ...s,
+      ...tone,
+    };
+  });
 
   const mobileStages: StageItem[] = stages.map((s) => ({
     tabLabel: s.tabLabel,
@@ -75,12 +50,18 @@ export default function AcademicsPage() {
     accentGold: s.accentGold,
   }));
 
+  const calendarHref = getDocumentHref(docs, 'academic-calendar', '/assets/docs/academic-calendar-2025-26.pdf');
+  const holidayHref = getDocumentHref(docs, 'holiday-list', '/assets/docs/annual-holiday-list-2025-26.pdf');
+  const bookListHref = getDocumentHref(docs, 'book-list', '/assets/docs/book-list-2025-26.pdf');
+  const staffHref = getDocumentHref(docs, 'staff-details', '/assets/docs/staff-details.pdf');
+  const sessionShort = settings.academicDocsSession.replace(/^Session\s+/i, '');
+
   return (
     <>
       <PageBanner
         title="Academics & CBSE Curriculum"
         description="CBSE academic progression from Class 1 to Class 12 (Commerce Stream)."
-        image="/assets/images/computer_lab_group.jpg"
+        image={settings.academicsBannerImage}
         alt="Tapovan students and faculty in computer laboratory"
         breadcrumbs={[{ label: 'Academics & Curriculum' }]}
       />
@@ -118,7 +99,7 @@ export default function AcademicsPage() {
               <div className="rounded-xl overflow-hidden shadow-lg border border-[#e5e1d8] bg-slate-100">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
-                    src="/assets/images/science_exhibition.jpg"
+                    src={settings.academicsMentorshipImage}
                     alt="Faculty mentorship and student academic project presentation"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -180,7 +161,7 @@ export default function AcademicsPage() {
 
                 <div className="mt-6 pt-4 border-t border-[#e5e1d8] flex items-center justify-end text-sm">
                   <a
-                    href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                    href={settings.enquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-bold text-[#6d4f23] hover:underline inline-flex items-center gap-1"
@@ -202,7 +183,7 @@ export default function AcademicsPage() {
               </p>
             </div>
             <a
-              href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+              href={settings.enquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-accent shrink-0 text-sm sm:text-base py-2.5 px-5 sm:py-3 sm:px-6 whitespace-nowrap w-full sm:w-auto justify-center"
@@ -216,7 +197,7 @@ export default function AcademicsPage() {
             <div className="rounded-xl overflow-hidden border border-[#e5e1d8] shadow-sm bg-white flex flex-col justify-between">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-slate-900">
                 <Image
-                  src="/assets/images/reading_1.jpg"
+                  src={settings.academicsReadingImage}
                   alt="Students engaged in classroom reading and literature study"
                   fill
                   sizes="(max-width: 768px) 50vw, 50vw"
@@ -232,7 +213,7 @@ export default function AcademicsPage() {
             <div className="rounded-xl overflow-hidden border border-[#e5e1d8] shadow-sm bg-white flex flex-col justify-between">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-slate-900">
                 <Image
-                  src="/assets/images/presentation_1.jpg"
+                  src={settings.academicsPresentationImage}
                   alt="Student delivering presentation in smart interactive classroom"
                   fill
                   sizes="(max-width: 768px) 50vw, 50vw"
@@ -254,7 +235,7 @@ export default function AcademicsPage() {
           <div className="bg-[#2d524f] rounded-2xl border border-[#355653] p-5 sm:p-12 text-white shadow-xl">
             <div className="max-w-3xl space-y-1.5 sm:space-y-2 mb-5 sm:mb-8">
               <span className="badge-editorial bg-[#fbf8f0] text-[#6d4f23] border-none">
-                Session 2026–27
+                {settings.academicDocsSession}
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-serif">
                 Calendars, Book Lists &amp; Staff Details
@@ -265,25 +246,25 @@ export default function AcademicsPage() {
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-              <a href="/assets/docs/academic-calendar-2025-26.pdf" target="_blank" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
+              <a href={calendarHref} target="_blank" rel="noopener noreferrer" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
                 <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#dfc488] mb-1.5 sm:mb-2 group-hover:scale-105 transition-transform" />
                 <div className="font-bold text-xs sm:text-base text-white">Academic Calendar</div>
-                <div className="text-[11px] sm:text-sm text-white/90 mt-0.5">2026–27 PDF</div>
+                <div className="text-[11px] sm:text-sm text-white/90 mt-0.5">{sessionShort} PDF</div>
               </a>
 
-              <a href="/assets/docs/annual-holiday-list-2025-26.pdf" target="_blank" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
+              <a href={holidayHref} target="_blank" rel="noopener noreferrer" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
                 <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#dfc488] mb-1.5 sm:mb-2 group-hover:scale-105 transition-transform" />
                 <div className="font-bold text-xs sm:text-base text-white">Holiday List</div>
                 <div className="text-[11px] sm:text-sm text-white/90 mt-0.5">Official Holidays</div>
               </a>
 
-              <a href="/assets/docs/book-list-2025-26.pdf" target="_blank" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
+              <a href={bookListHref} target="_blank" rel="noopener noreferrer" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
                 <BookMarked className="w-5 h-5 sm:w-6 sm:h-6 text-[#dfc488] mb-1.5 sm:mb-2 group-hover:scale-105 transition-transform" />
                 <div className="font-bold text-xs sm:text-base text-white">Book List</div>
                 <div className="text-[11px] sm:text-sm text-white/90 mt-0.5">NCERT Books</div>
               </a>
 
-              <a href="/assets/docs/teaching-staff-details.pdf" target="_blank" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
+              <a href={staffHref} target="_blank" rel="noopener noreferrer" className="bg-white/15 hover:bg-white/25 p-3.5 sm:p-5 rounded-lg border border-white/25 transition-all text-left group">
                 <Users className="w-5 h-5 sm:w-6 sm:h-6 text-[#dfc488] mb-1.5 sm:mb-2 group-hover:scale-105 transition-transform" />
                 <div className="font-bold text-xs sm:text-base text-white">Faculty Roster</div>
                 <div className="text-[11px] sm:text-sm text-white/90 mt-0.5">Teachers PDF</div>

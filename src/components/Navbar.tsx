@@ -19,8 +19,15 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { DEFAULT_SITE_SETTINGS } from '@/sanity/lib/fallbacks';
+import type { SiteSettingsData } from '@/sanity/lib/types';
 
-export default function Navbar() {
+export default function Navbar({
+  settings = DEFAULT_SITE_SETTINGS,
+}: {
+  settings?: SiteSettingsData;
+}) {
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
@@ -325,7 +332,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <div className="hidden xl:block shrink-0">
                 <a
-                  href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                  href={settings.enquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-accent !py-2.5 !px-4 2xl:!py-3 2xl:!px-6 !text-sm font-bold uppercase tracking-wider whitespace-nowrap inline-flex items-center gap-2 shadow-sm"
@@ -470,7 +477,7 @@ export default function Navbar() {
               {/* Admissions CTA in Drawer */}
               <div className="mt-4 pt-3.5 border-t border-[#e5e1d8]">
                 <a
-                  href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                  href={settings.enquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
@@ -485,11 +492,11 @@ export default function Navbar() {
             {/* Drawer Footer */}
             <div className="shrink-0 p-4 border-t border-[#e5e1d8] bg-[#faf9f5] space-y-2 text-sm text-black">
               <a
-                href="tel:+919104399672"
+                href={telHref}
                 className="flex items-center gap-2 font-bold text-black hover:underline"
               >
                 <Phone className="w-4 h-4 text-[#c29b38]" />
-                <span>+91 9104399672</span>
+                <span>{settings.officePhone}</span>
               </a>
               <div className="flex items-start gap-2 text-sm text-black font-medium">
                 <MapPin className="w-4 h-4 text-[#c29b38] shrink-0 mt-0.5" />

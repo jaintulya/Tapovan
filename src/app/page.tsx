@@ -6,6 +6,13 @@ import HomeGalleryPreview from '@/components/HomeGalleryPreview';
 import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 import MobileStagesSwitcher, { StageItem } from '@/components/MobileStagesSwitcher';
 import {
+  getAcademicStages,
+  getGalleryData,
+  getNotices,
+  getSiteSettings,
+  getTestimonials,
+} from '@/sanity/lib/data';
+import {
   GraduationCap,
   Compass,
   ArrowRight,
@@ -16,110 +23,45 @@ import {
   Trophy
 } from 'lucide-react';
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const [settings, notices, rawStages, galleryData, testimonials] = await Promise.all([
+    getSiteSettings(),
+    getNotices(),
+    getAcademicStages(),
+    getGalleryData(),
+    getTestimonials(),
+  ]);
+
   // 1. Campus Infrastructure Highlights
-  const campusHighlights = [
-    {
-      id: 'labs',
-      title: 'Practical Laboratories',
-      spec: 'Science & Math Labs',
-      desc: 'Physics, Chemistry, Biology, and Math labs for practical learning.',
-      icon: FlaskConical
-    },
-    {
-      id: 'computer',
-      title: 'Computer Laboratory',
-      spec: '40+ Workstations',
-      desc: '40+ PCs with high-speed internet and guided IT sessions.',
-      icon: Laptop
-    },
-    {
-      id: 'library',
-      title: 'School Library',
-      spec: '1,000+ Books • 50 Seats',
-      desc: 'Quiet reading room with 1,000+ books and academic journals.',
-      icon: BookOpen
-    },
-    {
-      id: 'sports-transport',
-      title: 'Sports, Hall & Buses',
-      spec: 'Ahinsa Pavilion & Bus Fleet',
-      desc: 'Volleyball, badminton, 250-seat hall, and Ahmedabad–Gandhinagar buses.',
-      icon: Trophy
-    }
+  const highlightIcons = [FlaskConical, Laptop, BookOpen, Trophy];
+  const campusHighlights = settings.homeFacilityHighlights.map((item, idx) => ({
+    id: `highlight-${idx + 1}`,
+    title: item.title,
+    spec: item.spec,
+    desc: item.desc,
+    icon: highlightIcons[idx % highlightIcons.length],
+  }));
+  const coreValueBorders = [
+    'border-[#c29b38]',
+    'border-[#2d524f]',
+    'border-[#5f4c5f]',
+    'border-[#c29b38]',
   ];
 
-  const academicStages: StageItem[] = [
-    {
-      tabLabel: 'Primary',
-      range: 'Std 1–5',
-      title: 'Primary Wing',
-      focus: 'Strong Foundations',
-      desc: 'English, Math, EVS, languages, and computer basics.',
-    },
-    {
-      tabLabel: 'Middle',
-      range: 'Std 6–8',
-      title: 'Middle Wing',
-      focus: 'Practical Inquiry',
-      desc: 'Science, Math, Social Science, Sanskrit, and IT.',
-    },
-    {
-      tabLabel: 'Secondary',
-      range: 'Std 9–10',
-      title: 'Secondary Wing',
-      focus: 'CBSE Board Excellence',
-      desc: 'CBSE board exam prep, science labs, and mock tests.',
-    },
-    {
-      tabLabel: 'Commerce',
-      range: 'Std 11–12',
-      title: 'Commerce Stream',
-      focus: 'Commerce & Accountancy',
-      desc: 'Accountancy, Business Studies, Economics & electives.',
-      accentGold: true,
-    },
-  ];
-
-  // 2. Photo Gallery Preview
-  const galleryPreview = [
-    { src: '/assets/images/campus_school_1.jpg', title: 'Main Academic Building Wing', cat: 'Campus' },
-    { src: '/assets/images/computer_lab_group.jpg', title: 'Computer Lab Class Session', cat: 'Academics' },
-    { src: '/assets/images/science_lab_students_1.jpg', title: 'Science Laboratory Practicals', cat: 'Academics' },
-    { src: '/assets/images/sports_day_track.jpg', title: 'Athletics Track Sprint Race', cat: 'Sports' },
-  ];
-
-  // 3. Parent Testimonials
-  const testimonials = [
-    {
-      quote:
-        'Tapovan Vatsalyadham School provides a nurturing environment where my child thrives academically and emotionally. The dedicated teachers and structured curriculum make learning enjoyable and disciplined.',
-      name: 'Shridhar Bhai',
-      role: 'Parent of Secondary Student',
-      initials: 'SB',
-      avatarBg: '#2d524f',
-    },
-    {
-      quote:
-        "I am impressed by the school's commitment to holistic development alongside academics. Teachers give personalized attention, and the campus environment is peaceful and completely distraction-free.",
-      name: 'Sneha Kakkad',
-      role: 'Parent of Middle School Student',
-      initials: 'SK',
-      avatarBg: '#c29b38',
-    },
-    {
-      quote:
-        'Choosing Tapovan Vatsalyadham was one of our best decisions. The values, discipline, and science lab infrastructure have helped my child develop strong confidence and curiosity.',
-      name: 'Mansi Gupta',
-      role: 'Parent of Primary Student',
-      initials: 'MG',
-      avatarBg: '#5f4c5f',
-    },
-  ];
+  const academicStages: StageItem[] = rawStages.map((s) => ({
+    tabLabel: s.tabLabel,
+    range: s.range,
+    title: s.homeTitle,
+    focus: s.focus,
+    desc: s.desc,
+    accentGold: s.accentGold,
+  }));
 
   return (
     <>
-      <Ticker />
+      <Ticker notices={notices} />
 
       {/* Hero Section */}
       <section className="relative text-white overflow-hidden py-12 sm:py-28 lg:py-36 border-b border-[#284643] min-h-[430px] sm:min-h-[560px] lg:min-h-[620px] flex items-center bg-[#1e3835]">
@@ -129,7 +71,7 @@ export default function HomePage() {
           muted
           playsInline
           preload="metadata"
-          poster="/assets/images/campus_aerial.jpg"
+          poster={settings.homeHeroPoster}
           className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
         >
           <source src="/assets/videos/hero-campus.mp4" type="video/mp4" />
@@ -142,22 +84,22 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-4 sm:space-y-6 text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm text-[#dfc488]">
               <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#dfc488] shrink-0" />
-              <span className="font-semibold tracking-wide">CBSE Boys Day School • Std 1 to 12 Commerce</span>
+              <span className="font-semibold tracking-wide">{settings.heroBadge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-[1.12]">
-              A Place to Learn, Grow<br />
-              <span className="text-[#dfc488]">and Excel.</span>
+              {settings.heroHeadline}<br />
+              <span className="text-[#dfc488]">{settings.heroAccentLine}</span>
             </h1>
 
             <p className="text-white text-sm sm:text-lg max-w-2xl leading-relaxed font-normal">
-              CBSE Boys Day School (English Medium) from Classes 1 to 12 (Commerce) near Tapovan Circle, Ahmedabad. Managed by Jivan Jagruti Trust.
+              {settings.heroSubtitle}
             </p>
 
             {/* Phone: side-by-side thumb buttons | Desktop: inline flex buttons */}
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
               <a
-                href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                href={settings.enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent justify-center text-xs sm:text-base !py-3 !px-3 sm:!py-3.5 sm:!px-7 font-bold whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer shadow-lg hover:scale-105 transition-transform"
@@ -182,42 +124,26 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Phone Tailored Strip */}
           <div className="md:hidden grid grid-cols-2 rounded-xl border border-[#e5e1d8] bg-[#faf9f5] divide-x divide-y divide-[#e5e1d8] overflow-hidden text-left">
-            <div className="p-3">
-              <div className="text-sm font-bold text-[#1e3835] font-serif">CBSE Affiliated</div>
-              <div className="text-xs text-black font-normal mt-0.5">#430592 • Code 11722</div>
-            </div>
-            <div className="p-3">
-              <div className="text-sm font-bold text-[#1e3835] font-serif">Std 1 to 12</div>
-              <div className="text-xs text-black font-normal mt-0.5">Commerce in 11–12</div>
-            </div>
-            <div className="p-3">
-              <div className="text-sm font-bold text-[#1e3835] font-serif">Boys Day School</div>
-              <div className="text-xs text-black font-normal mt-0.5">English Medium</div>
-            </div>
-            <div className="p-3">
-              <div className="text-sm font-bold text-[#1e3835] font-serif">Ahmedabad</div>
-              <div className="text-xs text-black font-normal mt-0.5">Near Tapovan Circle</div>
-            </div>
+            {settings.heroHighlights.map((item, idx) => (
+              <div key={idx} className="p-3">
+                <div className="text-sm font-bold text-[#1e3835] font-serif">
+                  {item.mobileTitle || item.title}
+                </div>
+                <div className="text-xs text-black font-normal mt-0.5">
+                  {item.mobileSubtitle || item.subtitle}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Desktop / Tablet */}
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-x divide-[#e5e1d8]">
-            <div className="px-3">
-              <div className="text-xl sm:text-2xl font-bold text-[#1e3835] font-serif">CBSE Affiliated</div>
-              <div className="text-sm sm:text-base text-black font-normal mt-1">Affiliation #430592 • Code: 11722</div>
-            </div>
-            <div className="px-3">
-              <div className="text-xl sm:text-2xl font-bold text-[#1e3835] font-serif">Classes 1 to 12</div>
-              <div className="text-sm sm:text-base text-black font-normal mt-1">Commerce in Senior Secondary</div>
-            </div>
-            <div className="px-3">
-              <div className="text-xl sm:text-2xl font-bold text-[#1e3835] font-serif">Boys Day School</div>
-              <div className="text-sm sm:text-base text-black font-normal mt-1">English Medium</div>
-            </div>
-            <div className="px-3">
-              <div className="text-xl sm:text-2xl font-bold text-[#1e3835] font-serif">Ahmedabad</div>
-              <div className="text-sm sm:text-base text-black font-normal mt-1">Near Tapovan Circle</div>
-            </div>
+            {settings.heroHighlights.map((item, idx) => (
+              <div key={idx} className="px-3">
+                <div className="text-xl sm:text-2xl font-bold text-[#1e3835] font-serif">{item.title}</div>
+                <div className="text-sm sm:text-base text-black font-normal mt-1">{item.subtitle}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -230,7 +156,7 @@ export default function HomePage() {
             <div className="lg:col-span-5 relative max-w-md mx-auto lg:mx-0 w-full">
               <div className="rounded-2xl border border-[#e5e1d8] overflow-hidden bg-white shadow-md relative aspect-[16/9] sm:aspect-[16/11]">
                 <Image
-                  src="/assets/images/student_sincere_study.jpg"
+                  src={settings.homeVisionImage}
                   alt="Student engaged in disciplined academic study at Tapovan"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -246,50 +172,36 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
               <span className="badge-editorial">Our Vision</span>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-[#1e3835] font-serif tracking-tight">
-                Academics Backed by Values
+                {settings.visionHeading}
               </h2>
 
               <p className="text-black text-sm sm:text-[17px] leading-relaxed font-normal">
-                Managed by <strong>Jivan Jagruti Trust</strong> (&quot;धर्मो रक्षति रक्षितः&quot;), we combine CBSE academics with discipline, character, and sports.
+                {settings.visionSummary}
               </p>
 
               {/* Phone: Border-left minimalist pillar markers (no heavy white boxes) | Desktop: 4 boxed badges */}
               <div className="md:hidden grid grid-cols-2 gap-2.5 pt-1">
-                <div className="border-l-2 border-[#c29b38] bg-white/80 pl-3 py-1.5 rounded-r-lg">
-                  <div className="font-serif font-bold text-sm text-[#1e3835]">भक्ति (Bhakti)</div>
-                  <div className="text-xs text-[#6d4f23] font-bold">Devotion</div>
-                </div>
-                <div className="border-l-2 border-[#2d524f] bg-white/80 pl-3 py-1.5 rounded-r-lg">
-                  <div className="font-serif font-bold text-sm text-[#1e3835]">मैत्री (Maitri)</div>
-                  <div className="text-xs text-[#6d4f23] font-bold">Brotherhood</div>
-                </div>
-                <div className="border-l-2 border-[#5f4c5f] bg-white/80 pl-3 py-1.5 rounded-r-lg">
-                  <div className="font-serif font-bold text-sm text-[#1e3835]">शुद्धि (Shuddhi)</div>
-                  <div className="text-xs text-[#6d4f23] font-bold">Purity</div>
-                </div>
-                <div className="border-l-2 border-[#c29b38] bg-white/80 pl-3 py-1.5 rounded-r-lg">
-                  <div className="font-serif font-bold text-sm text-[#1e3835]">शौर्य (Shaurya)</div>
-                  <div className="text-xs text-[#6d4f23] font-bold">Resilience</div>
-                </div>
+                {settings.coreValues.map((val, idx) => (
+                  <div
+                    key={idx}
+                    className={`border-l-2 ${coreValueBorders[idx % coreValueBorders.length]} bg-white/80 pl-3 py-1.5 rounded-r-lg`}
+                  >
+                    <div className="font-serif font-bold text-sm text-[#1e3835]">{val.homeTitle}</div>
+                    <div className="text-xs text-[#6d4f23] font-bold">{val.homeSubtitle}</div>
+                  </div>
+                ))}
               </div>
 
               <div className="hidden md:grid md:grid-cols-4 gap-3 pt-2">
-                <div className="bg-white p-4 rounded-xl border border-[#e5e1d8] text-center shadow-xs">
-                  <div className="font-serif font-bold text-base text-[#1e3835]">भक्ति (Bhakti)</div>
-                  <div className="text-sm text-[#6d4f23] mt-1 font-bold">Devotion</div>
-                </div>
-                <div className="bg-white p-4 rounded-xl border border-[#e5e1d8] text-center shadow-xs">
-                  <div className="font-serif font-bold text-base text-[#1e3835]">मैत्री (Maitri)</div>
-                  <div className="text-sm text-[#6d4f23] mt-1 font-bold">Brotherhood</div>
-                </div>
-                <div className="bg-white p-4 rounded-xl border border-[#e5e1d8] text-center shadow-xs">
-                  <div className="font-serif font-bold text-base text-[#1e3835]">शुद्धि (Shuddhi)</div>
-                  <div className="text-sm text-[#6d4f23] mt-1 font-bold">Purity</div>
-                </div>
-                <div className="bg-white p-4 rounded-xl border border-[#e5e1d8] text-center shadow-xs">
-                  <div className="font-serif font-bold text-base text-[#1e3835]">शौर्य (Shaurya)</div>
-                  <div className="text-sm text-[#6d4f23] mt-1 font-bold">Resilience</div>
-                </div>
+                {settings.coreValues.map((val, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white p-4 rounded-xl border border-[#e5e1d8] text-center shadow-xs"
+                  >
+                    <div className="font-serif font-bold text-base text-[#1e3835]">{val.homeTitle}</div>
+                    <div className="text-sm text-[#6d4f23] mt-1 font-bold">{val.homeSubtitle}</div>
+                  </div>
+                ))}
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -368,7 +280,7 @@ export default function HomePage() {
                 Campus Facilities
               </h2>
               <p className="text-black text-sm sm:text-base mt-1 max-w-xl font-normal">
-                Key spaces across our 4.82-acre campus.
+                Key spaces across our {settings.landAreaShort} campus.
               </p>
             </div>
             <Link href="/facilities" className="btn-outline text-xs sm:text-base !py-2 !px-3 sm:!py-3 sm:!px-6 font-bold shrink-0">
@@ -451,11 +363,11 @@ export default function HomePage() {
             </div>
             <Link href="/gallery" className="btn-outline text-xs sm:text-base !py-2 !px-3 sm:!py-3 sm:!px-6 font-bold shrink-0">
               <span className="sm:hidden">Gallery &rarr;</span>
-              <span className="hidden sm:inline">Open Gallery (31 Photos &amp; Video) &rarr;</span>
+              <span className="hidden sm:inline">Open Gallery ({galleryData.totalCount} Photos &amp; Video) &rarr;</span>
             </Link>
           </div>
 
-          <HomeGalleryPreview photos={galleryPreview} />
+          <HomeGalleryPreview photos={galleryData.homePreview} />
 
         </div>
       </section>

@@ -1,0 +1,645 @@
+{
+  "siteSettings": {
+    "schoolName": "TAPOVAN VATSALYADHAM SCHOOL (ENGLISH MEDIUM)",
+    "affiliationNumber": "430592",
+    "schoolCode": "11722",
+    "affiliationStatusText": "Affiliated since 2025",
+    "trustName": "JIVAN JAGRUTI TRUST",
+    "principalName": "Mrs. Rupa Chirag Shah (M.Sc., M.Ed.)",
+    "principalPhone": "+91 9574523601",
+    "officePhone": "+91 9104399672",
+    "whatsappNumber": "919104399672",
+    "officialEmail": "officetvds@tapovanvatsalyadham.com",
+    "campusAddress": "Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424",
+    "officeHours": "Monday – Saturday, 9:00 AM – 2:00 PM",
+    "landAreaText": "19,525.28 sq. m (~4.82 acres) — Single contiguous campus",
+    "landAreaShort": "~4.82 acres",
+    "admissionsSession": "2027–28",
+    "academicDocsSession": "Session 2026–27",
+    "manageCatalogFromSanity": false,
+    "enquiryUrl": "https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng",
+    "instagramUrl": "https://www.instagram.com/tapovan_dayschool",
+    "facebookUrl": "https://www.facebook.com/share/1GsNtBJVV6/",
+    "mapsUrl": "https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424",
+    "heroBadge": "CBSE Boys Day School • Std 1 to 12 Commerce",
+    "heroHeadline": "A Place to Learn, Grow",
+    "heroAccentLine": "and Excel.",
+    "heroSubtitle": "CBSE Boys Day School (English Medium) from Classes 1 to 12 (Commerce) near Tapovan Circle, Ahmedabad. Managed by Jivan Jagruti Trust.",
+    "heroHighlights": [
+      {
+        "title": "CBSE Affiliated",
+        "subtitle": "Affiliation #430592 • Code: 11722",
+        "mobileTitle": "CBSE Affiliated",
+        "mobileSubtitle": "#430592 • Code 11722"
+      },
+      {
+        "title": "Classes 1 to 12",
+        "subtitle": "Commerce in Senior Secondary",
+        "mobileTitle": "Std 1 to 12",
+        "mobileSubtitle": "Commerce in 11–12"
+      },
+      {
+        "title": "Boys Day School",
+        "subtitle": "English Medium",
+        "mobileTitle": "Boys Day School",
+        "mobileSubtitle": "English Medium"
+      },
+      {
+        "title": "Ahmedabad",
+        "subtitle": "Near Tapovan Circle",
+        "mobileTitle": "Ahmedabad",
+        "mobileSubtitle": "Near Tapovan Circle"
+      }
+    ],
+    "visionHeading": "Academics Backed by Values",
+    "visionSummary": "Managed by JIVAN JAGRUTI TRUST (\"धर्मो रक्षति रक्षितः\"), we combine CBSE academics with discipline, character, and sports.",
+    "coreValues": [
+      {
+        "homeTitle": "भक्ति (Bhakti)",
+        "homeSubtitle": "Devotion",
+        "aboutTitle": "Bhakti (भक्ति)",
+        "aboutSubtitle": "Devotion & Gratitude",
+        "desc": "Respect for knowledge, parents, teachers, and elders."
+      },
+      {
+        "homeTitle": "मैत्री (Maitri)",
+        "homeSubtitle": "Brotherhood",
+        "aboutTitle": "Maitri (मैत्री)",
+        "aboutSubtitle": "Brotherhood & Teamwork",
+        "desc": "Friendship, empathy, and mutual care among students."
+      },
+      {
+        "homeTitle": "शुद्धि (Shuddhi)",
+        "homeSubtitle": "Purity",
+        "aboutTitle": "Shuddhi (शुद्धि)",
+        "aboutSubtitle": "Purity in Thought",
+        "desc": "Honesty, clean daily habits, and moral discipline."
+      },
+      {
+        "homeTitle": "शौर्य (Shaurya)",
+        "homeSubtitle": "Resilience",
+        "aboutTitle": "Shaurya (शौर्य)",
+        "aboutSubtitle": "Courage & Resilience",
+        "desc": "Confidence, sportsmanship, and strength to face challenges."
+      }
+    ],
+    "homeFacilityHighlights": [
+      {
+        "title": "Practical Laboratories",
+        "spec": "Science & Math Labs",
+        "desc": "Physics, Chemistry, Biology, and Math labs for practical learning."
+      },
+      {
+        "title": "Computer Laboratory",
+        "spec": "40+ Workstations",
+        "desc": "40+ PCs with high-speed internet and guided IT sessions."
+      },
+      {
+        "title": "School Library",
+        "spec": "1,000+ Books • 50 Seats",
+        "desc": "Quiet reading room with 1,000+ books and academic journals."
+      },
+      {
+        "title": "Sports, Hall & Buses",
+        "spec": "Ahinsa Pavilion & Bus Fleet",
+        "desc": "Volleyball, badminton, 250-seat hall, and Ahmedabad–Gandhinagar buses."
+      }
+    ],
+    "aboutIntroHeadline": "Quality Education Grounded in Values",
+    "aboutMottoQuote": "Shaping confident, capable young men who live Bhakti, Maitri, Shuddhi, and Shaurya every day.",
+    "aboutPillars": [
+      {
+        "title": "Our Mission",
+        "desc": "Raise hardworking, honest, and resilient young leaders who serve society well."
+      },
+      {
+        "title": "Our Vision",
+        "desc": "Bring out every boy's best through academics, sports, and values."
+      },
+      {
+        "title": "Our Philosophy",
+        "desc": "Every child learns best through curiosity and clear concepts — never rote memorization."
+      }
+    ],
+    "aboutGovernanceDesc": "Operated by JIVAN JAGRUTI TRUST as a non-profit institution focused on quality facilities, sports, and dedicated faculty.",
+    "schoolTimings": [
+      { "label": "Morning Reporting", "value": "7:30 AM (Assembly 7:40 AM)" },
+      { "label": "Short Recess", "value": "8:20 AM – 8:35 AM" },
+      { "label": "Lunch Break", "value": "11:15 AM – 11:45 AM" },
+      { "label": "Std 1 to 11", "value": "7:40 AM – 1:40 PM" },
+      { "label": "Std 12", "value": "7:40 AM – 1:00 PM" },
+      { "label": "Working Days", "value": "Monday to Saturday" },
+      { "label": "School Office", "value": "9:00 AM – 2:00 PM" }
+    ],
+    "schoolHouses": [
+      { "name": "Bhakti House", "virtue": "Devotion & Service" },
+      { "name": "Maitri House", "virtue": "Brotherhood & Care" },
+      { "name": "Shuddhi House", "virtue": "Purity & Integrity" },
+      { "name": "Shaurya House", "virtue": "Courage & Grit" }
+    ],
+    "schoolActivityPillars": [
+      {
+        "title": "Sports & Athletics",
+        "desc": "Daily coaching in Volleyball, Badminton, Table Tennis, athletics, and long jump."
+      },
+      {
+        "title": "Robotics, Arts & Music",
+        "desc": "Robotics and AI workshops, art studio, vocal music, and assemblies in the Ahinsa Pavilion."
+      },
+      {
+        "title": "Yoga & Value Living",
+        "desc": "Daily yoga, pranayama, Surya Namaskar, and moral value talks."
+      }
+    ],
+    "admissionEligibility": [
+      {
+        "label": "Class 1 Age Eligibility",
+        "value": "Minimum 6+ Years",
+        "desc": "Boys must be 6+ years by 31st March of admission year (no pre-primary)."
+      },
+      {
+        "label": "Available Classes & Stream",
+        "value": "Classes 1 to 12 (Commerce)",
+        "desc": "Primary to Senior Secondary Commerce (Science and Arts not offered)."
+      },
+      {
+        "label": "School Category",
+        "value": "Boys Day School (English Medium)",
+        "desc": "CBSE #430592 • Code 11722 • Day school starting at 7:30 AM."
+      }
+    ],
+    "admissionSteps": [
+      {
+        "num": "01",
+        "title": "Online Enquiry",
+        "desc": "Submit student details and grade online.",
+        "ctaType": "enquiry"
+      },
+      {
+        "num": "02",
+        "title": "Campus Visit",
+        "desc": "Tour classrooms, labs, and grounds (Mon–Sat, 9:00 AM – 2:00 PM).",
+        "ctaType": "map"
+      },
+      {
+        "num": "03",
+        "title": "Counsellor Interaction",
+        "desc": "Brief parent-counsellor meeting on student readiness.",
+        "ctaType": "none"
+      },
+      {
+        "num": "04",
+        "title": "Document Submission",
+        "desc": "Submit documents at the school office to confirm admission.",
+        "ctaType": "none"
+      }
+    ],
+    "admissionFeeHeading": "Current Fee Details",
+    "admissionFeePolicy": "Fee details for 2027–28 are shared by the school office or during your visit.",
+    "facilitiesHeading": "Campus Infrastructure & Facilities",
+    "homeHeroPoster": "/assets/images/campus_aerial.jpg",
+    "homeVisionImage": "/assets/images/student_sincere_study.jpg",
+    "aboutBannerImage": "/assets/images/campus_aerial.jpg",
+    "aboutCampusImage": "/assets/images/campus_walk.jpg",
+    "academicsBannerImage": "/assets/images/computer_lab_group.jpg",
+    "academicsMentorshipImage": "/assets/images/science_exhibition.jpg",
+    "academicsReadingImage": "/assets/images/reading_1.jpg",
+    "academicsPresentationImage": "/assets/images/presentation_1.jpg",
+    "facilitiesBannerImage": "/assets/images/school_building.jpg",
+    "schoolLifeBannerImage": "/assets/images/campus_assembly.jpg",
+    "schoolLifeYogaImage": "/assets/images/yoga_aerial.jpg",
+    "schoolLifeParadeImage": "/assets/images/parade_1.jpg",
+    "schoolLifePrayerImage": "/assets/images/prayer_1.jpg",
+    "galleryBannerImage": "/assets/images/campus_aerial.jpg",
+    "disclosureBannerImage": "/assets/images/school_building.jpg",
+    "admissionsBannerImage": "/assets/images/dsc00006_optimized.jpg",
+    "contactBannerImage": "/assets/images/campus_courtyard.jpg"
+  },
+  "notices": [
+    {
+      "id": "default-1",
+      "title": "Admissions 2027–28 Open:",
+      "message": "Applications invited for Std 1 to 12 (Commerce Stream) — CBSE Boys Day School.",
+      "linkLabel": "Enquire Now",
+      "linkUrl": "https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+    },
+    {
+      "id": "default-2",
+      "message": "Campus Visits: Monday to Saturday, 9:00 AM – 2:00 PM"
+    }
+  ],
+  "complianceDocuments": [
+    {
+      "id": "doc-1",
+      "docKey": "cbse-affiliation",
+      "title": "CBSE Affiliation Certificate",
+      "href": "/assets/docs/cbse-affiliation-certificate.pdf",
+      "group": "B",
+      "category": "Affiliation",
+      "desc": "Official CBSE Affiliation certificate grant"
+    },
+    {
+      "id": "doc-2",
+      "docKey": "grant-letter",
+      "title": "CBSE Grant Letter",
+      "href": "/assets/docs/grant-letter.pdf",
+      "group": "B",
+      "category": "Affiliation",
+      "desc": "Central Board sanction and school approval letter"
+    },
+    {
+      "id": "doc-3",
+      "docKey": "noc",
+      "title": "State No Objection Certificate (NOC)",
+      "href": "/assets/docs/noc-certificate.pdf",
+      "group": "B",
+      "category": "Affiliation",
+      "desc": "Gujarat State Education Dept NOC"
+    },
+    {
+      "id": "doc-4",
+      "docKey": "trust-certificate",
+      "title": "Trust Registration Certificate (Jivan Jagruti Trust)",
+      "href": "/assets/docs/trust-certificate.pdf",
+      "group": "B",
+      "category": "Legal Trust",
+      "desc": "Public Charitable Trust Deed registration"
+    },
+    {
+      "id": "doc-5",
+      "docKey": "building-safety",
+      "title": "Building Safety Certificate",
+      "href": "/assets/docs/building-safety-certificate.pdf",
+      "group": "C",
+      "category": "Campus Safety",
+      "desc": "Structural stability & building fitness report"
+    },
+    {
+      "id": "doc-6",
+      "docKey": "fire-safety",
+      "title": "Fire Safety Certificate (School Campus)",
+      "href": "/assets/docs/fire-safety-certificate.pdf",
+      "group": "C",
+      "category": "Fire Safety",
+      "desc": "Fire & Emergency Services safety approval"
+    },
+    {
+      "id": "doc-7",
+      "docKey": "land-certificate",
+      "title": "Registered Land Certificate",
+      "href": "/assets/docs/land-certificate.pdf",
+      "group": "C",
+      "category": "Land Record",
+      "desc": "19,525.28 sq. m (~4.82 acres) registered campus title"
+    },
+    {
+      "id": "doc-8",
+      "docKey": "water-report",
+      "title": "Potable Drinking Water Testing Report",
+      "href": "/assets/docs/water-testing-report.pdf",
+      "group": "C",
+      "category": "Water Hygiene",
+      "desc": "Public health laboratory potable water test"
+    },
+    {
+      "id": "doc-9",
+      "docKey": "sanitary-certificate",
+      "title": "Health and Sanitary Inspection Certificate",
+      "href": "/assets/docs/health-sanitary-certificate.pdf",
+      "group": "C",
+      "category": "Sanitary & Health",
+      "desc": "Campus hygiene and sanitary condition certificate"
+    },
+    {
+      "id": "doc-10",
+      "docKey": "fee-structure",
+      "title": "Approved Fee Structure (Session 2026-27)",
+      "href": "/assets/docs/fee-structure-2025-26.pdf",
+      "group": "D",
+      "category": "Fee Schedule",
+      "desc": "Fee Regulatory Committee approved fee matrix (Session 2027–28 fee details available from the school office)"
+    },
+    {
+      "id": "doc-11",
+      "docKey": "academic-calendar",
+      "title": "Annual Academic Calendar (Session 2026-27)",
+      "href": "/assets/docs/academic-calendar-2025-26.pdf",
+      "group": "D",
+      "category": "Calendar",
+      "desc": "Term dates, exams & schedule for 2026–27"
+    },
+    {
+      "id": "doc-12",
+      "docKey": "holiday-list",
+      "title": "Annual Holiday List (Session 2026-27)",
+      "href": "/assets/docs/annual-holiday-list-2025-26.pdf",
+      "group": "D",
+      "category": "Holidays",
+      "desc": "Official holiday and vacation schedule"
+    },
+    {
+      "id": "doc-13",
+      "docKey": "book-list",
+      "title": "Prescribed NCERT Book List (Session 2026-27)",
+      "href": "/assets/docs/book-list-2025-26.pdf",
+      "group": "D",
+      "category": "Textbooks",
+      "desc": "NCERT book declarations Std 1 to 12"
+    },
+    {
+      "id": "doc-14",
+      "docKey": "staff-details",
+      "title": "Staff Matrix & Teaching Faculty Details",
+      "href": "/assets/docs/staff-details.pdf",
+      "group": "E",
+      "category": "Faculty Matrix",
+      "desc": "Teacher qualifications and designations"
+    },
+    {
+      "id": "doc-15",
+      "docKey": "smc-committee",
+      "title": "School Management Committee (SMC)",
+      "href": "/assets/docs/smc-committee.pdf",
+      "group": "E",
+      "category": "Governance SMC",
+      "desc": "SMC member roster and constitution"
+    },
+    {
+      "id": "doc-16",
+      "docKey": "pta-members",
+      "title": "Parents Teachers Association (PTA) Members",
+      "href": "/assets/docs/pta-members.pdf",
+      "group": "E",
+      "category": "PTA Committee",
+      "desc": "Elected PTA member representatives"
+    },
+    {
+      "id": "doc-17",
+      "docKey": "mandatory-disclosure",
+      "title": "CBSE Mandatory Public Disclosure (Appendix IX)",
+      "href": "/assets/docs/mandatory-disclosure-2025-26.pdf",
+      "group": "E",
+      "category": "Compliance",
+      "desc": "Official CBSE Appendix IX format declaration"
+    },
+    {
+      "id": "doc-18",
+      "docKey": "self-certification",
+      "title": "Institutional Self-Certification Document",
+      "href": "/assets/docs/self-certification.pdf",
+      "group": "E",
+      "category": "Self-Certification",
+      "desc": "Principal & Manager statutory affirmation"
+    },
+    {
+      "id": "doc-19",
+      "docKey": "public-disclosure",
+      "title": "Public Disclosure Compliance Document",
+      "href": "/assets/docs/public-disclosure.pdf",
+      "group": "E",
+      "category": "Compliance",
+      "desc": "Public statutory compliance record"
+    }
+  ],
+  "galleryGroups": [
+    {
+      "id": "campus",
+      "badge": "Campus & Architecture",
+      "title": "School Campus & Infrastructure",
+      "subtitle": "Academic building, courtyards, and open grounds near Tapovan Circle.",
+      "photos": [
+        { "id": "c1", "title": "Campus Aerial View & Grounds", "category": "campus", "src": "/assets/images/campus_aerial.jpg" },
+        { "id": "c2", "title": "Main Academic Building", "category": "campus", "src": "/assets/images/school_building.jpg" },
+        { "id": "c3", "title": "Academic Wing & Verandas", "category": "campus", "src": "/assets/images/campus_school_1.jpg", "showOnHomepage": true },
+        { "id": "c4", "title": "Central Assembly Courtyard", "category": "campus", "src": "/assets/images/campus_courtyard.jpg" },
+        { "id": "c5", "title": "Tree-Lined Campus Pathway", "category": "campus", "src": "/assets/images/campus_walk.jpg" },
+        { "id": "c6", "title": "Morning Assembly Grounds", "category": "campus", "src": "/assets/images/campus_assembly.jpg" },
+        { "id": "c7", "title": "Tapovan School Bus Fleet", "category": "campus", "src": "/assets/images/tapovan_school_bus.jpg", "imageNote": "AI-Generated Image" }
+      ]
+    },
+    {
+      "id": "academics",
+      "badge": "Academics & Labs",
+      "title": "Classrooms & Practical Laboratories",
+      "subtitle": "Smart classrooms, science labs, and computer practicals.",
+      "photos": [
+        { "id": "a1", "title": "Computer Lab Class Session", "category": "academics", "src": "/assets/images/computer_lab_group.jpg", "showOnHomepage": true },
+        { "id": "a2", "title": "Faculty Mentorship in IT Lab", "category": "academics", "src": "/assets/images/computer_teacher_mentorship.jpg" },
+        { "id": "a3", "title": "Students Performing Science Practicals", "category": "academics", "src": "/assets/images/science_lab_students_1.jpg", "showOnHomepage": true },
+        { "id": "a4", "title": "Modern Computer Laboratory Workstations", "category": "academics", "src": "/assets/images/computer_lab_students_1.jpg" },
+        { "id": "a5", "title": "Chemistry Titration Experiment", "category": "academics", "src": "/assets/images/science_chemistry.jpg" },
+        { "id": "a6", "title": "Physics Lab Apparatus Study", "category": "academics", "src": "/assets/images/science_physics.jpg" },
+        { "id": "a7", "title": "Science Exhibition & Models", "category": "academics", "src": "/assets/images/science_exhibition.jpg" },
+        { "id": "a8", "title": "Composite Science Lab Station", "category": "academics", "src": "/assets/images/science_lab.jpg" },
+        { "id": "a9", "title": "Classroom Literature & Reading", "category": "academics", "src": "/assets/images/reading_1.jpg" },
+        { "id": "a10", "title": "Attentive Classroom Study", "category": "academics", "src": "/assets/images/student_sincere_study.jpg" }
+      ]
+    },
+    {
+      "id": "sports",
+      "badge": "Sports & Athletics",
+      "title": "Sports Meets, Athletics & Morning Yoga",
+      "subtitle": "Sports day races, podium wins, and morning yoga.",
+      "photos": [
+        { "id": "s1", "title": "Open Sports Ground", "category": "sports", "src": "/assets/images/sports_ground.jpg" },
+        { "id": "s2", "title": "Sports Day Running Track", "category": "sports", "src": "/assets/images/sports_day_track.jpg", "showOnHomepage": true },
+        { "id": "s3", "title": "Track Sprint Competition", "category": "sports", "src": "/assets/images/sports_day_action.jpg" },
+        { "id": "s4", "title": "Victory Podium & Medal Ceremony", "category": "sports", "src": "/assets/images/sports_day_podium.jpg" },
+        { "id": "s5", "title": "Morning Yoga Session on Lawns", "category": "sports", "src": "/assets/images/yoga_aerial.jpg" }
+      ]
+    },
+    {
+      "id": "events",
+      "badge": "Events & Celebrations",
+      "title": "Cultural Events, Assemblies & Annual Functions",
+      "subtitle": "Morning prayers, march past, annual day, and music.",
+      "photos": [
+        { "id": "e1", "title": "Morning Assembly Prayer", "category": "events", "src": "/assets/images/prayer_1.jpg" },
+        { "id": "e2", "title": "School March Past Parade", "category": "events", "src": "/assets/images/parade_1.jpg" },
+        { "id": "e3", "title": "Annual Function Anchoring & Speech", "category": "events", "src": "/assets/images/annual_day_group_act.jpg" },
+        { "id": "e4", "title": "Annual Day Stage Performance", "category": "events", "src": "/assets/images/annual_day_celebration.jpg" },
+        { "id": "e5", "title": "Traditional Lamp Lighting Ceremony", "category": "events", "src": "/assets/images/annual_day_lights.jpg" },
+        { "id": "e6", "title": "Traditional Folk Music Presentation", "category": "events", "src": "/assets/images/school_activity.jpg" },
+        { "id": "e7", "title": "Student Group Folk Dance", "category": "events", "src": "/assets/images/annual_day_dance.jpg" },
+        { "id": "e8", "title": "Annual Day Theatrical Skit", "category": "events", "src": "/assets/images/annual_day_drama.jpg" },
+        { "id": "e9", "title": "Campus Celebrations Canopy", "category": "events", "src": "/assets/images/dsc00006_optimized.jpg" }
+      ]
+    }
+  ],
+  "homeGalleryPreview": [
+    { "src": "/assets/images/campus_school_1.jpg", "title": "Main Academic Building Wing", "cat": "Campus" },
+    { "src": "/assets/images/computer_lab_group.jpg", "title": "Computer Lab Class Session", "cat": "Academics" },
+    { "src": "/assets/images/science_lab_students_1.jpg", "title": "Science Laboratory Practicals", "cat": "Academics" },
+    { "src": "/assets/images/sports_day_track.jpg", "title": "Athletics Track Sprint Race", "cat": "Sports" }
+  ],
+  "testimonials": [
+    {
+      "quote": "Tapovan Vatsalyadham School provides a nurturing environment where my child thrives academically and emotionally. The dedicated teachers and structured curriculum make learning enjoyable and disciplined.",
+      "name": "Shridhar Bhai",
+      "role": "Parent of Secondary Student",
+      "initials": "SB",
+      "avatarBg": "#2d524f"
+    },
+    {
+      "quote": "I am impressed by the school's commitment to holistic development alongside academics. Teachers give personalized attention, and the campus environment is peaceful and completely distraction-free.",
+      "name": "Sneha Kakkad",
+      "role": "Parent of Middle School Student",
+      "initials": "SK",
+      "avatarBg": "#c29b38"
+    },
+    {
+      "quote": "Choosing Tapovan Vatsalyadham was one of our best decisions. The values, discipline, and science lab infrastructure have helped my child develop strong confidence and curiosity.",
+      "name": "Mansi Gupta",
+      "role": "Parent of Primary Student",
+      "initials": "MG",
+      "avatarBg": "#5f4c5f"
+    }
+  ],
+  "facilities": [
+    {
+      "id": "laboratories",
+      "title": "Composite, Computer & Mathematics Laboratories",
+      "category": "Practical Learning",
+      "image": "/assets/images/science_lab_students_1.jpg",
+      "desc": "Hands-on Physics, Chemistry, Biology, and Mathematics labs supervised by faculty.",
+      "specs": ["Composite Science Lab", "Computer Lab", "Mathematics Lab"]
+    },
+    {
+      "id": "computer-lab",
+      "title": "Computer Laboratory (40+ Workstations)",
+      "category": "Digital Literacy",
+      "image": "/assets/images/computer_lab_students_1.jpg",
+      "desc": "40+ student workstations with fiber internet for supervised digital learning.",
+      "specs": ["40+ PCs", "Fiber Internet", "Guided IT Lab", "Digital Skills"]
+    },
+    {
+      "id": "library",
+      "title": "School Library & Academic Reading Center",
+      "category": "Books & Reference",
+      "image": "/assets/images/school_library_books.jpg",
+      "imageNote": "AI-Generated Image",
+      "desc": "Quiet reading room with 1,000+ books, NCERT references, and seating for 50 students.",
+      "specs": ["1,000+ Books & Journals", "50-Seat Reading Room", "NCERT References", "Reading Periods"]
+    },
+    {
+      "id": "ahinsa-pavilion",
+      "title": "Ahinsa Pavilion (Multipurpose Assembly Hall)",
+      "category": "Events & Culture",
+      "image": "/assets/images/ahinsa_pavilion_hall.jpg",
+      "imageNote": "AI-Generated Image",
+      "desc": "250-seat hall for morning prayers, shloka recitals, debates, and school events.",
+      "specs": ["~250 Seating", "Stage & Acoustic Audio", "Morning Assemblies", "Cultural Programs"]
+    },
+    {
+      "id": "sports-ground",
+      "title": "Sports Facilities & Athletics Ground",
+      "category": "Athletics & Games",
+      "image": "/assets/images/sports_ground.jpg",
+      "desc": "Grounds and courts for Volleyball, Badminton, Table Tennis, athletics, and long jump.",
+      "specs": ["Volleyball & Badminton", "Table Tennis", "Running Track & Long Jump"]
+    },
+    {
+      "id": "special-activities",
+      "title": "Special Activities (Music, Art & Robotics/AI)",
+      "category": "Creative & Tech Arts",
+      "image": "/assets/images/school_activity.jpg",
+      "desc": "Guided training in vocal & instrumental music, art studio, robotics, and AI.",
+      "specs": ["Vocal & Music", "Art & Craft", "Robotics & AI", "Creative Clubs"]
+    },
+    {
+      "id": "transport",
+      "title": "Transport Facilities (School Bus Fleet)",
+      "category": "Safe Transportation",
+      "image": "/assets/images/tapovan_school_bus.jpg",
+      "imageNote": "AI-Generated Image",
+      "desc": "Safe school buses covering major routes across Ahmedabad and Gandhinagar.",
+      "specs": ["Daily Bus Fleet", "Ahmedabad Routes", "Gandhinagar Routes"]
+    }
+  ],
+  "academicStages": [
+    {
+      "tabLabel": "Primary",
+      "stage": "Std 1–5",
+      "range": "Std 1–5",
+      "classes": "Primary Wing (Std 1 to 5)",
+      "homeTitle": "Primary Wing",
+      "age": "Age 6+ on 31st March",
+      "focus": "Literacy, Math & Core Basics",
+      "desc": "Builds strong reading, writing, math, EVS, Hindi, Gujarati, and computer skills.",
+      "subjects": ["English", "Mathematics", "Environmental Studies", "Hindi & Gujarati", "Computer Basics", "Values & PT"],
+      "accentGold": false
+    },
+    {
+      "tabLabel": "Middle",
+      "stage": "Std 6–8",
+      "range": "Std 6–8",
+      "classes": "Middle Wing (Std 6 to 8)",
+      "homeTitle": "Middle Wing",
+      "age": "Classes 6 to 8",
+      "focus": "Science, Languages & IT",
+      "desc": "Covers Physics, Chemistry, Biology, Social Science, Sanskrit, IT, and sports.",
+      "subjects": ["English", "Mathematics", "Science", "Social Science", "Hindi, Gujarati & Sanskrit", "Computer Science"],
+      "accentGold": false
+    },
+    {
+      "tabLabel": "Secondary",
+      "stage": "Std 9–10",
+      "range": "Std 9–10",
+      "classes": "Secondary Wing (Std 9 & 10)",
+      "homeTitle": "Secondary Wing",
+      "age": "CBSE Board",
+      "focus": "CBSE Board Preparation",
+      "desc": "CBSE board preparation with science/math labs, computer lab, Robotics/AI, and tests.",
+      "subjects": ["English Literature", "Mathematics", "Physics, Chemistry & Bio", "Social Science", "Hindi", "Information Technology"],
+      "accentGold": false
+    },
+    {
+      "tabLabel": "Commerce",
+      "stage": "Std 11–12",
+      "range": "Std 11–12",
+      "classes": "Senior Secondary (Std 11 & 12)",
+      "homeTitle": "Commerce Stream",
+      "age": "Commerce Stream",
+      "focus": "Commerce & Accountancy",
+      "desc": "Focused CBSE Commerce stream (Science & Arts are not offered).",
+      "subjects": ["English Core", "Accountancy", "Business Studies", "Economics", "Applied Electives", "Case Studies"],
+      "accentGold": true
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which classes are accepting admissions for Session 2027-28?",
+      "a": "Open for Class 1 to Class 12 (Commerce) for boys. Note: classes start from Class 1 (no pre-primary)."
+    },
+    {
+      "q": "What is the minimum age requirement for Class 1 admission?",
+      "a": "6+ years on or before 31st March of the admission year, per CBSE and NEP norms."
+    },
+    {
+      "q": "What are the daily school and office timings?",
+      "a": "Reporting: 7:30 AM. School: 7:40 AM – 1:40 PM (Std 12 till 1:00 PM). Office hours: Mon–Sat, 9:00 AM – 2:00 PM."
+    },
+    {
+      "q": "Is school bus transportation available?",
+      "a": "Yes, safe school buses cover major routes across Ahmedabad and Gandhinagar."
+    }
+  ],
+  "dailySchedule": [
+    { "time": "07:30 AM", "title": "Campus Arrival & Reporting", "desc": "Students arrive on campus under faculty supervision.", "tag": "" },
+    { "time": "07:40 AM – 08:00 AM", "title": "Morning Assembly & Prayers", "desc": "Prayers, shlokas, news briefing, thought of the day, and national anthem.", "tag": "" },
+    { "time": "08:00 AM – 08:20 AM", "title": "Period 1 (Opening Session)", "desc": "First core academic period in smart interactive classrooms.", "tag": "" },
+    { "time": "08:20 AM – 08:35 AM", "title": "Short Recess", "desc": "15-minute snack and water break.", "tag": "" },
+    { "time": "08:35 AM – 11:15 AM", "title": "Academics & Labs (Periods 2–5)", "desc": "Core lessons in English, Maths, Sciences, Social Sciences, Hindi, and Commerce.", "tag": "" },
+    { "time": "11:15 AM – 11:45 AM", "title": "Lunch Break", "desc": "30-minute lunch break with peers.", "tag": "" },
+    { "time": "11:45 AM – 01:00 PM", "title": "Practicals & Modules (Periods 6–7)", "desc": "Commerce problem-solving, computer labs, and library study.", "tag": "Std 12 ends 1:00 PM" },
+    { "time": "01:00 PM – 01:40 PM", "title": "Sports Coaching & Dispersal", "desc": "Physical training, sports coaching, and clubs.", "tag": "Std 1–11 end 1:40 PM" }
+  ],
+  "admissionDocChecklist": [
+    { "title": "Birth Certificate", "desc": "Issued by Municipal Corporation or competent local civil authority." },
+    { "title": "Student Aadhaar Card", "desc": "Copy of valid Aadhaar card of the applicant boy." },
+    { "title": "Parents' Aadhaar Cards", "desc": "Copy of government identification / Aadhaar for father and mother." },
+    { "title": "School Leaving Certificate / TC", "desc": "Original Transfer Certificate from previous recognized school (Class 2 onwards)." },
+    { "title": "Previous Year Report Card", "desc": "Cumulative grade sheet / marksheet of previous completed class." },
+    { "title": "Passport-size Photographs", "desc": "Recent studio-printed passport-size color photographs of the student." }
+  ]
+}

@@ -3,15 +3,27 @@ import Link from 'next/link';
 import PageBanner from '@/components/PageBanner';
 import { MapPin, Phone, Mail, Clock, ArrowRight, ArrowUpRight, GraduationCap } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { getSiteSettings } from '@/sanity/lib/data';
 
-export default function ContactPage() {
+export const revalidate = 60;
+
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
+  const whatsappDigits = settings.whatsappNumber.replace(/\D/g, '');
+  const whatsappMsg = encodeURIComponent(
+    `Hello Tapovan Vatsalyadham School, I would like to enquire about Admissions for Session ${settings.admissionsSession}.`,
+  );
+  const whatsappHref = `https://wa.me/${whatsappDigits}?text=${whatsappMsg}`;
+  const mailHref = `mailto:${settings.officialEmail}`;
+
   return (
     <>
       {/* Page Title Banner with Genuine School Photograph */}
       <PageBanner
         title="Contact Campus Office & Directions"
         description="Contact our campus office near Tapovan Circle for admissions or visits."
-        image="/assets/images/campus_courtyard.jpg"
+        image={settings.contactBannerImage}
         alt="Tapovan Vatsalyadham Campus Courtyard"
         breadcrumbs={[{ label: 'Contact Us' }]}
       />
@@ -23,14 +35,14 @@ export default function ContactPage() {
           {/* Mobile 1-Tap Quick Actions Dock (Phone ONLY) */}
           <div className="md:hidden grid grid-cols-3 gap-2 mb-6">
             <a
-              href="tel:+919104399672"
+              href={telHref}
               className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#2d524f] text-white font-bold text-xs shadow-xs active:scale-95 transition-transform"
             >
               <Phone className="w-4 h-4 text-[#dfc488]" />
               <span>Call Desk</span>
             </a>
             <a
-              href="https://wa.me/919104399672?text=Hello%20Tapovan%20Vatsalyadham%20School,%20I%20would%20like%20to%20enquire%20about%20Admissions%20for%20Session%202027-28."
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#25D366] text-white font-bold text-xs shadow-xs active:scale-95 transition-transform"
@@ -39,7 +51,7 @@ export default function ContactPage() {
               <span>WhatsApp</span>
             </a>
             <a
-              href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+              href={settings.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-xl bg-[#fbf8f0] text-[#6d4f23] border border-[#ebdbb4] font-bold text-xs shadow-xs active:scale-95 transition-transform"
@@ -69,10 +81,10 @@ export default function ContactPage() {
                 <div className="flex-1">
                   <div className="text-xs font-bold text-[#6d4f23] uppercase tracking-wider">Campus Address</div>
                   <p className="text-sm text-black leading-snug mt-0.5">
-                    Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424
+                    {settings.campusAddress}
                   </p>
                   <a
-                    href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+                    href={settings.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-bold text-[#6d4f23] inline-flex items-center gap-1 mt-1.5"
@@ -87,8 +99,8 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-[#1e3835] shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Helpline &amp; Office</div>
-                    <a href="tel:+919104399672" className="text-base font-bold text-black block mt-0.5">
-                      +91 9104399672
+                    <a href={telHref} className="text-base font-bold text-black block mt-0.5">
+                      {settings.officePhone}
                     </a>
                   </div>
                 </div>
@@ -101,8 +113,8 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-[#c29b38] shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Official Email</div>
-                  <a href="mailto:officetvds@tapovanvatsalyadham.com" className="text-sm font-bold text-black break-all block mt-0.5">
-                    officetvds@tapovanvatsalyadham.com
+                  <a href={mailHref} className="text-sm font-bold text-black break-all block mt-0.5">
+                    {settings.officialEmail}
                   </a>
                 </div>
               </div>
@@ -111,7 +123,7 @@ export default function ContactPage() {
                 <span className="text-xs font-bold text-[#1e3835] uppercase tracking-wider">Social</span>
                 <div className="flex items-center gap-2">
                   <a
-                    href="https://www.facebook.com/share/1GsNtBJVV6/"
+                    href={settings.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1 rounded-md bg-[#f0f4f8] text-[#1877F2] font-bold text-xs"
@@ -119,7 +131,7 @@ export default function ContactPage() {
                     Facebook
                   </a>
                   <a
-                    href="https://www.instagram.com/tapovan_dayschool"
+                    href={settings.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1 rounded-md bg-[#fdf2f8] text-[#E1306C] font-bold text-xs"
@@ -141,11 +153,10 @@ export default function ContactPage() {
                 <div className="flex-1">
                   <h3 className="font-bold text-[#1e3835] text-lg mb-1 font-serif">Campus Address</h3>
                   <p className="text-black text-base leading-relaxed">
-                    Tapovan Sanskar Pith, Near Tapovan Circle,<br />
-                    Amiyapur, Gandhinagar, Gujarat 382424
+                    {settings.campusAddress}
                   </p>
                   <a
-                    href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+                    href={settings.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#6d4f23] font-bold hover:underline inline-flex items-center gap-1.5 mt-2.5 text-base"
@@ -164,8 +175,8 @@ export default function ContactPage() {
                 <div className="flex-1">
                   <h3 className="font-bold text-[#1e3835] text-lg mb-1 font-serif">School Reception &amp; Admissions</h3>
                   <p className="text-black text-sm sm:text-base mb-2">Admission helpline &amp; campus visits</p>
-                  <a href="tel:+919104399672" className="text-black font-bold hover:underline text-lg">
-                    +91 9104399672
+                  <a href={telHref} className="text-black font-bold hover:underline text-lg">
+                    {settings.officePhone}
                   </a>
                 </div>
               </div>
@@ -179,12 +190,12 @@ export default function ContactPage() {
                   <h3 className="font-bold text-black text-lg mb-1 font-serif">WhatsApp Helpdesk</h3>
                   <p className="text-black text-sm sm:text-base mb-2">Quick answers on admissions and visits</p>
                   <a
-                    href="https://wa.me/919104399672?text=Hello%20Tapovan%20Vatsalyadham%20School,%20I%20would%20like%20to%20enquire%20about%20Admissions%20for%20Session%202027-28."
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#15803d] font-bold hover:underline text-base inline-flex items-center gap-1.5"
                   >
-                    <span>Chat on WhatsApp (+91 9104399672)</span>
+                    <span>Chat on WhatsApp ({settings.officePhone})</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -196,15 +207,15 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5 text-[#c29b38] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-[#1e3835]">Visiting &amp; Office Hours:</strong>
-                    <span>Monday – Saturday, 9:00 AM – 2:00 PM</span>
+                    <span>{settings.officeHours}</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 pt-2 border-t border-[#e5e1d8]">
                   <Mail className="w-5 h-5 text-[#c29b38] shrink-0 mt-1" />
                   <div>
                     <strong className="block text-[#1e3835]">Email Address:</strong>
-                    <a href="mailto:officetvds@tapovanvatsalyadham.com" className="text-black font-bold hover:underline break-all">
-                      officetvds@tapovanvatsalyadham.com
+                    <a href={mailHref} className="text-black font-bold hover:underline break-all">
+                      {settings.officialEmail}
                     </a>
                   </div>
                 </div>
@@ -215,7 +226,7 @@ export default function ContactPage() {
                 <div className="font-serif font-bold text-[#1e3835] text-base uppercase tracking-wider">Follow Our Campus Community</div>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
-                    href="https://www.facebook.com/share/1GsNtBJVV6/"
+                    href={settings.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#f0f4f8] text-[#1877F2] font-bold text-sm sm:text-base hover:bg-[#e4ebf5] transition-colors"
@@ -224,7 +235,7 @@ export default function ContactPage() {
                     <span>Facebook</span>
                   </a>
                   <a
-                    href="https://www.instagram.com/tapovan_dayschool"
+                    href={settings.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#fdf2f8] text-[#E1306C] font-bold text-sm sm:text-base hover:bg-[#fae8f3] transition-colors"
@@ -243,7 +254,7 @@ export default function ContactPage() {
               {/* Primary Admission Card */}
               <div className="bg-[#faf9f5] rounded-2xl border border-[#e5e1d8] p-5 sm:p-10 shadow-sm space-y-5 sm:space-y-6">
                 <div>
-                  <span className="badge-editorial mb-2 sm:mb-3">Admissions Open 2027–28</span>
+                  <span className="badge-editorial mb-2 sm:mb-3">Admissions Open {settings.admissionsSession}</span>
                   <h3 className="font-bold text-[#1e3835] text-xl sm:text-3xl font-serif mt-1">
                     Apply for Admission or Schedule a Visit
                   </h3>
@@ -260,12 +271,12 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="font-bold text-[#1e3835] text-base sm:text-lg font-serif">Admission Enquiry</div>
-                      <div className="text-xs sm:text-sm text-black font-medium">Session 2027–28 • Class 1 to 12 (Commerce)</div>
+                      <div className="text-xs sm:text-sm text-black font-medium">Session {settings.admissionsSession} • Class 1 to 12 (Commerce)</div>
                     </div>
                   </div>
 
                   <a
-                    href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                    href={settings.enquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-accent w-full justify-center text-sm sm:text-base py-3.5 sm:py-4 px-6 font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-md hover:scale-[1.01] transition-transform"
@@ -342,7 +353,7 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3.5 text-sm sm:text-base text-black">
                 <div className="p-3 sm:p-4 bg-white rounded-lg border border-[#e5e1d8]">
                   <strong className="block text-[#1e3835] mb-0.5">Visiting Hours:</strong>
-                  <span>Monday to Saturday, 9:00 AM – 2:00 PM</span>
+                  <span>{settings.officeHours}</span>
                 </div>
                 <div className="p-3 sm:p-4 bg-white rounded-lg border border-[#e5e1d8]">
                   <strong className="block text-[#1e3835] mb-0.5">Landmark:</strong>
@@ -351,7 +362,7 @@ export default function ContactPage() {
               </div>
 
               <a
-                href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+                href={settings.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary text-sm sm:text-base py-3 sm:py-3.5 justify-center inline-flex items-center gap-2"

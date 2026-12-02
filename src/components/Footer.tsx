@@ -11,8 +11,32 @@ import {
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
+import { DEFAULT_SITE_SETTINGS } from '@/sanity/lib/fallbacks';
+import type { SiteSettingsData } from '@/sanity/lib/types';
 
-export default function Footer() {
+export interface FooterDocLinks {
+  feeHref: string;
+  calendarHref: string;
+  holidayHref: string;
+  docsCount: number;
+}
+
+export const DEFAULT_FOOTER_DOC_LINKS: FooterDocLinks = {
+  feeHref: '/assets/docs/fee-structure-2025-26.pdf',
+  calendarHref: '/assets/docs/academic-calendar-2025-26.pdf',
+  holidayHref: '/assets/docs/annual-holiday-list-2025-26.pdf',
+  docsCount: 19,
+};
+
+export default function Footer({
+  settings = DEFAULT_SITE_SETTINGS,
+  docLinks = DEFAULT_FOOTER_DOC_LINKS,
+}: {
+  settings?: SiteSettingsData;
+  docLinks?: FooterDocLinks;
+}) {
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
+  const mailHref = `mailto:${settings.officialEmail}`;
   return (
     <footer className="bg-[#1e3835] text-white text-sm border-t border-[#284643] select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-9 pb-20 sm:pb-5">
@@ -40,25 +64,25 @@ export default function Footer() {
             </Link>
 
             <p className="text-white/95 text-sm leading-relaxed max-w-sm">
-              Managed by <strong>Jivan Jagruti Trust</strong> • Rooted in Bhakti, Maitri, Shuddhi &amp; Shaurya.
+              Managed by <strong>{settings.trustName}</strong> • Rooted in Bhakti, Maitri, Shuddhi &amp; Shaurya.
             </p>
 
             <div className="space-y-1.5 text-sm text-white/95">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#c29b38] shrink-0 mt-0.5" />
                 <span className="leading-snug">
-                  Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424
+                  {settings.campusAddress}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <Award className="w-4 h-4 text-[#c29b38] shrink-0" />
-                <span>CBSE Affiliation #<strong>430592</strong> • Code: <strong>11722</strong></span>
+                <span>CBSE Affiliation #<strong>{settings.affiliationNumber}</strong> • Code: <strong>{settings.schoolCode}</strong></span>
               </div>
             </div>
 
             <div className="flex items-center gap-3 pt-0.5">
               <a
-                href="https://www.instagram.com/tapovan_dayschool"
+                href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#2d524f] border border-[#355653] flex items-center justify-center text-[#dfc488] hover:bg-[#c29b38] hover:text-[#1e3835] transition-colors"
@@ -69,7 +93,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com/share/1GsNtBJVV6/"
+                href={settings.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-[#2d524f] border border-[#355653] flex items-center justify-center text-[#dfc488] hover:bg-[#c29b38] hover:text-[#1e3835] transition-colors"
@@ -118,7 +142,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/admissions" className="hover:text-[#dfc488] transition-colors block whitespace-nowrap font-bold text-[#dfc488]">
-                  Admissions 2027–28
+                  Admissions {settings.admissionsSession}
                 </Link>
               </li>
               <li>
@@ -135,25 +159,25 @@ export default function Footer() {
               Admissions Desk
             </h4>
             <p className="text-sm text-white/95 leading-snug">
-              Class 1 to 12 (Commerce) • 2027–28
+              Class 1 to 12 (Commerce) • {settings.admissionsSession}
             </p>
             <div className="text-sm space-y-1.5 text-white">
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                <a href="tel:+919104399672" className="font-bold hover:underline">+91 9104399672</a>
+                <a href={telHref} className="font-bold hover:underline">{settings.officePhone}</a>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                <span>Mon–Sat, 9:00 AM – 2:00 PM</span>
+                <span>{settings.officeHours}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                <a href="mailto:officetvds@tapovanvatsalyadham.com" className="text-xs sm:text-[13px] hover:underline break-all">officetvds@tapovanvatsalyadham.com</a>
+                <a href={mailHref} className="text-xs sm:text-[13px] hover:underline break-all">{settings.officialEmail}</a>
               </div>
             </div>
             <div className="pt-1">
               <a
-                href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                href={settings.enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent w-full justify-center text-sm uppercase tracking-wider font-bold py-2.5 text-center whitespace-nowrap block"
@@ -175,17 +199,17 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/assets/docs/fee-structure-2025-26.pdf" target="_blank" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                <a href={docLinks.feeHref} target="_blank" rel="noopener noreferrer" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
                   <FileText className="w-3.5 h-3.5 text-[#c29b38] shrink-0" /> Fee Structure
                 </a>
               </li>
               <li>
-                <a href="/assets/docs/academic-calendar-2025-26.pdf" target="_blank" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                <a href={docLinks.calendarHref} target="_blank" rel="noopener noreferrer" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
                   <FileText className="w-3.5 h-3.5 text-[#c29b38] shrink-0" /> Academic Calendar
                 </a>
               </li>
               <li>
-                <a href="/assets/docs/annual-holiday-list-2025-26.pdf" target="_blank" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                <a href={docLinks.holidayHref} target="_blank" rel="noopener noreferrer" className="hover:text-[#dfc488] transition-colors flex items-center gap-1.5 whitespace-nowrap">
                   <FileText className="w-3.5 h-3.5 text-[#c29b38] shrink-0" /> Holiday List
                 </a>
               </li>
@@ -196,7 +220,7 @@ export default function Footer() {
               </li>
               <li className="pt-0.5">
                 <Link href="/mandatory-disclosure" className="text-[#dfc488] hover:underline font-bold inline-flex items-center gap-1 whitespace-nowrap">
-                  All 19 Documents <ArrowRight className="w-3.5 h-3.5" />
+                  All {docLinks.docsCount} Documents <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
@@ -207,7 +231,7 @@ export default function Footer() {
         {/* Bottom Bar: Left-aligned on phone away from floating buttons, single row on desktop */}
         <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs sm:text-sm text-white/90 gap-2 pr-16 sm:pr-14">
           <div className="text-left">
-            &copy; {new Date().getFullYear()} Tapovan Vatsalyadham School • Managed by Jivan Jagruti Trust.
+            &copy; {new Date().getFullYear()} Tapovan Vatsalyadham School • Managed by {settings.trustName}.
           </div>
           <div className="flex flex-wrap items-center justify-start sm:justify-end gap-3 text-white">
             <Link href="/mandatory-disclosure" className="hover:text-[#dfc488] transition-colors whitespace-nowrap">CBSE Disclosures</Link>

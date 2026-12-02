@@ -3,8 +3,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Phone, ArrowUp, MessageCircle, X, GraduationCap } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
+import { DEFAULT_SITE_SETTINGS } from '@/sanity/lib/fallbacks';
+import type { SiteSettingsData } from '@/sanity/lib/types';
 
-export default function FloatingActions() {
+export default function FloatingActions({
+  settings = DEFAULT_SITE_SETTINGS,
+}: {
+  settings?: SiteSettingsData;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,8 +70,10 @@ export default function FloatingActions() {
     }
   };
 
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
+  const whatsappDigits = settings.whatsappNumber.replace(/\D/g, '');
   const whatsappMessage = encodeURIComponent(
-    'Hello Tapovan Vatsalyadham School, I would like to enquire about Admissions for Academic Session 2027-28.'
+    `Hello Tapovan Vatsalyadham School, I would like to enquire about Admissions for Academic Session ${settings.admissionsSession}.`
   );
 
   return (
@@ -101,7 +109,7 @@ export default function FloatingActions() {
       >
         {/* Admission Enquiry Button */}
         <a
-          href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+          href={settings.enquiryUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setIsOpen(false)}
@@ -116,7 +124,7 @@ export default function FloatingActions() {
 
         {/* Call Helpline Button (Mobile ONLY) */}
         <a
-          href="tel:+919104399672"
+          href={telHref}
           onClick={() => setIsOpen(false)}
           className="md:hidden group flex items-center gap-2.5 bg-white border border-[#2d524f]/20 text-black hover:bg-[#2d524f] hover:text-white px-4 py-2.5 rounded-full shadow-lg transition-all duration-150 active:scale-95"
           aria-label="Call School Helpline"
@@ -129,7 +137,7 @@ export default function FloatingActions() {
 
         {/* WhatsApp Button */}
         <a
-          href={`https://wa.me/919104399672?text=${whatsappMessage}`}
+          href={`https://wa.me/${whatsappDigits}?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setIsOpen(false)}

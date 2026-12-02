@@ -9,101 +9,48 @@ import {
   Sparkles,
   Shield
 } from 'lucide-react';
+import { getDailySchedule, getSiteSettings } from '@/sanity/lib/data';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: 'School Life & Daily Timetable | Tapovan Vatsalyadham School',
   description: 'Daily routine, Monday to Saturday timetable, morning assembly, sports training, and four houses system at Tapovan Vatsalyadham School.',
 };
 
-export default function SchoolLifePage() {
-  const dailySchedule = [
-    {
-      time: '07:30 AM',
-      title: 'Campus Arrival & Reporting',
-      desc: 'Students arrive on campus under faculty supervision.',
-      tag: ''
-    },
-    {
-      time: '07:40 AM – 08:00 AM',
-      title: 'Morning Assembly & Prayers',
-      desc: 'Prayers, shlokas, news briefing, thought of the day, and national anthem.',
-      tag: ''
-    },
-    {
-      time: '08:00 AM – 08:20 AM',
-      title: 'Period 1 (Opening Session)',
-      desc: 'First core academic period in smart interactive classrooms.',
-      tag: ''
-    },
-    {
-      time: '08:20 AM – 08:35 AM',
-      title: 'Short Recess',
-      desc: '15-minute snack and water break.',
-      tag: ''
-    },
-    {
-      time: '08:35 AM – 11:15 AM',
-      title: 'Academics & Labs (Periods 2–5)',
-      desc: 'Core lessons in English, Maths, Sciences, Social Sciences, Hindi, and Commerce.',
-      tag: ''
-    },
-    {
-      time: '11:15 AM – 11:45 AM',
-      title: 'Lunch Break',
-      desc: '30-minute lunch break with peers.',
-      tag: ''
-    },
-    {
-      time: '11:45 AM – 01:00 PM',
-      title: 'Practicals & Modules (Periods 6–7)',
-      desc: 'Commerce problem-solving, computer labs, and library study.',
-      tag: 'Std 12 ends 1:00 PM'
-    },
-    {
-      time: '01:00 PM – 01:40 PM',
-      title: 'Sports Coaching & Dispersal',
-      desc: 'Physical training, sports coaching, and clubs.',
-      tag: 'Std 1–11 end 1:40 PM'
-    },
-  ];
+export default async function SchoolLifePage() {
+  const [dailySchedule, settings] = await Promise.all([
+    getDailySchedule(),
+    getSiteSettings(),
+  ]);
 
-  const fourHouses = [
-    { name: 'Bhakti House', virtue: 'Devotion & Service', color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]' },
-    { name: 'Maitri House', virtue: 'Brotherhood & Care', color: 'bg-[#f0f5f3] border-[#c4dbd5] text-[#1e3835]' },
-    { name: 'Shuddhi House', virtue: 'Purity & Integrity', color: 'bg-[#f8f6f8] border-[#e3dae4] text-[#473648]' },
-    { name: 'Shaurya House', virtue: 'Courage & Grit', color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]' },
+  const houseColors = [
+    'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
+    'bg-[#f0f5f3] border-[#c4dbd5] text-[#1e3835]',
+    'bg-[#f8f6f8] border-[#e3dae4] text-[#473648]',
+    'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
   ];
+  const fourHouses = settings.schoolHouses.map((h, idx) => ({
+    ...h,
+    color: houseColors[idx % houseColors.length],
+  }));
 
-  const activityPillars = [
-    {
-      title: 'Sports & Athletics',
-      desc: 'Daily coaching in Volleyball, Badminton, Table Tennis, athletics, and long jump.',
-      icon: Trophy,
-      iconWrap: 'bg-[#fbf8f0] text-[#6d4f23] border-[#ebdbb4]',
-      iconColor: 'text-[#c29b38]',
-    },
-    {
-      title: 'Robotics, Arts & Music',
-      desc: 'Robotics and AI workshops, art studio, vocal music, and assemblies in the Ahinsa Pavilion.',
-      icon: Music,
-      iconWrap: 'bg-[#f0f5f3] text-[#1e3835] border-[#c4dbd5]',
-      iconColor: 'text-[#1e3835]',
-    },
-    {
-      title: 'Yoga & Value Living',
-      desc: 'Daily yoga, pranayama, Surya Namaskar, and moral value talks.',
-      icon: Sparkles,
-      iconWrap: 'bg-[#f8f6f8] text-[#473648] border-[#e3dae4]',
-      iconColor: 'text-[#473648]',
-    },
+  const pillarThemes = [
+    { icon: Trophy, iconWrap: 'bg-[#fbf8f0] text-[#6d4f23] border-[#ebdbb4]', iconColor: 'text-[#c29b38]' },
+    { icon: Music, iconWrap: 'bg-[#f0f5f3] text-[#1e3835] border-[#c4dbd5]', iconColor: 'text-[#1e3835]' },
+    { icon: Sparkles, iconWrap: 'bg-[#f8f6f8] text-[#473648] border-[#e3dae4]', iconColor: 'text-[#473648]' },
   ];
+  const activityPillars = settings.schoolActivityPillars.map((p, idx) => ({
+    ...p,
+    ...pillarThemes[idx % pillarThemes.length],
+  }));
 
   return (
     <>
       <PageBanner
         title="Daily School Life at Tapovan"
         description="Our Monday to Saturday schedule: assembly, smart classes, labs, and sports."
-        image="/assets/images/campus_assembly.jpg"
+        image={settings.schoolLifeBannerImage}
         alt="Tapovan students during morning assembly"
         breadcrumbs={[{ label: 'School Life & Routine' }]}
       />
@@ -129,34 +76,22 @@ export default function SchoolLifePage() {
                   <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#c29b38]" /> School &amp; Office Hours
                 </h4>
                 <div className="text-xs sm:text-base text-black space-y-2">
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Morning Reporting:</span>
-                    <strong className="text-right">7:30 AM (Assembly 7:40 AM)</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Short Recess:</span>
-                    <strong>8:20 AM – 8:35 AM</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Lunch Break:</span>
-                    <strong>11:15 AM – 11:45 AM</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Std 1 to 11:</span>
-                    <strong>7:40 AM – 1:40 PM</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Std 12:</span>
-                    <strong>7:40 AM – 1:00 PM</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 border-b border-[#e5e1d8] pb-1.5">
-                    <span className="font-medium">Working Days:</span>
-                    <strong>Monday to Saturday</strong>
-                  </div>
-                  <div className="flex justify-between gap-2 pt-0.5">
-                    <span className="font-medium">School Office:</span>
-                    <strong className="text-[#6d4f23]">9:00 AM – 2:00 PM</strong>
-                  </div>
+                  {settings.schoolTimings.map((item, idx) => {
+                    const isLast = idx === settings.schoolTimings.length - 1;
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex justify-between gap-2 ${
+                          isLast ? 'pt-0.5' : 'border-b border-[#e5e1d8] pb-1.5'
+                        }`}
+                      >
+                        <span className="font-medium">{item.label}:</span>
+                        <strong className={`text-right ${isLast ? 'text-[#6d4f23]' : ''}`}>
+                          {item.value}
+                        </strong>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -164,7 +99,7 @@ export default function SchoolLifePage() {
               <div className="rounded-xl overflow-hidden border border-[#e5e1d8] shadow-sm bg-slate-100">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
-                    src="/assets/images/yoga_aerial.jpg"
+                    src={settings.schoolLifeYogaImage}
                     alt="Students practicing morning yoga assembly"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
@@ -178,7 +113,7 @@ export default function SchoolLifePage() {
 
               <div>
                 <a
-                  href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                  href={settings.enquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-accent w-full sm:w-auto justify-center text-sm sm:text-base py-3 sm:py-3.5 px-6 font-bold inline-flex items-center gap-2 whitespace-nowrap"
@@ -317,7 +252,7 @@ export default function SchoolLifePage() {
             <div className="rounded-xl overflow-hidden border border-[#e5e1d8] shadow-sm bg-white flex flex-col justify-between">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#ece8df]">
                 <Image
-                  src="/assets/images/parade_1.jpg"
+                  src={settings.schoolLifeParadeImage}
                   alt="Students marching in formation during school parade"
                   fill
                   sizes="(max-width: 768px) 50vw, 50vw"
@@ -333,7 +268,7 @@ export default function SchoolLifePage() {
             <div className="rounded-xl overflow-hidden border border-[#e5e1d8] shadow-sm bg-white flex flex-col justify-between">
               <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-[#ece8df]">
                 <Image
-                  src="/assets/images/prayer_1.jpg"
+                  src={settings.schoolLifePrayerImage}
                   alt="Aerial view of morning assembly and student prayer"
                   fill
                   sizes="(max-width: 768px) 50vw, 50vw"

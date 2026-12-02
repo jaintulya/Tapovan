@@ -2,6 +2,11 @@ import React from 'react';
 import Image from 'next/image';
 import PageBanner from '@/components/PageBanner';
 import { CheckCircle, BookOpen, Landmark } from 'lucide-react';
+import { getFacilities, getSiteSettings } from '@/sanity/lib/data';
+
+import type { FacilityData } from '@/sanity/lib/types';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Campus Infrastructure & Facilities | Tapovan Vatsalyadham School',
@@ -9,87 +14,168 @@ export const metadata = {
     'Campus facilities at Tapovan Vatsalyadham School: Composite & Math Labs, Computer Lab (40+ workstations), Library (1000+ books), Ahinsa Pavilion (~250 seating), Sports Ground, Special Activities, and School Bus Transport.',
 };
 
-interface FacilityItem {
-  id: string;
-  title: string;
-  category: string;
-  image: string;
-  imageNote?: string;
-  desc: string;
-  specs: string[];
+function renderMobileFacility(fac: FacilityData) {
+  if (fac.id === 'library' || fac.id === 'ahinsa-pavilion') {
+    const isLib = fac.id === 'library';
+    const Icon = isLib ? BookOpen : Landmark;
+    const cardTheme = isLib ? 'bg-[#fbf8f0] border-[#c29b38]' : 'bg-[#f0f5f3] border-[#2d524f]';
+    const borderTone = isLib ? 'border-[#ebdbb4]' : 'border-[#c4dbd5]';
+    const textTone = isLib ? 'text-[#6d4f23]' : 'text-[#1e3835]';
+    return (
+      <article key={fac.id} id={fac.id} className={`${cardTheme} border-l-4 rounded-r-2xl p-4 shadow-xs space-y-2.5`}>
+        <div className="flex items-start gap-3">
+          <div className={`w-10 h-10 rounded-xl bg-white border ${borderTone} flex items-center justify-center ${textTone} shrink-0`}>
+            <Icon className="w-5 h-5" />
+          </div>
+          <div>
+            <span className={`text-[11px] font-bold uppercase tracking-widest ${textTone}`}>
+              {fac.category}
+            </span>
+            <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug">
+              {fac.title}
+            </h3>
+          </div>
+        </div>
+        <figure>
+          <div className={`relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#ece8df] border ${borderTone}`}>
+            <Image src={fac.image} alt={fac.title} fill sizes="100vw" className="object-cover" />
+          </div>
+          {fac.imageNote && (
+            <figcaption className={`mt-1.5 text-[11px] font-medium ${textTone} italic text-right`}>
+              {fac.imageNote}
+            </figcaption>
+          )}
+        </figure>
+        <p className="text-sm text-black leading-snug">{fac.desc}</p>
+        {fac.specs.length > 0 && (
+          <div className="grid grid-cols-2 gap-1.5 pt-1">
+            {fac.specs.map((spec) => (
+              <span key={spec} className={`text-xs font-bold ${textTone} bg-white border ${borderTone} px-2.5 py-1.5 rounded-md`}>
+                {spec}
+              </span>
+            ))}
+          </div>
+        )}
+      </article>
+    );
+  }
+
+  if (fac.id === 'computer-lab' || fac.id === 'special-activities') {
+    const reverseMedia = fac.id === 'special-activities';
+    return (
+      <article key={fac.id} id={fac.id} className="bg-white rounded-2xl border border-[#e5e1d8] p-4 shadow-xs space-y-3">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23]">
+            {fac.category}
+          </span>
+          <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug mt-0.5">
+            {fac.title}
+          </h3>
+        </div>
+        <div className="flex items-center gap-3.5">
+          {reverseMedia && <p className="text-sm text-black leading-snug flex-1">{fac.desc}</p>}
+          <div className="relative w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#ece8df] border border-[#e5e1d8]">
+            <Image src={fac.image} alt={fac.title} fill priority={!reverseMedia} sizes="120px" className="object-cover" />
+          </div>
+          {!reverseMedia && <p className="text-sm text-black leading-snug flex-1">{fac.desc}</p>}
+        </div>
+        {fac.specs.length > 0 && (
+          <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-[#f0ece1]">
+            {fac.specs.map((spec) => (
+              <span key={spec} className="inline-flex items-center gap-1.5 text-xs font-semibold text-black bg-[#faf9f5] border border-[#e5e1d8] px-2.5 py-1.5 rounded-md">
+                <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
+                <span>{spec}</span>
+              </span>
+            ))}
+          </div>
+        )}
+      </article>
+    );
+  }
+
+  if (fac.id === 'transport') {
+    return (
+      <article key={fac.id} id={fac.id} className="bg-[#1e3835] text-white rounded-2xl overflow-hidden shadow-md border border-[#2c534f] p-4 space-y-3">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#dfc488]">
+            {fac.category}
+          </span>
+          <h3 className="text-xl font-serif font-bold text-white leading-snug mt-0.5">
+            {fac.title}
+          </h3>
+        </div>
+        <figure>
+          <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#284643]">
+            <Image src={fac.image} alt={fac.title} fill sizes="100vw" className="object-cover" />
+          </div>
+          {fac.imageNote && (
+            <figcaption className="mt-1.5 text-[11px] font-medium text-[#dfc488] italic text-right">
+              {fac.imageNote}
+            </figcaption>
+          )}
+        </figure>
+        <p className="text-sm text-white/95 leading-snug">{fac.desc}</p>
+        {fac.specs.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {fac.specs.map((spec) => (
+              <span key={spec} className="inline-flex items-center gap-1 text-xs font-bold text-[#1e3835] bg-[#dfc488] px-2.5 py-1 rounded-md">
+                <CheckCircle className="w-3.5 h-3.5 text-[#1e3835] shrink-0" />
+                {spec}
+              </span>
+            ))}
+          </div>
+        )}
+      </article>
+    );
+  }
+
+  return (
+    <article key={fac.id} id={fac.id} className="space-y-2.5 pt-1 pb-5 border-b border-[#e5e1d8]">
+      <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23] block">
+        {fac.category}
+      </span>
+      <h3 className="text-xl font-serif font-bold text-[#1e3835] leading-snug">
+        {fac.title}
+      </h3>
+      <figure>
+        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#ece8df] shadow-sm border border-[#e5e1d8]">
+          <Image src={fac.image} alt={fac.title} fill sizes="100vw" className="object-cover" />
+        </div>
+        {fac.imageNote && (
+          <figcaption className="mt-1.5 text-[11px] font-medium text-[#6d4f23] italic text-right">
+            {fac.imageNote}
+          </figcaption>
+        )}
+      </figure>
+      <p className="text-sm text-black leading-relaxed">{fac.desc}</p>
+      {fac.specs.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          {fac.specs.map((spec) => (
+            <span key={spec} className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3835] bg-white border border-[#e5e1d8] px-2.5 py-1 rounded-md">
+              <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
+              {spec}
+            </span>
+          ))}
+        </div>
+      )}
+    </article>
+  );
 }
 
-export default function FacilitiesPage() {
-  const facilities: FacilityItem[] = [
-    {
-      id: 'laboratories',
-      title: 'Composite, Computer & Mathematics Laboratories',
-      category: 'Practical Learning',
-      image: '/assets/images/science_lab_students_1.jpg',
-      desc: 'Hands-on Physics, Chemistry, Biology, and Mathematics labs supervised by faculty.',
-      specs: ['Composite Science Lab', 'Computer Lab', 'Mathematics Lab'],
-    },
-    {
-      id: 'computer-lab',
-      title: 'Computer Laboratory (40+ Workstations)',
-      category: 'Digital Literacy',
-      image: '/assets/images/computer_lab_students_1.jpg',
-      desc: '40+ student workstations with fiber internet for supervised digital learning.',
-      specs: ['40+ PCs', 'Fiber Internet', 'Guided IT Lab', 'Digital Skills'],
-    },
-    {
-      id: 'library',
-      title: 'School Library & Academic Reading Center',
-      category: 'Books & Reference',
-      image: '/assets/images/school_library_books.jpg',
-      imageNote: 'AI-Generated Image',
-      desc: 'Quiet reading room with 1,000+ books, NCERT references, and seating for 50 students.',
-      specs: ['1,000+ Books & Journals', '50-Seat Reading Room', 'NCERT References', 'Reading Periods'],
-    },
-    {
-      id: 'ahinsa-pavilion',
-      title: 'Ahinsa Pavilion (Multipurpose Assembly Hall)',
-      category: 'Events & Culture',
-      image: '/assets/images/ahinsa_pavilion_hall.jpg',
-      imageNote: 'AI-Generated Image',
-      desc: '250-seat hall for morning prayers, shloka recitals, debates, and school events.',
-      specs: ['~250 Seating', 'Stage & Acoustic Audio', 'Morning Assemblies', 'Cultural Programs'],
-    },
-    {
-      id: 'sports-ground',
-      title: 'Sports Facilities & Athletics Ground',
-      category: 'Athletics & Games',
-      image: '/assets/images/sports_ground.jpg',
-      desc: 'Grounds and courts for Volleyball, Badminton, Table Tennis, athletics, and long jump.',
-      specs: ['Volleyball & Badminton', 'Table Tennis', 'Running Track & Long Jump'],
-    },
-    {
-      id: 'special-activities',
-      title: 'Special Activities (Music, Art & Robotics/AI)',
-      category: 'Creative & Tech Arts',
-      image: '/assets/images/school_activity.jpg',
-      desc: 'Guided training in vocal & instrumental music, art studio, robotics, and AI.',
-      specs: ['Vocal & Music', 'Art & Craft', 'Robotics & AI', 'Creative Clubs'],
-    },
-    {
-      id: 'transport',
-      title: 'Transport Facilities (School Bus Fleet)',
-      category: 'Safe Transportation',
-      image: '/assets/images/tapovan_school_bus.jpg',
-      imageNote: 'AI-Generated Image',
-      desc: 'Safe school buses covering major routes across Ahmedabad and Gandhinagar.',
-      specs: ['Daily Bus Fleet', 'Ahmedabad Routes', 'Gandhinagar Routes'],
-    },
-  ];
+export default async function FacilitiesPage() {
+  const [facilities, settings] = await Promise.all([
+    getFacilities(),
+    getSiteSettings(),
+  ]);
 
-  const [labs, pcLab, library, pavilion, sports, arts, transport] = facilities;
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
 
   return (
     <>
       <PageBanner
         title="Campus Infrastructure & Facilities"
         description="Smart classrooms, science and computer labs, library, Ahinsa Pavilion, sports grounds, and school buses."
-        image="/assets/images/school_building.jpg"
+        image={settings.facilitiesBannerImage}
         alt="Tapovan Vatsalyadham Academic Campus Building"
         breadcrumbs={[{ label: 'Campus Facilities' }]}
       />
@@ -100,197 +186,16 @@ export default function FacilitiesPage() {
           <div className="md:text-center max-w-2xl mx-auto mb-6 sm:mb-14 space-y-1.5 sm:space-y-2.5">
             <span className="badge-editorial">Campus Spaces</span>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e3835] font-serif">
-              Campus Infrastructure &amp; Facilities
+              {settings.facilitiesHeading}
             </h2>
             <p className="text-black text-sm sm:text-base leading-relaxed">
-              Seven dedicated facilities built for daily learning, sports, and student safety.
+              {facilities.length === 7 ? 'Seven' : facilities.length} dedicated facilities built for daily learning, sports, and student safety.
             </p>
           </div>
 
-          {/* Phone Showcase (md:hidden): Vertical alternating magazine layout, Title -> Photo -> Details, dense balanced tags */}
+          {/* Phone Showcase (md:hidden): Dynamically themed showcase safe for any count/order */}
           <div className="md:hidden space-y-6">
-
-            {/* Labs — Wide Editorial Feature */}
-            <article id={labs.id} className="space-y-2.5 pb-5 border-b border-[#e5e1d8]">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23] block">
-                {labs.category}
-              </span>
-              <h3 className="text-xl font-serif font-bold text-[#1e3835] leading-snug">
-                {labs.title}
-              </h3>
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#ece8df] shadow-sm border border-[#e5e1d8]">
-                <Image src={labs.image} alt={labs.title} fill priority sizes="100vw" className="object-cover" />
-              </div>
-              <p className="text-sm text-black leading-relaxed">{labs.desc}</p>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {labs.specs.map((spec) => (
-                  <span key={spec} className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3835] bg-white border border-[#e5e1d8] px-2.5 py-1 rounded-md">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                    {spec}
-                  </span>
-                ))}
-              </div>
-            </article>
-
-            {/* Computer Lab — Asymmetric Split Media Card */}
-            <article id={pcLab.id} className="bg-white rounded-2xl border border-[#e5e1d8] p-4 shadow-xs space-y-3">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23]">
-                  {pcLab.category}
-                </span>
-                <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug mt-0.5">
-                  {pcLab.title}
-                </h3>
-              </div>
-              <div className="flex items-center gap-3.5">
-                <div className="relative w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#ece8df] border border-[#e5e1d8]">
-                  <Image src={pcLab.image} alt={pcLab.title} fill priority sizes="120px" className="object-cover" />
-                </div>
-                <p className="text-sm text-black leading-snug flex-1">{pcLab.desc}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-[#f0ece1]">
-                {pcLab.specs.map((spec) => (
-                  <span key={spec} className="inline-flex items-center gap-1.5 text-xs font-semibold text-black bg-[#faf9f5] border border-[#e5e1d8] px-2.5 py-1.5 rounded-md">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                    <span>{spec}</span>
-                  </span>
-                ))}
-              </div>
-            </article>
-
-            {/* Library & Ahinsa Pavilion — Warm Accent Callouts */}
-            <div className="space-y-3">
-              {[
-                {
-                  item: library,
-                  Icon: BookOpen,
-                  cardTheme: 'bg-[#fbf8f0] border-[#c29b38]',
-                  borderTone: 'border-[#ebdbb4]',
-                  textTone: 'text-[#6d4f23]',
-                },
-                {
-                  item: pavilion,
-                  Icon: Landmark,
-                  cardTheme: 'bg-[#f0f5f3] border-[#2d524f]',
-                  borderTone: 'border-[#c4dbd5]',
-                  textTone: 'text-[#1e3835]',
-                },
-              ].map(({ item, Icon, cardTheme, borderTone, textTone }) => (
-                <article key={item.id} id={item.id} className={`${cardTheme} border-l-4 rounded-r-2xl p-4 shadow-xs space-y-2.5`}>
-                  <div className="flex items-start gap-3">
-                    <div className={`w-10 h-10 rounded-xl bg-white border ${borderTone} flex items-center justify-center ${textTone} shrink-0`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className={`text-[11px] font-bold uppercase tracking-widest ${textTone}`}>
-                        {item.category}
-                      </span>
-                      <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <figure>
-                    <div className={`relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#ece8df] border ${borderTone}`}>
-                      <Image src={item.image} alt={item.title} fill sizes="100vw" className="object-cover" />
-                    </div>
-                    {item.imageNote && (
-                      <figcaption className={`mt-1.5 text-[11px] font-medium ${textTone} italic text-right`}>
-                        {item.imageNote}
-                      </figcaption>
-                    )}
-                  </figure>
-                  <p className="text-sm text-black leading-snug">{item.desc}</p>
-                  <div className="grid grid-cols-2 gap-1.5 pt-1">
-                    {item.specs.map((spec) => (
-                      <span key={spec} className={`text-xs font-bold ${textTone} bg-white border ${borderTone} px-2.5 py-1.5 rounded-md`}>
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Sports Ground — Wide Editorial Feature */}
-            <article id={sports.id} className="space-y-2.5 pt-1 pb-5 border-b border-[#e5e1d8]">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23] block">
-                {sports.category}
-              </span>
-              <h3 className="text-xl font-serif font-bold text-[#1e3835] leading-snug">
-                {sports.title}
-              </h3>
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#ece8df] shadow-sm border border-[#e5e1d8]">
-                <Image src={sports.image} alt={sports.title} fill sizes="100vw" className="object-cover" />
-              </div>
-              <p className="text-sm text-black leading-relaxed">{sports.desc}</p>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {sports.specs.map((spec) => (
-                  <span key={spec} className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3835] bg-white border border-[#e5e1d8] px-2.5 py-1 rounded-md">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                    {spec}
-                  </span>
-                ))}
-              </div>
-            </article>
-
-            {/* Special Activities — Reversed Split Media Card */}
-            <article id={arts.id} className="bg-white rounded-2xl border border-[#e5e1d8] p-4 shadow-xs space-y-3">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#6d4f23]">
-                  {arts.category}
-                </span>
-                <h3 className="text-lg font-serif font-bold text-[#1e3835] leading-snug mt-0.5">
-                  {arts.title}
-                </h3>
-              </div>
-              <div className="flex items-center gap-3.5">
-                <p className="text-sm text-black leading-snug flex-1">{arts.desc}</p>
-                <div className="relative w-28 h-24 rounded-xl overflow-hidden shrink-0 bg-[#ece8df] border border-[#e5e1d8]">
-                  <Image src={arts.image} alt={arts.title} fill sizes="120px" className="object-cover" />
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-[#f0ece1]">
-                {arts.specs.map((spec) => (
-                  <span key={spec} className="inline-flex items-center gap-1.5 text-xs font-semibold text-black bg-[#faf9f5] border border-[#e5e1d8] px-2.5 py-1.5 rounded-md">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#c29b38] shrink-0" />
-                    <span>{spec}</span>
-                  </span>
-                ))}
-              </div>
-            </article>
-
-            {/* Transport — Forest Spotlight Banner */}
-            <article id={transport.id} className="bg-[#1e3835] text-white rounded-2xl overflow-hidden shadow-md border border-[#2c534f] p-4 space-y-3">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#dfc488]">
-                  {transport.category}
-                </span>
-                <h3 className="text-xl font-serif font-bold text-white leading-snug mt-0.5">
-                  {transport.title}
-                </h3>
-              </div>
-              <figure>
-                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#284643]">
-                  <Image src={transport.image} alt={transport.title} fill sizes="100vw" className="object-cover" />
-                </div>
-                {transport.imageNote && (
-                  <figcaption className="mt-1.5 text-[11px] font-medium text-[#dfc488] italic text-right">
-                    {transport.imageNote}
-                  </figcaption>
-                )}
-              </figure>
-              <p className="text-sm text-white/95 leading-snug">{transport.desc}</p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {transport.specs.map((spec) => (
-                  <span key={spec} className="inline-flex items-center gap-1 text-xs font-bold text-[#1e3835] bg-[#dfc488] px-2.5 py-1 rounded-md">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#1e3835] shrink-0" />
-                    {spec}
-                  </span>
-                ))}
-              </div>
-            </article>
-
+            {facilities.map(renderMobileFacility)}
           </div>
 
           {/* Desktop: Clean 3-Column Facility Grid (No repetitive footer bars or database prefixes) */}
@@ -348,21 +253,21 @@ export default function FacilitiesPage() {
               <span className="text-xs sm:text-sm font-bold text-[#6d4f23] uppercase tracking-wider">Guided Walkthrough</span>
               <h3 className="font-serif font-bold text-xl sm:text-3xl text-[#1e3835]">Schedule a Campus Walkthrough</h3>
               <p className="text-sm sm:text-base text-black leading-relaxed">
-                Visit to see our smart classrooms, labs, Ahinsa Pavilion, grounds, and school buses (Mon–Sat, 9:00 AM – 2:00 PM).
+                Visit to see our smart classrooms, labs, Ahinsa Pavilion, grounds, and school buses ({settings.officeHours}).
               </p>
             </div>
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
               <a
-                href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                href={settings.enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent justify-center text-xs sm:text-base font-bold !py-2.5 !px-3 sm:!py-3 sm:!px-6 whitespace-nowrap"
               >
                 Enquire Now &rarr;
               </a>
-              <a href="tel:+919104399672" className="btn-outline justify-center text-xs sm:text-base font-bold !py-2.5 !px-3 sm:!py-3 sm:!px-6 whitespace-nowrap">
+              <a href={telHref} className="btn-outline justify-center text-xs sm:text-base font-bold !py-2.5 !px-3 sm:!py-3 sm:!px-6 whitespace-nowrap">
                 <span className="sm:hidden">Call Helpline</span>
-                <span className="hidden sm:inline">Call +91 9104399672</span>
+                <span className="hidden sm:inline">Call {settings.officePhone}</span>
               </a>
             </div>
           </div>

@@ -4,93 +4,48 @@ import PageBanner from '@/components/PageBanner';
 import FaqAccordion from '@/components/FaqAccordion';
 import { FileCheck, Phone, MapPin, Clock, AlertCircle, GraduationCap } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
+import {
+  getAdmissionChecklist,
+  getFaqs,
+  getSiteSettings,
+} from '@/sanity/lib/data';
 
-export default function AdmissionsPage() {
-  const eligibilityCards = [
-    {
-      label: 'Class 1 Age Eligibility',
-      value: 'Minimum 6+ Years',
-      desc: 'Boys must be 6+ years by 31st March of admission year (no pre-primary).',
-    },
-    {
-      label: 'Available Classes & Stream',
-      value: 'Classes 1 to 12 (Commerce)',
-      desc: 'Primary to Senior Secondary Commerce (Science and Arts not offered).',
-    },
-    {
-      label: 'School Category',
-      value: 'Boys Day School (English Medium)',
-      desc: 'CBSE #430592 • Code 11722 • Day school starting at 7:30 AM.',
-    },
-  ];
+export const revalidate = 60;
 
-  const admissionSteps = [
-    {
-      num: '01',
-      title: 'Online Enquiry',
-      desc: 'Submit student details and grade online.',
-      badgeClass: 'bg-[#dfc488] text-[#1e3835]',
-      ctaType: 'enquiry' as const,
-    },
-    {
-      num: '02',
-      title: 'Campus Visit',
-      desc: 'Tour classrooms, labs, and grounds (Mon–Sat, 9:00 AM – 2:00 PM).',
-      badgeClass: 'bg-[#2d524f] text-[#dfc488]',
-      ctaType: 'map' as const,
-    },
-    {
-      num: '03',
-      title: 'Counsellor Interaction',
-      desc: 'Brief parent-counsellor meeting on student readiness.',
-      badgeClass: 'bg-[#5f4c5f] text-white',
-      ctaType: 'none' as const,
-    },
-    {
-      num: '04',
-      title: 'Document Submission',
-      desc: 'Submit documents at the school office to confirm admission.',
-      badgeClass: 'bg-[#2d524f] text-white',
-      ctaType: 'none' as const,
-    },
-  ];
+export default async function AdmissionsPage() {
+  const [settings, faqData, requiredDocuments] = await Promise.all([
+    getSiteSettings(),
+    getFaqs(),
+    getAdmissionChecklist(),
+  ]);
 
-  const requiredDocuments = [
-    { title: 'Birth Certificate', desc: 'Issued by Municipal Corporation or competent local civil authority.' },
-    { title: 'Student Aadhaar Card', desc: 'Copy of valid Aadhaar card of the applicant boy.' },
-    { title: "Parents' Aadhaar Cards", desc: 'Copy of government identification / Aadhaar for father and mother.' },
-    { title: 'School Leaving Certificate / TC', desc: 'Original Transfer Certificate from previous recognized school (Class 2 onwards).' },
-    { title: 'Previous Year Report Card', desc: 'Cumulative grade sheet / marksheet of previous completed class.' },
-    { title: 'Passport-size Photographs', desc: 'Recent studio-printed passport-size color photographs of the student.' },
-  ];
+  const telHref = `tel:${settings.officePhone.replace(/[^+\d]/g, '')}`;
+  const whatsappDigits = settings.whatsappNumber.replace(/\D/g, '');
+  const whatsappMsg = encodeURIComponent(
+    `Hello Tapovan School, I would like to enquire about Admissions for Session ${settings.admissionsSession}.`,
+  );
 
-  const faqData = [
-    {
-      q: 'Which classes are accepting admissions for Session 2027-28?',
-      a: 'Open for Class 1 to Class 12 (Commerce) for boys. Note: classes start from Class 1 (no pre-primary).',
-    },
-    {
-      q: 'What is the minimum age requirement for Class 1 admission?',
-      a: '6+ years on or before 31st March of the admission year, per CBSE and NEP norms.',
-    },
-    {
-      q: 'What are the daily school and office timings?',
-      a: 'Reporting: 7:30 AM. School: 7:40 AM – 1:40 PM (Std 12 till 1:00 PM). Office hours: Mon–Sat, 9:00 AM – 2:00 PM.',
-    },
-    {
-      q: 'Is school bus transportation available?',
-      a: 'Yes, safe school buses cover major routes across Ahmedabad and Gandhinagar.',
-    },
+  const eligibilityCards = settings.admissionEligibility;
+
+  const stepBadges = [
+    'bg-[#dfc488] text-[#1e3835]',
+    'bg-[#2d524f] text-[#dfc488]',
+    'bg-[#5f4c5f] text-white',
+    'bg-[#2d524f] text-white',
   ];
+  const admissionSteps = settings.admissionSteps.map((step, idx) => ({
+    ...step,
+    badgeClass: stepBadges[idx % stepBadges.length],
+  }));
 
   return (
     <>
       <PageBanner
-        title="Admissions Guidelines (Session 2027–28)"
-        description="Applications open for Class 1 to Class 12 (Commerce Stream) — CBSE Boys Day School — for Session 2027–28."
-        image="/assets/images/dsc00006_optimized.jpg"
+        title={`Admissions Guidelines (Session ${settings.admissionsSession})`}
+        description={`Applications open for Class 1 to Class 12 (Commerce Stream) — CBSE Boys Day School — for Session ${settings.admissionsSession}.`}
+        image={settings.admissionsBannerImage}
         alt="Welcome to Tapovan Sanskarpith Campus and Admissions"
-        breadcrumbs={[{ label: 'Admissions 2027–28' }]}
+        breadcrumbs={[{ label: `Admissions ${settings.admissionsSession}` }]}
       />
 
       {/* 2. Key Eligibility & Institutional Scope */}
@@ -149,7 +104,7 @@ export default function AdmissionsPage() {
                 {step.ctaType === 'enquiry' && (
                   <div className="mt-1.5">
                     <a
-                      href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                      href={settings.enquiryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm font-bold text-[#6d4f23] hover:underline inline-flex items-center gap-1"
@@ -182,7 +137,7 @@ export default function AdmissionsPage() {
                 </div>
                 {step.ctaType === 'enquiry' && (
                   <a
-                    href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                    href={settings.enquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-base font-bold text-[#6d4f23] hover:underline inline-flex items-center gap-1.5"
@@ -254,23 +209,23 @@ export default function AdmissionsPage() {
                   <span>Fee Structure Policy</span>
                 </div>
                 <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#1e3835] mt-1.5 sm:mt-2">
-                  Current Fee Details
+                  {settings.admissionFeeHeading}
                 </h3>
                 <p className="text-sm sm:text-base font-normal text-black leading-relaxed mt-1.5 sm:mt-2">
-                  Fee details for 2027–28 are shared by the school office or during your visit.
+                  {settings.admissionFeePolicy}
                 </p>
               </div>
               <div className="pt-3 sm:pt-4 border-t border-[#ebdbb4]/70 space-y-2 text-sm sm:text-base">
                 <a
-                  href="tel:+919104399672"
+                  href={telHref}
                   className="flex items-center gap-2 font-bold text-black hover:underline"
                 >
                   <Phone className="w-4 h-4 text-[#6d4f23]" />
-                  <span>Admissions Helpline: +91 9104399672</span>
+                  <span>Admissions Helpline: {settings.officePhone}</span>
                 </a>
                 <div className="flex items-center gap-2 text-black font-medium">
                   <Clock className="w-4 h-4 text-[#6d4f23]" />
-                  <span>Office Hours: Mon – Sat (9:00 AM – 2:00 PM)</span>
+                  <span>Office Hours: {settings.officeHours}</span>
                 </div>
               </div>
             </div>
@@ -285,12 +240,12 @@ export default function AdmissionsPage() {
                   Campus Address &amp; Directions
                 </h3>
                 <p className="text-sm sm:text-base font-normal text-black mt-1.5 sm:mt-2 leading-relaxed">
-                  Tapovan Sanskar Pith, Near Tapovan Circle, Amiyapur, Gandhinagar, Gujarat 382424.
+                  {settings.campusAddress}.
                 </p>
               </div>
               <div className="pt-3 sm:pt-4 border-t border-[#e5e1d8] flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base">
                 <a
-                  href="https://maps.google.com/?q=Tapovan+Sanskar+Pith,+Near+Tapovan+Circle,+Amiyapur,+Gandhinagar,+Gujarat+382424"
+                  href={settings.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-[#6d4f23] hover:underline inline-flex items-center gap-1.5"
@@ -335,14 +290,14 @@ export default function AdmissionsPage() {
                 Admission Enquiry
               </h2>
               <p className="text-sm sm:text-base text-black leading-relaxed font-medium">
-                Academic Session 2027–28 • CBSE Boys Day School (Std 1 to 12 Commerce)
+                Academic Session {settings.admissionsSession} • CBSE Boys Day School (Std 1 to 12 Commerce)
               </p>
             </div>
 
             {/* Direct Enquire Action */}
             <div className="flex flex-col items-center justify-center gap-3 sm:gap-4">
               <a
-                href="https://sclcampus.com/admission_module/admission_inquiry_website.aspx?p1=TVDSEng"
+                href={settings.enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-accent w-full sm:w-auto text-sm sm:text-lg py-3.5 sm:py-4 px-8 sm:px-10 font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 shadow-md hover:scale-[1.02] transition-transform"
@@ -354,7 +309,7 @@ export default function AdmissionsPage() {
               {/* Direct Channels */}
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm sm:text-base text-black">
                 <a
-                  href="https://wa.me/919104399672?text=Hello%20Tapovan%20School%2C%20I%20would%20like%20to%20enquire%20about%20Admissions%20for%20Session%202027-28."
+                  href={`https://wa.me/${whatsappDigits}?text=${whatsappMsg}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#15803d] font-bold hover:underline"
@@ -364,11 +319,11 @@ export default function AdmissionsPage() {
                 </a>
                 <span className="text-black">•</span>
                 <a
-                  href="tel:+919104399672"
+                  href={telHref}
                   className="inline-flex items-center gap-1.5 text-black font-bold hover:underline"
                 >
                   <Phone className="w-4 h-4 text-[#6d4f23]" />
-                  <span>+91 9104399672</span>
+                  <span>{settings.officePhone}</span>
                 </a>
               </div>
             </div>

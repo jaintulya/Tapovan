@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, Lora } from 'next/font/google';
 import './globals.css';
-import TopBar from '@/components/TopBar';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import FloatingActions from '@/components/FloatingActions';
-import ScrollProgress from '@/components/ScrollProgress';
+import SiteShell from '@/components/SiteShell';
+import {
+  getComplianceDocuments,
+  getDocumentHref,
+  getSiteSettings,
+} from '@/sanity/lib/data';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -51,11 +52,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export const revalidate = 60;
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [settings, docs] = await Promise.all([
+    getSiteSettings(),
+    getComplianceDocuments(),
+  ]);
+
+  const docLinks = {
+    feeHref: getDocumentHref(docs, 'fee-structure', '/assets/docs/fee-structure-2025-26.pdf'),
+    calendarHref: getDocumentHref(docs, 'academic-calendar', '/assets/docs/academic-calendar-2025-26.pdf'),
+    holidayHref: getDocumentHref(docs, 'holiday-list', '/assets/docs/annual-holiday-list-2025-26.pdf'),
+    docsCount: docs.length,
+  };
+
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${lora.variable}`}>
       <head>
@@ -64,14 +79,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://maps.google.com" />
       </head>
       <body className={`${plusJakartaSans.className} font-sans antialiased bg-[#fbfbf9] text-black w-full max-w-full overflow-x-hidden relative`}>
-        <ScrollProgress />
-        <TopBar />
-        <Navbar />
-        <main className="min-h-screen w-full max-w-full overflow-x-hidden">
-          {children}
-        </main>
-        <Footer />
-        <FloatingActions />
+        <SiteShell settings={settings} docLinks={docLinks}>{children}</SiteShell>
       </body>
     </html>
   );

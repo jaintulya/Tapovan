@@ -3,67 +3,57 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PageBanner from '@/components/PageBanner';
 import { Target, Lightbulb, Eye, FileText, Users, ShieldCheck } from 'lucide-react';
+import {
+  getComplianceDocuments,
+  getDocumentHref,
+  getSiteSettings,
+} from '@/sanity/lib/data';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: 'About Us | Tapovan Vatsalyadham School (English Medium)',
   description: 'History, leadership, vision, and core virtues of Tapovan Vatsalyadham School, Ahmedabad. Managed by Jivan Jagruti Trust.',
 };
 
-export default function AboutPage() {
-  const coreVirtues = [
-    {
-      title: 'Bhakti (भक्ति)',
-      subtitle: 'Devotion & Gratitude',
-      desc: 'Respect for knowledge, parents, teachers, and elders.',
-      color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
-    },
-    {
-      title: 'Maitri (मैत्री)',
-      subtitle: 'Brotherhood & Teamwork',
-      desc: 'Friendship, empathy, and mutual care among students.',
-      color: 'bg-[#f0f5f3] border-[#c4dbd5] text-[#1e3835]',
-    },
-    {
-      title: 'Shuddhi (शुद्धि)',
-      subtitle: 'Purity in Thought',
-      desc: 'Honesty, clean daily habits, and moral discipline.',
-      color: 'bg-[#f8f6f8] border-[#e3dae4] text-[#473648]',
-    },
-    {
-      title: 'Shaurya (शौर्य)',
-      subtitle: 'Courage & Resilience',
-      desc: 'Confidence, sportsmanship, and strength to face challenges.',
-      color: 'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
-    },
-  ];
+export default async function AboutPage() {
+  const [settings, docs] = await Promise.all([
+    getSiteSettings(),
+    getComplianceDocuments(),
+  ]);
 
-  const pillars = [
-    {
-      title: 'Our Mission',
-      desc: "Raise hardworking, honest, and resilient young leaders who serve society well.",
-      icon: Target,
-      iconBg: 'bg-[#fbf8f0] text-[#6d4f23] border-[#ebdbb4]',
-    },
-    {
-      title: 'Our Vision',
-      desc: "Bring out every boy's best through academics, sports, and values.",
-      icon: Eye,
-      iconBg: 'bg-[#f0f5f3] text-[#1e3835] border-[#c4dbd5]',
-    },
-    {
-      title: 'Our Philosophy',
-      desc: 'Every child learns best through curiosity and clear concepts — never rote memorization.',
-      icon: Lightbulb,
-      iconBg: 'bg-[#f8f6f8] text-[#473648] border-[#e3dae4]',
-    },
+  const trustHref = getDocumentHref(docs, 'trust-certificate', '/assets/docs/trust-certificate.pdf');
+  const smcHref = getDocumentHref(docs, 'smc-committee', '/assets/docs/smc-committee.pdf');
+  const virtueColors = [
+    'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
+    'bg-[#f0f5f3] border-[#c4dbd5] text-[#1e3835]',
+    'bg-[#f8f6f8] border-[#e3dae4] text-[#473648]',
+    'bg-[#fbf8f0] border-[#ebdbb4] text-[#6d4f23]',
   ];
+  const coreVirtues = settings.coreValues.map((v, idx) => ({
+    title: v.aboutTitle,
+    subtitle: v.aboutSubtitle,
+    desc: v.desc,
+    color: virtueColors[idx % virtueColors.length],
+  }));
+
+  const pillarStyles = [
+    { icon: Target, iconBg: 'bg-[#fbf8f0] text-[#6d4f23] border-[#ebdbb4]' },
+    { icon: Eye, iconBg: 'bg-[#f0f5f3] text-[#1e3835] border-[#c4dbd5]' },
+    { icon: Lightbulb, iconBg: 'bg-[#f8f6f8] text-[#473648] border-[#e3dae4]' },
+  ];
+  const pillars = settings.aboutPillars.map((p, idx) => ({
+    ...p,
+    icon: pillarStyles[idx % pillarStyles.length].icon,
+    iconBg: pillarStyles[idx % pillarStyles.length].iconBg,
+  }));
 
   return (
     <>
       <PageBanner
         title="About Tapovan Vatsalyadham"
-        description="CBSE Boys Day School (English Medium) near Tapovan Circle, Ahmedabad, managed by Jivan Jagruti Trust."
-        image="/assets/images/campus_aerial.jpg"
+        description={`CBSE Boys Day School (English Medium) near Tapovan Circle, Ahmedabad, managed by ${settings.trustName}.`}
+        image={settings.aboutBannerImage}
         alt="Tapovan Vatsalyadham Campus Aerial Overview"
         breadcrumbs={[{ label: 'About Us' }]}
       />
@@ -76,19 +66,19 @@ export default function AboutPage() {
             <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
               <span className="badge-editorial">About Our School</span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1e3835] font-serif leading-tight">
-                Quality Education Grounded in Values
+                {settings.aboutIntroHeadline}
               </h2>
               <div className="inline-block bg-[#fbf8f0] text-[#6d4f23] border border-[#ebdbb4] text-xs sm:text-sm font-serif font-bold px-3 py-1 sm:px-3.5 sm:py-1.5 rounded">
                 Motto: धर्मो रक्षति रक्षितः
               </div>
               <p className="text-black text-sm sm:text-[17px] font-normal leading-relaxed">
-                <strong>Tapovan Vatsalyadham School (English Medium)</strong> is a CBSE Boys Day School (Affiliation #<strong>430592</strong> • Code: <strong>11722</strong>, est. 2025) near Tapovan Circle, Ahmedabad.
+                <strong>{settings.schoolName}</strong> is a CBSE Boys Day School (Affiliation #<strong>{settings.affiliationNumber}</strong> • Code: <strong>{settings.schoolCode}</strong>, {settings.affiliationStatusText}) near Tapovan Circle, Ahmedabad.
               </p>
               <p className="text-black text-sm sm:text-[17px] font-normal leading-relaxed">
-                Managed by <strong>Jivan Jagruti Trust</strong> on a peaceful 4.82-acre campus (19,525 sq. m) and led by Principal <strong>Mrs. Rupa Chirag Shah (M.Sc., M.Ed.)</strong>, the school offers Classes 1 to 12 (Commerce Stream).
+                Managed by <strong>{settings.trustName}</strong> on a peaceful campus ({settings.landAreaText}) and led by Principal <strong>{settings.principalName}</strong>, the school offers Classes 1 to 12 (Commerce Stream).
               </p>
               <div className="p-4 sm:p-5 bg-[#fbf8f0] rounded-xl border border-[#ebdbb4] text-sm sm:text-base text-black font-serif italic leading-relaxed">
-                &quot;Shaping confident, capable young men who live Bhakti, Maitri, Shuddhi, and Shaurya every day.&quot;
+                &quot;{settings.aboutMottoQuote}&quot;
               </div>
             </div>
 
@@ -96,7 +86,7 @@ export default function AboutPage() {
               <div className="rounded-xl overflow-hidden shadow-lg border border-[#e5e1d8] bg-slate-100">
                 <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full">
                   <Image
-                    src="/assets/images/campus_walk.jpg"
+                    src={settings.aboutCampusImage}
                     alt="Tapovan Vatsalyadham Campus Walkway and Grounds"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -105,7 +95,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-3 sm:p-4 bg-[#faf9f5] border-t border-[#e5e1d8] text-xs sm:text-sm text-black flex items-center justify-between">
                   <span className="font-bold text-[#1e3835]">Tapovan Campus, Ahmedabad</span>
-                  <span className="text-black font-normal">4.82-Acre Campus</span>
+                  <span className="text-black font-normal">{settings.landAreaShort} Campus</span>
                 </div>
               </div>
             </div>
@@ -226,16 +216,16 @@ export default function AboutPage() {
                 Management
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-serif">
-                Managed By Jivan Jagruti Trust
+                Managed By {settings.trustName}
               </h2>
               <p className="text-white text-sm sm:text-base font-normal leading-relaxed">
-                Operated by Jivan Jagruti Trust as a non-profit institution focused on quality facilities, sports, and dedicated faculty.
+                {settings.aboutGovernanceDesc}
               </p>
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-                <a href="/assets/docs/trust-certificate.pdf" target="_blank" className="btn-accent justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
+                <a href={trustHref} target="_blank" rel="noopener noreferrer" className="btn-accent justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
                   <FileText className="w-4 h-4 shrink-0" /> Trust Certificate
                 </a>
-                <a href="/assets/docs/smc-committee.pdf" target="_blank" className="btn-outline-white justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
+                <a href={smcHref} target="_blank" rel="noopener noreferrer" className="btn-outline-white justify-center text-xs sm:text-base !py-2.5 !px-3 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
                   <Users className="w-4 h-4 shrink-0" /> SMC List
                 </a>
                 <Link href="/mandatory-disclosure" className="col-span-2 sm:col-span-1 sm:w-auto btn-outline-white justify-center text-xs sm:text-base !py-2.5 !px-4 sm:!py-3 sm:!px-6 font-bold whitespace-nowrap">
